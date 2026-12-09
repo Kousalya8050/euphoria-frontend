@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Helmet } from 'react-helmet-async';
 import "./RssBlogPage.css";
+import "./RssBlogModern.css";
+import { FaRegNewspaper, FaBrain, FaHeart, FaLeaf, FaLayerGroup, FaArrowUpRightFromSquare } from "react-icons/fa6";
 import Footer from "./Footer_page";
 
 // --- DYNAMIC IMAGE LOADER (category-aware) ---
@@ -99,11 +101,31 @@ const RssBlogPage = () => {
         <meta name="description" content="Follow MindWork360 RSS feeds for the latest mental health articles, psychotherapy insights, wellness resources, life lessons, and platform updates." />
         <link rel="canonical" href="https://mindwork360.com/rss_feeds" />
       </Helmet>
-      <div className="rss-container">
+      <div className="rss-container rs-page">
         <h1 className="seo-only">Mental Health News & Updates | MindWork360</h1>
         <h2 className="seo-only">Latest Mental Health Articles & Psychology News</h2>
-        <h1 className="rss-title">News And Updates</h1>
+        <section className="rs-hero">
+          <div className="rs-hero__text">
+            <span className="rs-eyebrow">Mental health news</span>
+            <h1 className="rss-title">News And <em>Updates</em></h1>
+            <p className="rs-hero__lead">
+              The latest mental health and psychology stories from around the web, sorted by topic.
+              Each story opens on the original publisher&rsquo;s site.
+            </p>
+          </div>
+          <div className="rs-hero__art" aria-hidden="true">
+            <span className="rs-hero__disc" />
+            <span className="rs-hero__tile"><FaRegNewspaper /></span>
+            <span className="rs-chip rs-chip--1"><span className="rs-chip__icon"><FaBrain /></span>Mental Health</span>
+            <span className="rs-chip rs-chip--2"><span className="rs-chip__icon"><FaHeart /></span>Trauma</span>
+            <span className="rs-chip rs-chip--3"><span className="rs-chip__icon"><FaLeaf /></span>ADHD</span>
+          </div>
+        </section>
 
+        <div className="rs-filter-head">
+          <span className="rs-filter-head__icon"><FaLayerGroup aria-hidden="true" /></span>
+          <span className="rs-filter-head__label">Filter by topic</span>
+        </div>
         <div className="rss-filters">
           {categories.map((cat, idx) => (
             <button
@@ -142,7 +164,7 @@ const RssBlogPage = () => {
                       <div className="rss-footer">
                         <span className="rss-category-tag">{formatCategory(blog.category)}</span>
                         <a href={blog.link} target="_blank" rel="noreferrer" className="rss-read-link">
-                          Read More →
+                          Read More <FaArrowUpRightFromSquare className="rs-card__arrow" aria-hidden="true" />
                         </a>
                       </div>
                     </div>

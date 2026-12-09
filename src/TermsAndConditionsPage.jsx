@@ -1,11 +1,32 @@
 import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
+import { FaArrowRight, FaCalendarDays, FaEnvelope, FaFileLines, FaListUl } from 'react-icons/fa6';
 import './LegalPage.css';
+import './LegalModern.css';
 import Footer from './Footer_page';
 import banner from './assets/homepage/banner_for_landing.jpg';
 
+// "On this page" links: one per section heading below (static anchors)
+const tocSections = [
+  { id: "lg-mindwork360-site-terms", title: "MindWork360 Site Terms" },
+  { id: "lg-copyright", title: "Copyright" },
+  { id: "lg-trademarks", title: "Trademarks" },
+  { id: "lg-limited-license", title: "Limited License" },
+  { id: "lg-access-to-our-sites", title: "Access to Our Sites" },
+  { id: "lg-professional-services-and-advice", title: "Professional Services and Advice" },
+  { id: "lg-liability-and-warranties", title: "Liability and Warranties" },
+  { id: "lg-external-links", title: "External Links" },
+  { id: "lg-submission-of-personal-information", title: "Submission of Personal Information" },
+  { id: "lg-images", title: "Images" },
+  { id: "lg-revisions-to-content", title: "Revisions to Content" },
+  { id: "lg-other-agreements-access-to-software-and-services", title: "Other Agreements; Access to Software and Services" },
+  { id: "lg-choice-of-law-jurisdiction-and-severability", title: "Choice of Law, Jurisdiction and Severability" },
+  { id: "lg-changes-to-terms-of-service", title: "Changes to Terms of Service" },
+];
+
 const TermsAndConditionsPage = () => {
   return (
-    <div className="legal-page">
+    <div className="lg-page">
       <Helmet>
         <title>MindWork360 Terms of Service | Terms & Conditions</title>
         <meta name="description" content="Review the MindWork360 Terms of Service for information about user rights, responsibilities, acceptable use, account policies, and legal terms for our platform." />
@@ -14,22 +35,52 @@ const TermsAndConditionsPage = () => {
       <h1 className="seo-only">Terms of Service | MindWork360 Terms & Conditions</h1>
       <h2 className="seo-only">MindWork360 User Rights, Responsibilities & Legal Terms</h2>
       {/* Hero Banner */}
-      <div className="legal-hero-banner">
-        <img src={banner} alt="Terms of Service Banner" title="Terms of Service — MindWork360" className="legal-hero-bg" />
-        <div className="legal-hero-overlay">
-          <h1 className="legal-hero-title">Terms of Service</h1>
-          <p className="legal-hero-subtitle">
+      <section className="lg-hero">
+        <img src={banner} alt="Terms of Service Banner" title="Terms of Service — MindWork360" className="lg-hero__bg" />
+        <div className="lg-hero__inner">
+          <nav className="lg-crumbs" aria-label="Breadcrumb">
+            <Link to="/">Home</Link>
+            <span aria-hidden="true">/</span>
+            <span>Legal</span>
+          </nav>
+          <h1 className="legal-hero-title lg-hero__title">Terms of <em>Service</em></h1>
+          <p className="lg-hero__text">
             Please read these terms carefully before using our platform
           </p>
+          <span className="legal-badge lg-pill"><FaCalendarDays aria-hidden="true" /> Last Updated: July 16, 2025</span>
         </div>
-      </div>
+      </section>
 
-      {/* Content Card */}
-      <div className="legal-card-wrapper">
-        <div className="legal-card">
-          <span className="legal-badge">Last Updated: July 16, 2025</span>
+      {/* Content */}
+      <div className="lg-layout">
+        <aside className="lg-aside">
+          <nav className="lg-toc" aria-label="On this page">
+            <span className="lg-toc__title"><FaListUl aria-hidden="true" /> On this page</span>
+            <ol className="lg-toc__list">
+              {tocSections.map(({ id, title }) => (
+                <li key={id}>
+                  <a href={`#${id}`}>{title}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          <div className="lg-related">
+            <Link to="/privacy-policy" className="lg-related__link">
+              <span className="lg-related__icon"><FaFileLines aria-hidden="true" /></span>
+              <span>Read our Privacy Policy</span>
+              <FaArrowRight aria-hidden="true" className="lg-related__arrow" />
+            </Link>
+            <Link to="/contactus" className="lg-related__link">
+              <span className="lg-related__icon lg-related__icon--alt"><FaEnvelope aria-hidden="true" /></span>
+              <span>Questions? Contact us</span>
+              <FaArrowRight aria-hidden="true" className="lg-related__arrow" />
+            </Link>
+          </div>
+        </aside>
 
-          <div className="legal-section">
+        <article className="lg-doc" aria-label="Terms of Service">
+
+          <section className="legal-section lg-section" id="lg-mindwork360-site-terms">
             <h2>MindWork360 Site Terms</h2>
             <p>
               This site located at "mindwork360.com" is a website (Site) owned and operated by
@@ -49,9 +100,9 @@ const TermsAndConditionsPage = () => {
               to section 12 (Other Agreements; Access to Software and Services) of these Terms,
               superseded and of no force or effect.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-copyright">
             <h2>Copyright</h2>
             <p>
               All content of Our Sites, including but not limited to the text, graphics, logos, button
@@ -61,9 +112,9 @@ const TermsAndConditionsPage = () => {
               States and international copyright laws. Copyright &copy; 2005-2020 MindWork360. All
               rights reserved.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-trademarks">
             <h2>Trademarks</h2>
             <p>
               "MindWork360" and the MindWork360 logo and other MindWork360 graphics, logos and service
@@ -80,9 +131,9 @@ const TermsAndConditionsPage = () => {
               extent permitted by law. You may not use the name, logo, proprietary Content or any
               trademark of MindWork360 without MindWork360's express written permission.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-limited-license">
             <h2>Limited License</h2>
             <p>
               MindWork360 grants you a limited, revocable, non-exclusive license to access and make
@@ -98,9 +149,9 @@ const TermsAndConditionsPage = () => {
               these Terms or a breach of this License terminates the permissions granted under this
               License with immediate effect.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-access-to-our-sites">
             <h2>Access to Our Sites</h2>
             <p>
               When you access Our Sites, you are responsible for complying with these Terms as well as
@@ -118,9 +169,9 @@ const TermsAndConditionsPage = () => {
               you must immediately notify Us. MindWork360 reserves the right to refuse you access to
               Our Sites and to terminate accounts in Our sole discretion.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-professional-services-and-advice">
             <h2>Professional Services and Advice</h2>
             <p>
               In accessing any of Our Sites, no client, advisory, fiduciary or professional relationship
@@ -128,9 +179,9 @@ const TermsAndConditionsPage = () => {
               with Our Sites, engaged in rendering auditing, accounting, tax, legal, advisory, consulting
               or other professional services or advice.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-liability-and-warranties">
             <h2>Liability and Warranties</h2>
             <p>
               OUR SITES AND ALL CONTENT IN THEM HAS BEEN COMPILED FROM A VARIETY OF SOURCES AND OUR
@@ -162,9 +213,9 @@ const TermsAndConditionsPage = () => {
               CLAIMS, EVEN IF MINDWORK360 HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES OR FOR
               ANY CLAIM BY ANOTHER PARTY.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-external-links">
             <h2>External Links</h2>
             <p>
               Links on Our Sites may lead to servers maintained by individuals or organizations other
@@ -172,17 +223,17 @@ const TermsAndConditionsPage = () => {
               as to the accuracy, timeliness, suitability or any other aspect of the information located
               on such servers, and neither monitors nor endorses such servers or content.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-submission-of-personal-information">
             <h2>Submission of Personal Information</h2>
             <p>
               Please read MindWork360's Privacy Policy. These Terms are deemed to incorporate, and
               should be read together with, MindWork360's Privacy Policy.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-images">
             <h2>Images</h2>
             <p>
               Images of people or places displayed on Our Sites are either the property of, or used
@@ -191,18 +242,18 @@ const TermsAndConditionsPage = () => {
               or you write directly to and obtain permission from MindWork360. Please contact{' '}
               <a href="mailto:360mindwork@gmail.com">360mindwork@gmail.com</a> for permission.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-revisions-to-content">
             <h2>Revisions to Content</h2>
             <p>
               MindWork360 may at any time revise these Terms by updating this posting. You are bound
               by the most current Terms every time you visit Our Sites, therefore you should periodically
               and carefully review these Terms to which you are bound.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-other-agreements-access-to-software-and-services">
             <h2>Other Agreements; Access to Software and Services</h2>
             <p>
               MindWork360 may provide products (such as hardware or software), services (such as
@@ -224,9 +275,9 @@ const TermsAndConditionsPage = () => {
               agreed to the License Agreement. If there is no License Agreement, then these Terms will
               govern your use of that Software.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-choice-of-law-jurisdiction-and-severability">
             <h2>Choice of Law, Jurisdiction and Severability</h2>
             <p>
               The contents of Our Sites are governed by the laws of the state of Delaware in the United
@@ -244,9 +295,9 @@ const TermsAndConditionsPage = () => {
               reason, that clause shall be deemed severable and shall not affect the enforceability of
               the remainder of these Terms.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-changes-to-terms-of-service">
             <h2>Changes to Terms of Service</h2>
             <p>
               You can review the most current version of the Terms of Service at any time at this page.
@@ -258,9 +309,9 @@ const TermsAndConditionsPage = () => {
               access to our website or the Services following the posting of any changes to these Terms
               of Service constitutes acceptance of those changes.
             </p>
-          </div>
+          </section>
 
-        </div>
+        </article>
       </div>
 
       <Footer />

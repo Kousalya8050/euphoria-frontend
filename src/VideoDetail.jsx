@@ -2,7 +2,9 @@ import React, { useEffect, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import axios from "axios";
+import { FaArrowLeft, FaArrowRight, FaHouse, FaChevronRight, FaRegCalendar, FaBookOpen, FaCirclePlay, FaLayerGroup } from "react-icons/fa6";
 import "./VideoDetail.css";
+import "./VideoDetailModern.css";
 
 const VideoDetail = () => {
   const { id } = useParams();
@@ -65,7 +67,7 @@ const VideoDetail = () => {
   };
 
   return (
-    <div className="video-detail-page">
+    <div className="video-detail-page vd-page">
       <Helmet>
         <title>{videoTitle} | MindWork360</title>
         <meta name="description" content={videoDesc.substring(0, 160)} />
@@ -79,17 +81,23 @@ const VideoDetail = () => {
         </script>
       </Helmet>
 
-      <div className="video-detail-container">
+      <div className="video-detail-container vd-wrap">
         {/* Navigation / Back */}
-        <div className="video-nav-header">
+        <div className="video-nav-header vd-nav">
           <button onClick={handleBack} className="back-btn">
-            ← Back
+            <FaArrowLeft aria-hidden="true" className="vd-back-icon" /> Back
           </button>
-          <div className="breadcrumb">
-            <Link to="/">Home</Link> / <Link to="/videolessons">Videos</Link> / <span>Details</span>
-          </div>
+          <nav className="breadcrumb vd-crumbs" aria-label="Breadcrumb">
+            <Link to="/"><FaHouse aria-hidden="true" className="vd-crumbs__home" /> Home</Link>
+            <FaChevronRight aria-hidden="true" className="vd-crumbs__sep" />
+            <Link to="/videolessons">Videos</Link>
+            <FaChevronRight aria-hidden="true" className="vd-crumbs__sep" />
+            <span>Details</span>
+          </nav>
         </div>
 
+        <div className="vd-layout">
+        <div className="vd-main">
         {/* Video Player Section */}
         <div className="main-player-section">
           <div className="video-responsive-wrapper">
@@ -105,11 +113,12 @@ const VideoDetail = () => {
 
         {/* Text Section (Restored: CRITICAL for Google Search) */}
         <div className="video-info-section">
+          <span className="vd-eyebrow">Video lesson</span>
           <h1 className="video-main-title">{videoTitle}</h1>
           <div className="video-meta-tags">
             {/* <span className="tag">Educational</span>
             <span className="tag">Psychology</span> */}
-            <span className="date-tag">{new Date(publishDate).toLocaleDateString()}</span>
+            <span className="date-tag"><FaRegCalendar aria-hidden="true" /> {new Date(publishDate).toLocaleDateString()}</span>
           </div>
           <hr className="divider" />
           <div className="video-description-text">
@@ -117,14 +126,39 @@ const VideoDetail = () => {
             <p>{videoDesc}</p>
           </div>
         </div>
+        </div>
 
+        <aside className="vd-aside">
         {/* Bottom Banner (Restored: Keeps users on your site) */}
         <div className="video-cta-banner">
+          <span className="vd-cta__icon" aria-hidden="true"><FaBookOpen /></span>
           <h3>Want to learn more?</h3>
           <p>Read our expert-written blogs for deeper psychological insights.</p>
           <button className="cta-btn" onClick={() => navigate("/blogs")}>
-            Explore Blogs
+            Explore Blogs <FaArrowRight aria-hidden="true" className="vd-arrow" />
           </button>
+        </div>
+
+        <div className="vd-more">
+          <span className="vd-eyebrow">Keep watching</span>
+          <Link to="/videolessons" className="vd-more__link">
+            <span className="vd-more__icon" aria-hidden="true"><FaCirclePlay /></span>
+            <span className="vd-more__text">
+              <strong>Video Lessons</strong>
+              <span>Videos and shorts</span>
+            </span>
+            <FaArrowRight aria-hidden="true" className="vd-arrow" />
+          </Link>
+          <Link to="/lifelessons" className="vd-more__link vd-more__link--alt">
+            <span className="vd-more__icon" aria-hidden="true"><FaLayerGroup /></span>
+            <span className="vd-more__text">
+              <strong>Life Lessons</strong>
+              <span>Playlists to watch in order</span>
+            </span>
+            <FaArrowRight aria-hidden="true" className="vd-arrow" />
+          </Link>
+        </div>
+        </aside>
         </div>
       </div>
     </div>

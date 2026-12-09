@@ -5,6 +5,10 @@ import axios from "axios";
 import PhoneInput from 'react-phone-input-2';
 import './SignupPage.css';
 import './Disclaimer.css';
+import './ContactModern.css';
+import { Link } from "react-router-dom";
+import { FaLocationDot, FaCircleQuestion, FaHandHoldingHeart, FaPaperPlane, FaArrowRight } from "react-icons/fa6";
+import { SOCIAL_LINKS } from "./socialLinks";
 import Header from "./Header";
 import Footer from "./Footer_page";
 import catpcha  from './assets/contactus/recaptcha-logo.jpeg';
@@ -193,29 +197,86 @@ useEffect(() => {
       {/* ✅ Contact Form Section - ORIGINAL JSX STRUCTURE (NO CHANGES) */}
       <h1 className="seo-only">Contact MindWork360 | Mental Health Support & Inquiries</h1>
       <h2 className="seo-only">Send Us a Message — Mental Health Support & Partnerships</h2>
-      <h2 className="contact-container1">Contact Us</h2>
-      <div className="contact-container">
-        {/* contact-left (contains both help and locations for desktop) */}
-        <div className="contact-left">
-          <div className="help-section">
-            <h2>How can we help?</h2>
-            <p>
-              Send us a message and let’s get the conversation started.
-            </p>
-          </div>
+      <div className="cu-page">
+      <section className="cu-hero">
+        <div className="cu-hero__inner">
+          <span className="cu-eyebrow">Contact us</span>
+          <h2 className="cu-hero__title">
+            Let’s start a <em>conversation</em>.
+          </h2>
+          <p className="cu-hero__text">
+            Questions, feedback, partnership ideas or topics you’d like us to cover — send us a message and let’s
+            get the conversation started.
+          </p>
+        </div>
+      </section>
 
-          <div className="location-section">
-            <h3>Location</h3>
-            <div className="location-box">
-              <p><strong>MindWork360</strong></p>
-              <p>111 C St</p>
-              <p>Encinitas, CA 92024</p>
+      <div className="contact-container cu-layout">
+        {/* Left: how we can help, location and quick links */}
+        <aside className="cu-aside">
+          <div className="cu-aside__card">
+            <h2 className="cu-aside__title">How can we help?</h2>
+            <p className="cu-aside__text">Send us a message and let’s get the conversation started.</p>
+
+            <ul className="cu-info">
+              <li>
+                <span className="cu-info__icon"><FaLocationDot aria-hidden="true" /></span>
+                <div>
+                  <span className="cu-info__label">Location</span>
+                  <address className="cu-info__value">
+                    <strong>MindWork360</strong>
+                    <br />111 C St
+                    <br />Encinitas, CA 92024
+                  </address>
+                </div>
+              </li>
+              <li>
+                <span className="cu-info__icon"><FaCircleQuestion aria-hidden="true" /></span>
+                <div>
+                  <span className="cu-info__label">Quick answers</span>
+                  <Link to="/faq" className="cu-info__link">
+                    Browse our FAQ <FaArrowRight aria-hidden="true" />
+                  </Link>
+                </div>
+              </li>
+              <li>
+                <span className="cu-info__icon"><FaHandHoldingHeart aria-hidden="true" /></span>
+                <div>
+                  <span className="cu-info__label">Looking for support?</span>
+                  <Link to="/resources" className="cu-info__link">
+                    Find mental health resources <FaArrowRight aria-hidden="true" />
+                  </Link>
+                </div>
+              </li>
+            </ul>
+
+            <div className="cu-social">
+              <span className="cu-info__label">Follow us</span>
+              <div className="cu-social__icons">
+                {SOCIAL_LINKS.map(({ name, path, Icon }) => (
+                  <a key={name} href={path} target="_blank" rel="noopener noreferrer" aria-label={name} title={name}>
+                    <Icon />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* contact-right (the form) */}
-        <div className="contact-right">
+          <p className="cu-crisis">
+            <strong>In crisis?</strong> MindWork360 can’t provide emergency help. Please contact your local
+            emergency number or a crisis hotline right away.
+          </p>
+        </aside>
+
+        {/* Right: the form (unchanged) */}
+        <div className="contact-right cu-form-card">
+          <div className="cu-form-head">
+            <span className="cu-form-head__icon"><FaPaperPlane aria-hidden="true" /></span>
+            <div>
+              <h2 className="cu-form-head__title">Send us a message</h2>
+              <p className="cu-form-head__text">All fields except Subject are required.</p>
+            </div>
+          </div>
         <form onSubmit={handleSubmit}>
   <div className="form-group name-row">
     <div className="signin-input-box">
@@ -392,6 +453,7 @@ useEffect(() => {
         </p>
       </div>
 
+      </div>
       <Footer />
     </>
   );

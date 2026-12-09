@@ -4,7 +4,18 @@ import { Helmet } from "react-helmet-async";
 import "./HomePage.css";
 import "./FAQPage.css";
 import "./RelationshipsPage.css";
+import "./TopicModern.css";
 import Footer from "./Footer_page";
+import { TopicHero, TopicHead, TopicFaq, TopicCta } from "./TopicShared";
+import {
+  FaArrowRight,
+  FaComments,
+  FaHandshake,
+  FaHeart,
+  FaPeopleArrows,
+  FaShieldHeart,
+  FaUserGroup,
+} from "react-icons/fa6";
 import relBanner from "./assets/banner_images/relationship.jpeg";
 
 const API_URL =
@@ -108,8 +119,10 @@ const RelationshipsPage = () => {
       .catch((err) => console.error("Failed to load relationships articles:", err));
   }, []);
 
+  const everydayIcons = [FaComments, FaHandshake, FaShieldHeart, FaPeopleArrows, FaHeart, FaUserGroup];
+
   return (
-    <div className="rel-page">
+    <div className="tp-page tp-page--rel">
       <Helmet>
         <title>Relationships | Build Healthier and Stronger Connections</title>
         <meta
@@ -121,159 +134,174 @@ const RelationshipsPage = () => {
       </Helmet>
 
       {/* Hero */}
-      <section className="rel-hero">
-        <img src={relBanner} alt="" role="presentation" className="rel-hero-bg" />
-        <div className="rel-hero-scrim" />
-        <div className="rel-hero-inner">
-          <h1 className="rel-h1">Relationship</h1>
-          <p className="rel-hero-text">
-            Relationships shape how we connect, communicate, and experience life with the people
-            around us. Whether it's a partner, family member, friend, or colleague, understanding
-            relationships can help us build stronger connections, communicate better, and navigate
-            challenges with greater awareness. Explore practical relationship advice on
-            communication, healthy relationships, boundaries, conflict, emotional connection,
-            friendships, family, and more.
-          </p>
-        </div>
-      </section>
+      <TopicHero
+        eyebrow="Topic · Relationships"
+        title={<><em>Relationship</em></>}
+        image={relBanner}
+        jumps={[
+          { id: "everyday", label: "Everyday life" },
+          { id: "types", label: "Types" },
+          { id: "healthy", label: "What's healthy" },
+          { id: "challenges", label: "Challenges" },
+          { id: "build", label: "Build healthier" },
+          { id: "articles", label: "Articles" },
+          { id: "faq", label: "FAQ" },
+        ]}
+      >
+        Relationships shape how we connect, communicate, and experience life with the people
+        around us. Whether it's a partner, family member, friend, or colleague, understanding
+        relationships can help us build stronger connections, communicate better, and navigate
+        challenges with greater awareness. Explore practical relationship advice on
+        communication, healthy relationships, boundaries, conflict, emotional connection,
+        friendships, family, and more.
+      </TopicHero>
 
       {/* Relationships in Everyday Life */}
-      <section className="rel-section">
-        <h2 className="rel-section-title">Relationships in Everyday Life</h2>
-        <p className="rel-section-text">
-          Relationships are part of everyday life. The way we communicate, set boundaries, handle
-          conflict, and support each other can shape the quality of our connections.
-        </p>
+      <section className="tp-section" id="everyday">
+        <TopicHead eyebrow="The basics" title="Relationships in Everyday Life">
+          <p className="tp-lead">
+            Relationships are part of everyday life. The way we communicate, set boundaries, handle
+            conflict, and support each other can shape the quality of our connections.
+          </p>
+        </TopicHead>
 
-        <div className="rel-cards-grid rel-cards-grid--3col">
-          {everydayLifeCards.map((card, idx) => (
-            <div className="rel-card" key={card.title}>
-              <span className="rel-card-number">{idx + 1}</span>
-              <h3 className="rel-card-title">{card.title}</h3>
-              <p className="rel-card-text">{card.text}</p>
-            </div>
-          ))}
+        <div className="tp-cards tp-cards--3">
+          {everydayLifeCards.map((card, idx) => {
+            const Icon = everydayIcons[idx % everydayIcons.length];
+            return (
+              <div className="tp-card tp-tint" key={card.title}>
+                <span className="tp-card__icon" aria-hidden="true"><Icon /></span>
+                <span className="tp-card__num">{String(idx + 1).padStart(2, "0")}</span>
+                <h3 className="tp-card__title">{card.title}</h3>
+                <p className="tp-card__text">{card.text}</p>
+              </div>
+            );
+          })}
         </div>
       </section>
 
       {/* Exploring Different Types of Relationships */}
-      <section className="rel-section">
-        <h2 className="rel-section-title">Exploring Different Types of Relationships</h2>
-        <p className="rel-section-text">
-          We experience different kinds of relationships throughout life. Each has its own role,
-          needs, and challenges.
-        </p>
+      <section className="tp-section tp-section--white" id="types">
+        <TopicHead eyebrow="Connections" title="Exploring Different Types of Relationships">
+          <p className="tp-lead">
+            We experience different kinds of relationships throughout life. Each has its own role,
+            needs, and challenges.
+          </p>
+        </TopicHead>
 
-        <div className="rel-masonry">
+        <div className="tp-quotes tp-quotes--3">
           {relationshipTypesTiles.map((tile) => (
-            <div className="rel-masonry-tile" key={tile.title}>
-              <p className="rel-masonry-quote">{tile.title}</p>
-              <p className="rel-masonry-caption">{tile.text}</p>
+            <div className="tp-quote tp-quote--plain tp-tint" key={tile.title}>
+              <p className="tp-quote__text">{tile.title}</p>
+              <p className="tp-quote__caption">{tile.text}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* What Makes a Relationship Healthy? */}
-      <section className="rel-section">
-        <h2 className="rel-section-title">What Makes a Relationship Healthy?</h2>
-        <p className="rel-section-text">
-          Healthy relationships are built on more than love or connection. Trust, respect,
-          communication, boundaries, and emotional support all play a role in creating a strong
-          and lasting relationship.
-        </p>
+      <section className="tp-section" id="healthy">
+        <TopicHead eyebrow="Foundations" title="What Makes a Relationship Healthy?">
+          <p className="tp-lead">
+            Healthy relationships are built on more than love or connection. Trust, respect,
+            communication, boundaries, and emotional support all play a role in creating a strong
+            and lasting relationship.
+          </p>
+        </TopicHead>
 
-        <div className="rel-cards-grid rel-cards-grid--3col">
+        <div className="tp-cards tp-cards--3">
           {whatMakesHealthyCards.map((card, idx) => (
-            <div className="rel-card" key={card.title}>
-              <span className="rel-card-number">{idx + 1}</span>
-              <h3 className="rel-card-title">{card.title}</h3>
-              <p className="rel-card-text">{card.text}</p>
+            <div className="tp-card tp-tint" key={card.title}>
+              <span className="tp-card__icon tp-card__icon--num">{idx + 1}</span>
+              <h3 className="tp-card__title">{card.title}</h3>
+              <p className="tp-card__text">{card.text}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Common Relationship Challenges */}
-      <section className="rel-section">
-        <h2 className="rel-section-title">Common Relationship Challenges</h2>
-        <p className="rel-section-text">
-          Even healthy relationships can go through difficult periods. Recognising common
-          relationship challenges can help you understand what is happening and find healthier
-          ways to respond.
-        </p>
+      <section className="tp-section tp-section--white" id="challenges">
+        <TopicHead eyebrow="You're not alone" title="Common Relationship Challenges">
+          <p className="tp-lead">
+            Even healthy relationships can go through difficult periods. Recognising common
+            relationship challenges can help you understand what is happening and find healthier
+            ways to respond.
+          </p>
+        </TopicHead>
 
-        <div className="rel-masonry">
+        <div className="tp-quotes tp-quotes--3">
           {challengesTiles.map((tile) => (
-            <div className="rel-masonry-tile" key={tile.quote}>
-              <p className="rel-masonry-quote">"{tile.quote}"</p>
-              <p className="rel-masonry-caption">{tile.caption}</p>
+            <div className="tp-quote tp-tint" key={tile.quote}>
+              <span className="tp-quote__mark" aria-hidden="true">&ldquo;</span>
+              <p className="tp-quote__text">{tile.quote}</p>
+              <p className="tp-quote__caption">{tile.caption}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* How to Build Healthier Relationships */}
-      <section className="rel-section">
-        <h2 className="rel-section-title">How to Build Healthier Relationships</h2>
-        <p className="rel-section-text">
-          Healthy relationship tips aren't about following a perfect formula. Strong relationships
-          grow through small, consistent actions, shared relationship goals, and a willingness to
-          understand and support each other.
-        </p>
+      <section className="tp-section tp-section--tint" id="build">
+        <TopicHead eyebrow="Step by step" title="How to Build Healthier Relationships">
+          <p className="tp-lead">
+            Healthy relationship tips aren't about following a perfect formula. Strong relationships
+            grow through small, consistent actions, shared relationship goals, and a willingness to
+            understand and support each other.
+          </p>
+        </TopicHead>
 
-        <div className="rel-journey">
+        <ol className="tp-steps">
           {buildHealthierSteps.map((step, idx) => (
-            <div className="rel-journey-step" key={step.title}>
-              <div className="rel-journey-marker">
-                <span className="rel-journey-number">{idx + 1}</span>
+            <li className="tp-step tp-tint" key={step.title}>
+              <span className="tp-step__marker">{idx + 1}</span>
+              <div className="tp-step__body">
+                <h3 className="tp-step__title">{step.title}</h3>
+                <p className="tp-step__text">{step.text}</p>
               </div>
-              <div className="rel-journey-content">
-                <h3 className="rel-journey-title">{step.title}</h3>
-                <p className="rel-journey-text">{step.text}</p>
-              </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
       {/* Explore Relationship Articles */}
-      <section className="rel-section">
-        <h2 className="rel-section-title">Explore Relationship Articles</h2>
-        <p className="rel-section-text">
-          Explore practical, easy-to-understand articles on communication, healthy relationships,
-          boundaries, conflict, emotional connection, friendships, family, and more.
-        </p>
+      <section className="tp-section" id="articles">
+        <TopicHead eyebrow="Read next" title="Explore Relationship Articles">
+          <p className="tp-lead">
+            Explore practical, easy-to-understand articles on communication, healthy relationships,
+            boundaries, conflict, emotional connection, friendships, family, and more.
+          </p>
+        </TopicHead>
 
         {articles.length === 0 ? (
-          <p style={{ fontSize: "18px", color: "#777", margin: "20px 0" }}>
+          <p className="tp-empty">
             No blogs available for this category.
           </p>
         ) : (
-        <div className="rel-articles-grid">
+        <div className="tp-articles">
           {articles.map((post) => (
-            <div className="post-card2" key={post.id}>
-              <div className="post-card2-image-wrapper">
+            <div className="tp-article" key={post.id}>
+              <div className="tp-article__media">
                 <img
                   src={post.image}
                   alt={post.title || "Relationships article"}
                   title={post.title || "MindWork360 Article"}
-                  className="post-card2-image"
+                  loading="lazy"
                 />
               </div>
-              <div className="post-card2-content">
-                <h3 className="post-card2-title">{post.title || "Untitled Article"}</h3>
-                <p className="post-card2-excerpt" dangerouslySetInnerHTML={{ __html: post.excerpt || "" }} />
-                <div className="post-card2-meta">
+              <div className="tp-article__body">
+                <h3 className="tp-article__title">{post.title || "Untitled Article"}</h3>
+                <p className="tp-article__excerpt" dangerouslySetInnerHTML={{ __html: post.excerpt || "" }} />
+                <div className="tp-article__meta">
                   <a
                     href={`/blogs/${post.slug}`}
-                    className="read-more-link2"
+                    className="tp-article__link"
                     onClick={(e) => {
                       e.preventDefault();
                       if (post.slug) navigate(`/blogs/${post.slug}`);
                     }}
                   >
-                    Read More →
+                    Read More <FaArrowRight aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -282,26 +310,23 @@ const RelationshipsPage = () => {
         </div>
         )}
 
-        <div className="rel-view-all">
+        <div className="tp-more">
           <button
-            className="rel-view-all-btn"
+            className="tp-btn"
             onClick={() => navigate(`/blogs?category=${encodeURIComponent(CATEGORY_NAME)}`)}
           >
-            Explore All Relationship Articles →
+            Explore All Relationship Articles <FaArrowRight aria-hidden="true" />
           </button>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="rel-section rel-faq-section">
-        <h2 className="rel-section-title">Frequently Asked Questions About Relationships</h2>
-        {relationshipsFaqs.map((item) => (
-          <div className="faq-item" key={item.question}>
-            <p className="faq-question">{item.question}</p>
-            <p className="faq-answer">{item.answer}</p>
-          </div>
-        ))}
+      <section className="tp-section tp-section--tint" id="faq">
+        <TopicHead eyebrow="Questions" title="Frequently Asked Questions About Relationships" />
+        <TopicFaq items={relationshipsFaqs} />
       </section>
+
+      <TopicCta />
 
       <Footer />
     </div>

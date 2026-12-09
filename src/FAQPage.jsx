@@ -2,10 +2,12 @@ import React, { useState } from "react";
 import { Helmet } from 'react-helmet-async';
 import './FAQPage.css';
 import './Disclaimer.css';
+import './FAQModern.css';
+import { Link } from "react-router-dom";
+import {
+  FaArrowRight, FaCircleQuestion, FaEnvelope, FaFileLines, FaHandHoldingHeart, FaLock, FaPlus, FaShieldHeart,
+} from "react-icons/fa6";
 import faqBanner from './assets/faq/photo-woman-with-sad-happy-paper-faces.png';
-import ellipse1 from './assets/faq/ellipse1.svg';
-import ellipse2 from './assets/faq/ellipse2.svg';
-import ellipse3 from './assets/faq/ellipse3.svg';
 
 import Footer from "./Footer_page";
 
@@ -110,8 +112,7 @@ const FAQPage = () => {
   const currentItems = allQuestions.slice(startIdx, startIdx + ITEMS_PER_PAGE);
 
   return (
-    
-    <div className="faq-container">
+    <div className="fq-page">
       <Helmet>
         <title>MindWork360 FAQ | Mental Health Questions Answered</title>
         <meta name="description" content="Find answers to common questions about mental health, psychology, and how MindWork360's educational articles and videos can help you." />
@@ -120,93 +121,139 @@ const FAQPage = () => {
       <h1 className="seo-only">Frequently Asked Questions | MindWork360</h1>
       <h2 className="seo-only">Mental Health FAQs — Help & Support</h2>
 
-        <div className="faq-banner-outer-wrapper"> {/* NEW WRAPPER */}
-  <div className="faq-banner-title-section"> {/* NEW SECTION for heading/underline */}
-    <h2 className="faq-banner-heading">Frequently Asked Questions</h2>
-    <div className="faq-underline"></div>
-  </div>
-
-  <div className="faq-banner-image-section"> {/* NEW SECTION for image/ellipses */}
-    <img src={faqBanner} alt="FAQ Banner" title="Frequently Asked Questions — MindWork360" className="faq-banner-image" />
-
-    {/* Ellipse Images (These can stay, their CSS will handle visibility) */}
-    <img src={ellipse3} alt="" title="" className="ellipse-img1 ellipse1" />
-    <img src={ellipse1} alt="" title="" className="ellipse-img2 ellipse3" />
-    <img src={ellipse2} alt="" title="" className="ellipse-img3 ellipse2" />
-  </div>
-</div>
-      
-
-      {currentItems.map((item, idx) => (
-        <div className="faq-item" key={idx}>
-          <p className="faq-question">{item.question}</p>
-          <p className="faq-answer">{item.answer}</p>
-        </div>
-      ))}
-
-      <div className="faq-pagination">
-        {[...Array(totalPages)].map((_, i) => (
-          <button
-            key={i}
-            className={`faqpage-button ${currentPage === i + 1 ? 'active' : ''}`}
-            onClick={() => setCurrentPage(i + 1)}
-          >
-            {i + 1}
-          </button>
-        ))}
-        {currentPage < totalPages && (
-          <button className="faqpage-button next" onClick={() => setCurrentPage(currentPage + 1)}>
-            Next
-          </button>
-        )}
-      </div>
-      {/* --- FOOTER SECTION --- */}
-            {/* <footer className="euphoria-footer">
-            <div
-              className="euphoria-footer-wave-bg"
-              style={{ backgroundImage: `url(${footerWaveImage})` }}
-            >
-              <div className="euphoria-footer-content">
-                <div className="euphoria-footer-logo">
-                  Euphoria
-                </div>
-      
-                <div className="euphoria-nav-and-socials-container">
-                  <nav className="euphoria-footer-nav">
-                    {navLinks.map((link) => (
-                      <a
-                        key={link.name}
-                        href={link.path}
-                        style={{ marginLeft: link.marginLeft }}
-                      >
-                        {link.name}
-                      </a>
-                    ))}
-                  </nav>
-      
-                  <div className="euphoria-footer-socials">
-                    {socialLinks.map((social) => (
-                      <a key={social.name} href={social.path} target="_blank" rel="noopener noreferrer" aria-label={social.name}>
-                        <img src={social.icon} alt={social.name} title={social.name} />
-                      </a>
-                    ))}
-                  </div>
-                  </div>
-              </div>
-            </div>
-           
-          </footer> */}
-          <div className="disclaimer-section">
-            <h2 className="disclaimer-heading">Disclaimer</h2>
-            <p className="disclaimer-text">
-              MindWork360 is a community and educational platform and does not provide medical advice,
-              diagnosis, or emergency services. If you're in immediate danger or think you may harm
-              yourself or someone else, please contact your local mental health emergency number right
-              now or reach out to a crisis hotline in your country of residence. You can find such
-              resources on our website at <a href="https://www.mindwork360.com" target="_blank" rel="noopener noreferrer">www.mindwork360.com</a>
-            </p>
+      {/* Hero */}
+      <section className="fq-hero">
+        <div className="fq-hero__text">
+          <span className="fq-eyebrow">Help &amp; support</span>
+          <h2 className="faq-banner-heading fq-hero__title">
+            Frequently Asked <em>Questions</em>
+          </h2>
+          <p className="fq-lead">
+            Answers to common questions about MindWork360, our articles and videos, your privacy, and where to
+            turn when you need more support.
+          </p>
+          <div className="fq-actions">
+            <Link to="/contactus" className="fq-btn fq-btn--primary">
+              Ask us a question <FaArrowRight aria-hidden="true" />
+            </Link>
+            <Link to="/resources" className="fq-btn fq-btn--ghost">
+              Find support resources
+            </Link>
           </div>
-          <Footer />
+        </div>
+        <div className="fq-hero__art">
+          <div className="fq-hero__frame">
+            <img src={faqBanner} alt="FAQ Banner" title="Frequently Asked Questions — MindWork360" className="fq-hero__img" />
+          </div>
+          <span className="fq-float fq-float--a">
+            <FaCircleQuestion aria-hidden="true" /> {allQuestions.length} questions answered
+          </span>
+          <span className="fq-float fq-float--b">
+            <FaShieldHeart aria-hidden="true" /> Privacy first
+          </span>
+        </div>
+      </section>
+
+      {/* Questions */}
+      <section className="fq-body" aria-label="Frequently asked questions">
+        <aside className="fq-aside">
+          <div className="fq-aside__card">
+            <span className="fq-eyebrow">Page {currentPage} of {totalPages}</span>
+            <h3 className="fq-aside__title">Can’t find your answer?</h3>
+            <p className="fq-aside__text">
+              Send us a note through our Contact Us page, or explore the pages below.
+            </p>
+            <ul className="fq-aside__links">
+              <li>
+                <span className="fq-aside__icon"><FaEnvelope aria-hidden="true" /></span>
+                <a href="mailto:help@mindwork360.com">help@mindwork360.com</a>
+              </li>
+              <li>
+                <span className="fq-aside__icon"><FaLock aria-hidden="true" /></span>
+                <Link to="/privacy-policy">Privacy Policy</Link>
+              </li>
+              <li>
+                <span className="fq-aside__icon"><FaFileLines aria-hidden="true" /></span>
+                <Link to="/terms-of-service">Terms of Service</Link>
+              </li>
+              <li>
+                <span className="fq-aside__icon"><FaHandHoldingHeart aria-hidden="true" /></span>
+                <Link to="/resources">Mental health resources</Link>
+              </li>
+            </ul>
+            <Link to="/contactus" className="fq-btn fq-btn--primary fq-btn--block">
+              Contact us <FaArrowRight aria-hidden="true" />
+            </Link>
+          </div>
+        </aside>
+
+        <div className="fq-list">
+          {currentItems.map((item, idx) => {
+            const match = item.question.match(/^(Q\d+)\.\s*(.*)$/);
+            return (
+              <details className="faq-item fq-item" key={`${currentPage}-${idx}`} open={idx === 0}>
+                <summary className="faq-question fq-item__q">
+                  <span className="fq-item__num">{match ? match[1] : startIdx + idx + 1}</span>
+                  <span className="fq-item__text">{match ? match[2] : item.question}</span>
+                  <span className="fq-item__toggle" aria-hidden="true"><FaPlus /></span>
+                </summary>
+                <div className="fq-item__body">
+                  <p className="faq-answer">{item.answer}</p>
+                </div>
+              </details>
+            );
+          })}
+
+          <div className="faq-pagination fq-pager">
+            {[...Array(totalPages)].map((_, i) => (
+              <button
+                key={i}
+                className={`faqpage-button ${currentPage === i + 1 ? 'active' : ''}`}
+                onClick={() => setCurrentPage(i + 1)}
+              >
+                {i + 1}
+              </button>
+            ))}
+            {currentPage < totalPages && (
+              <button className="faqpage-button next" onClick={() => setCurrentPage(currentPage + 1)}>
+                Next
+              </button>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Call to action */}
+      <section className="fq-cta">
+        <div className="fq-cta__inner">
+          <div>
+            <span className="fq-eyebrow fq-eyebrow--light">Still have questions?</span>
+            <h2 className="fq-cta__title">
+              We’d love to <em>hear from you</em>.
+            </h2>
+          </div>
+          <div className="fq-actions">
+            <Link to="/contactus" className="fq-btn fq-btn--gold">
+              Contact us <FaArrowRight aria-hidden="true" />
+            </Link>
+            <Link to="/blogs" className="fq-btn fq-btn--light">
+              Browse articles
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <div className="disclaimer-section">
+        <h2 className="disclaimer-heading">Disclaimer</h2>
+        <p className="disclaimer-text">
+          MindWork360 is a community and educational platform and does not provide medical advice,
+          diagnosis, or emergency services. If you're in immediate danger or think you may harm
+          yourself or someone else, please contact your local mental health emergency number right
+          now or reach out to a crisis hotline in your country of residence. You can find such
+          resources on our website at <a href="https://www.mindwork360.com" target="_blank" rel="noopener noreferrer">www.mindwork360.com</a>
+        </p>
+      </div>
+      <Footer />
     </div>
   );
 };

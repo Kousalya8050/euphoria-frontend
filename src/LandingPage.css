@@ -289,3 +289,293 @@
       font-size: 24px;
     }
   }
+/* ===== MindWork360 restyle ===== */
+/* Everything scoped under .euphoria-landing (LandingPage.jsx root). The generic class names
+   (.hero-section, .btn-primary, .form-group, .name-row ...) above are left untouched. */
+.euphoria-landing {
+  font-family: var(--mw-sans);
+  color: var(--mw-text);
+  background-color: var(--mw-ivory);
+}
+.euphoria-landing .content-container {
+  box-sizing: border-box;
+  max-width: 1200px;
+  padding: 0 24px;
+}
+
+/* Top strip */
+.euphoria-landing .top-community-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 16px;
+  background-color: var(--mw-forest);
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--mw-sans);
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+.euphoria-landing .top-community-bar:hover { color: var(--mw-gold-soft); }
+
+/* Banner */
+.euphoria-landing .hero-section {
+  box-sizing: border-box;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 8px 16px 0;
+  border-radius: var(--mw-r-lg);
+  overflow: hidden;
+}
+.euphoria-landing .hero-image-container {
+  position: relative;
+  height: auto;
+}
+.euphoria-landing .hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.euphoria-landing .hero-image-container::after { background: var(--mw-banner-shade); }
+.euphoria-landing .hero-overlay {
+  position: relative;
+  box-sizing: border-box;
+  min-height: min(78vh, 720px);
+  padding: 64px 24px;
+}
+.euphoria-landing .hero-text-box {
+  box-sizing: border-box;
+  max-width: 560px;
+  padding: 44px 44px 40px;
+  background: var(--mw-paper);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--mw-r-lg);
+  box-shadow: 0 24px 60px rgba(10, 25, 12, 0.35);
+}
+.euphoria-landing .hero-logo {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  margin: 0 auto 24px;
+}
+.euphoria-landing .hero-text-box p {
+  font-family: var(--mw-sans);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--mw-text);
+  margin: 0 0 12px;
+}
+.euphoria-landing .hero-text-box p:first-of-type {
+  font-family: var(--mw-serif-display);
+  font-size: 1.3rem;
+  line-height: 1.45;
+  color: var(--mw-ink);
+  margin-bottom: 16px;
+}
+.euphoria-landing .hero-text-box .launch-tag {
+  margin: 20px 0 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--mw-line);
+  font-family: var(--mw-sans);
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mw-gold);
+}
+.euphoria-landing .btn-primary {
+  min-height: 48px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background-color: var(--mw-brand);
+  font-family: var(--mw-sans);
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  transition: background-color 0.2s ease;
+}
+.euphoria-landing .btn-primary:hover {
+  background-color: var(--mw-brand-dark);
+  transform: none;
+}
+.euphoria-landing .btn-primary:focus-visible,
+.euphoria-landing .submit-btn:focus-visible,
+.euphoria-landing .btn-close:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(31, 87, 6, 0.25);
+}
+
+/* About */
+.euphoria-landing .about-section { padding: 72px 0; background: var(--mw-ivory); }
+.euphoria-landing .about-section h2 {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.2;
+  color: var(--mw-ink);
+  margin: 0 0 28px;
+}
+.euphoria-landing .green-line {
+  width: 40px;
+  height: 1px;
+  margin-top: 18px;
+  background: var(--mw-gold);
+}
+.euphoria-landing .about-section p {
+  max-width: 820px;
+  font-family: var(--mw-sans);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--mw-text);
+  margin: 0 0 18px;
+}
+.euphoria-landing .section-divider { display: none; }
+
+/* Register */
+.euphoria-landing .signup-section { padding: 72px 0; background-color: var(--mw-cream); }
+.euphoria-landing .signup-section h3 {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.2;
+  color: var(--mw-ink);
+  margin: 0 0 32px;
+}
+.euphoria-landing .signup-section h3::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  margin: 0 auto 18px;
+  background: var(--mw-gold);
+}
+.euphoria-landing .signup-form {
+  box-sizing: border-box;
+  max-width: 560px;
+  padding: 36px;
+  background: #fff;
+  border: 1px solid var(--mw-line);
+  border-radius: var(--mw-r-lg);
+  box-shadow: var(--mw-shadow-sm);
+}
+.euphoria-landing .signup-form .form-group { margin-bottom: 20px; }
+.euphoria-landing .signup-form .form-group label {
+  font-family: var(--mw-sans);
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--mw-ink);
+  margin-bottom: 8px;
+}
+.euphoria-landing .signup-form .required { color: #b3261e; }
+.euphoria-landing .signup-form .name-row { gap: 12px; }
+.euphoria-landing .signup-form input {
+  min-height: 48px;
+  margin: 0;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid var(--mw-line);
+  border-radius: var(--mw-r-sm);
+  font-family: var(--mw-sans);
+  font-size: 1rem;
+  color: var(--mw-ink);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.euphoria-landing .signup-form input:focus {
+  outline: none;
+  border-color: var(--mw-brand);
+  box-shadow: 0 0 0 4px rgba(31, 87, 6, 0.12);
+}
+.euphoria-landing .submit-btn {
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-family: var(--mw-sans);
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  transition: background-color 0.2s ease;
+}
+.euphoria-landing .submit-btn.active { background-color: var(--mw-brand); color: #fff; }
+.euphoria-landing .submit-btn.active:hover { background-color: var(--mw-brand-dark); }
+/* CreateBlog.css has a global `button[disabled]{background:#aaa !important}`; keep a calmer tone here */
+.euphoria-landing .submit-btn.disabled {
+  background: #e6e1d4 !important;
+  color: var(--mw-muted);
+}
+
+/* Modal */
+.euphoria-landing .modal-overlay { background: rgba(21, 48, 26, 0.6); }
+.euphoria-landing .modal-content {
+  box-sizing: border-box;
+  padding: 44px 36px 36px;
+  background: var(--mw-paper);
+  border: 1px solid var(--mw-line);
+  border-radius: var(--mw-r-lg);
+  box-shadow: var(--mw-shadow-md);
+}
+.euphoria-landing .modal-content h2 {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  color: var(--mw-ink);
+  margin: 0 0 10px;
+}
+.euphoria-landing .modal-content p { font-family: var(--mw-sans); color: var(--mw-text); line-height: 1.6; }
+.euphoria-landing .modal-icon.success { background: var(--mw-brand-soft); color: var(--mw-brand); }
+.euphoria-landing .btn-close {
+  min-height: 44px;
+  padding: 10px 28px;
+  border-radius: 999px;
+  background: var(--mw-brand);
+  font-family: var(--mw-sans);
+  font-weight: 500;
+}
+.euphoria-landing .btn-close:hover { background: var(--mw-brand-dark); }
+
+@media (max-width: 992px) {
+  .euphoria-landing .about-section,
+  .euphoria-landing .signup-section { padding: 56px 0; }
+}
+@media (max-width: 768px) {
+  .euphoria-landing .hero-section { min-height: 0; margin: 8px 10px 0; }
+  .euphoria-landing .hero-overlay { min-height: 0; padding: 40px 14px; }
+  .euphoria-landing .hero-text-box { padding: 32px 22px 28px; }
+  .euphoria-landing .hero-logo { max-width: 200px; margin-bottom: 18px; }
+  .euphoria-landing .hero-text-box p:first-of-type { font-size: 1.15rem; }
+  .euphoria-landing .signup-form .name-row { gap: 12px; }
+}
+@media (max-width: 576px) {
+  .euphoria-landing .about-section,
+  .euphoria-landing .signup-section { padding: 44px 0; }
+  .euphoria-landing .content-container { padding: 0 16px; }
+  .euphoria-landing .signup-form { padding: 24px 18px; border-radius: var(--mw-r-md); }
+  .euphoria-landing .top-community-bar { letter-spacing: 0.12em; font-size: 0.7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .euphoria-landing .btn-primary,
+  .euphoria-landing .submit-btn,
+  .euphoria-landing .top-community-bar,
+  .euphoria-landing .signup-form input { transition: none; }
+}
+
+
+/* ===== Full-width layout: content spans the screen inside the site gutter ===== */
+.euphoria-landing .content-container {
+  max-width: none !important;
+}
+
+.euphoria-landing .content-container {
+  padding-left: var(--mw-gutter) !important;
+  padding-right: var(--mw-gutter) !important;
+}

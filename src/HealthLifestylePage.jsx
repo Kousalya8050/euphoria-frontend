@@ -4,7 +4,20 @@ import { Helmet } from "react-helmet-async";
 import "./HomePage.css";
 import "./FAQPage.css";
 import "./HealthLifestylePage.css";
+import "./TopicModern.css";
 import Footer from "./Footer_page";
+import { TopicHero, TopicHead, TopicFaq, TopicCta } from "./TopicShared";
+import {
+  FaAppleWhole,
+  FaArrowRight,
+  FaBed,
+  FaBrain,
+  FaGlassWater,
+  FaLeaf,
+  FaPersonWalking,
+  FaRepeat,
+  FaSpa,
+} from "react-icons/fa6";
 import hlBanner from "./assets/banner_images/16.jpeg";
 
 const API_URL =
@@ -94,12 +107,12 @@ const faqJsonLd = {
 };
 
 const FlowRow = ({ items }) => (
-  <div className="hl-flow" style={{ "--flow-cols": items.length }}>
+  <div className="tp-flow" style={{ "--flow-cols": items.length }}>
     {items.map((item) => (
-      <div className="hl-flow-item" key={item.title}>
-        {item.icon && <span className="hl-flow-icon">{item.icon}</span>}
-        <h3 className="hl-flow-title">{item.title}</h3>
-        <p className="hl-flow-text">{item.text}</p>
+      <div className="tp-flow__item tp-tint" key={item.title}>
+        {item.icon && <span className="tp-flow__icon" aria-hidden="true">{item.icon}</span>}
+        <h3 className="tp-flow__title">{item.title}</h3>
+        <p className="tp-flow__text">{item.text}</p>
       </div>
     ))}
   </div>
@@ -126,8 +139,19 @@ const HealthLifestylePage = () => {
       .catch((err) => console.error("Failed to load health & lifestyle articles:", err));
   }, []);
 
+  const everydayIcons = [
+    FaAppleWhole,
+    FaPersonWalking,
+    FaBed,
+    FaSpa,
+    FaBrain,
+    FaGlassWater,
+    FaRepeat,
+    FaLeaf,
+  ];
+
   return (
-    <div className="hl-page">
+    <div className="tp-page tp-page--hl">
       <Helmet>
         <title>Health & Lifestyle | Healthy Eating, Sleep & Exercise</title>
         <meta
@@ -139,190 +163,203 @@ const HealthLifestylePage = () => {
       </Helmet>
 
       {/* Hero */}
-      <section className="hl-hero">
-        <img src={hlBanner} alt="" role="presentation" className="hl-hero-bg" />
-        <div className="hl-hero-scrim" />
-        <div className="hl-hero-inner">
-          <h1 className="hl-h1">Health & Lifestyle</h1>
-          <p className="hl-hero-text">
-            Your everyday habits can shape how you feel, think, move, and function. From healthy
-            eating and regular exercise to better sleep and stress management, small lifestyle
-            choices can support your overall health and well-being.
-          </p>
-        </div>
-      </section>
+      <TopicHero
+        eyebrow="Topic · Health & Lifestyle"
+        title={<>Health &amp; <em>Lifestyle</em></>}
+        image={hlBanner}
+        jumps={[
+          { id: "everyday", label: "Everyday life" },
+          { id: "habits", label: "Healthier habits" },
+          { id: "eating", label: "Eating" },
+          { id: "exercise", label: "Exercise" },
+          { id: "stress", label: "Stress" },
+          { id: "brain", label: "Brain health" },
+          { id: "routine", label: "Your routine" },
+          { id: "faq", label: "FAQ" },
+        ]}
+      >
+        Your everyday habits can shape how you feel, think, move, and function. From healthy
+        eating and regular exercise to better sleep and stress management, small lifestyle
+        choices can support your overall health and well-being.
+      </TopicHero>
 
       {/* Health & Lifestyle in Everyday Life */}
-      <section className="hl-section">
-        <h2 className="hl-section-title">Health & Lifestyle in Everyday Life</h2>
-        <p className="hl-section-text">
-          Health isn't only about what you do when you're unwell. Everyday choices around food,
-          movement, sleep, stress, and healthy habits all contribute to how you feel and function
-          over time.
-        </p>
+      <section className="tp-section" id="everyday">
+        <TopicHead eyebrow="The basics" title="Health & Lifestyle in Everyday Life">
+          <p className="tp-lead">
+            Health isn't only about what you do when you're unwell. Everyday choices around food,
+            movement, sleep, stress, and healthy habits all contribute to how you feel and function
+            over time.
+          </p>
+        </TopicHead>
 
-        <div className="hl-cards-grid">
-          {everydayLifeCards.map((card, idx) => (
-            <div className="hl-card" key={card.title}>
-              <span className="hl-card-number">{idx + 1}</span>
-              <h3 className="hl-card-title">{card.title}</h3>
-              <p className="hl-card-text">{card.text}</p>
-            </div>
-          ))}
+        <div className="tp-cards">
+          {everydayLifeCards.map((card, idx) => {
+            const Icon = everydayIcons[idx % everydayIcons.length];
+            return (
+              <div className="tp-card tp-tint" key={card.title}>
+                <span className="tp-card__icon" aria-hidden="true"><Icon /></span>
+                <span className="tp-card__num">{String(idx + 1).padStart(2, "0")}</span>
+                <h3 className="tp-card__title">{card.title}</h3>
+                <p className="tp-card__text">{card.text}</p>
+              </div>
+            );
+          })}
         </div>
       </section>
 
       {/* How to Build Healthier Habits? */}
-      <section className="hl-section">
-        <h2 className="hl-section-title">How to Build Healthier Habits?</h2>
-        <p className="hl-section-text">
-          Healthy habits are easier to maintain when you start small and make them part of your
-          regular routine. Instead of trying to change everything at once, focus on one realistic
-          behaviour and build from there.
-        </p>
+      <section className="tp-section tp-section--tint" id="habits">
+        <TopicHead eyebrow="Step by step" title="How to Build Healthier Habits?">
+          <p className="tp-lead">
+            Healthy habits are easier to maintain when you start small and make them part of your
+            regular routine. Instead of trying to change everything at once, focus on one realistic
+            behaviour and build from there.
+          </p>
+        </TopicHead>
 
-        <div className="hl-journey">
+        <ol className="tp-steps">
           {habitSteps.map((step, idx) => (
-            <div className="hl-journey-step" key={step.title}>
-              <div className="hl-journey-marker">
-                <span className="hl-journey-number">{idx + 1}</span>
+            <li className="tp-step tp-tint" key={step.title}>
+              <span className="tp-step__marker">{idx + 1}</span>
+              <div className="tp-step__body">
+                <h3 className="tp-step__title">{step.title}</h3>
+                <p className="tp-step__text">{step.text}</p>
               </div>
-              <div className="hl-journey-content">
-                <h3 className="hl-journey-title">{step.title}</h3>
-                <p className="hl-journey-text">{step.text}</p>
-              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Healthy Eating Habits */}
+      <section className="tp-section" id="eating">
+        <TopicHead eyebrow="On your plate" title="Healthy Eating Habits">
+          <p className="tp-lead">
+            Healthy eating isn't about following a perfect diet. It's about building healthy food and
+            habits that give your body the nutrients and energy it needs while being realistic enough
+            to maintain over time.
+          </p>
+        </TopicHead>
+
+        <div className="tp-cards">
+          {plateCards.map((card) => (
+            <div className="tp-card tp-tint" key={card.title}>
+              <span className="tp-card__icon tp-card__icon--emoji" aria-hidden="true">{card.icon}</span>
+              <h3 className="tp-card__title">{card.title}</h3>
+              <p className="tp-card__text">{card.text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Healthy Eating Habits */}
-      <section className="hl-section">
-        <h2 className="hl-section-title">Healthy Eating Habits</h2>
-        <p className="hl-section-text">
-          Healthy eating isn't about following a perfect diet. It's about building healthy food and
-          habits that give your body the nutrients and energy it needs while being realistic enough
-          to maintain over time.
-        </p>
-
-        <div className="hl-plate-wrap">
-          <div className="hl-cards-grid hl-cards-grid--2col">
-            {plateCards.map((card) => (
-              <div className="hl-card" key={card.title}>
-                <span className="hl-card-icon">{card.icon}</span>
-                <h3 className="hl-card-title">{card.title}</h3>
-                <p className="hl-card-text">{card.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Move More: Exercise for Everyday Health */}
-      <section className="hl-section">
-        <h2 className="hl-section-title">Move More: Exercise for Everyday Health</h2>
-        <p className="hl-section-text">
-          Regular physical activity supports your overall health, energy, mood, strength, and
-          mobility. You don't need to follow one perfect workout. The best exercise is one that
-          suits your goals, abilities, and lifestyle and that you can do consistently.
-        </p>
+      <section className="tp-section tp-section--white" id="exercise">
+        <TopicHead eyebrow="Movement" title="Move More: Exercise for Everyday Health">
+          <p className="tp-lead">
+            Regular physical activity supports your overall health, energy, mood, strength, and
+            mobility. You don't need to follow one perfect workout. The best exercise is one that
+            suits your goals, abilities, and lifestyle and that you can do consistently.
+          </p>
+        </TopicHead>
 
         <FlowRow items={exerciseFlow} />
       </section>
 
       {/* How Can You Manage Stress? */}
-      <section className="hl-section">
-        <h2 className="hl-section-title">How Can You Manage Stress?</h2>
-        <p className="hl-section-text">
-          Stress is a normal response to challenging situations, but ongoing stress can affect your
-          mood, sleep, concentration, and overall well-being. Stress management involves finding
-          healthy ways to reduce stress and respond to difficult situations more effectively.
-        </p>
+      <section className="tp-section" id="stress">
+        <TopicHead eyebrow="Calm" title="How Can You Manage Stress?">
+          <p className="tp-lead">
+            Stress is a normal response to challenging situations, but ongoing stress can affect your
+            mood, sleep, concentration, and overall well-being. Stress management involves finding
+            healthy ways to reduce stress and respond to difficult situations more effectively.
+          </p>
+        </TopicHead>
 
-        <div className="hl-cards-grid">
+        <div className="tp-cards">
           {stressCards.map((card, idx) => (
-            <div className="hl-card" key={card.title}>
-              <span className="hl-card-number">{idx + 1}</span>
-              <h3 className="hl-card-title">{card.title}</h3>
-              <p className="hl-card-text">{card.text}</p>
+            <div className="tp-card tp-tint" key={card.title}>
+              <span className="tp-card__icon tp-card__icon--num">{idx + 1}</span>
+              <h3 className="tp-card__title">{card.title}</h3>
+              <p className="tp-card__text">{card.text}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Brain Health */}
-      <section className="hl-section">
-        <h2 className="hl-section-title">Brain Health: How Can You Keep Your Brain Healthy?</h2>
-        <p className="hl-section-text">
-          Brain health is influenced by many everyday habits. Regular movement, nutritious food,
-          quality sleep, mental stimulation, and effective stress management can all support
-          healthy brain function as part of an overall healthy lifestyle.
-        </p>
+      <section className="tp-section tp-section--white" id="brain">
+        <TopicHead eyebrow="Brain health" title="Brain Health: How Can You Keep Your Brain Healthy?">
+          <p className="tp-lead">
+            Brain health is influenced by many everyday habits. Regular movement, nutritious food,
+            quality sleep, mental stimulation, and effective stress management can all support
+            healthy brain function as part of an overall healthy lifestyle.
+          </p>
+        </TopicHead>
 
         <FlowRow items={brainHealthFlow} />
       </section>
 
       {/* Creating Your Personal Health & Lifestyle Routine */}
-      <section className="hl-section">
-        <h2 className="hl-section-title">Creating Your Personal Health & Lifestyle Routine</h2>
-        <p className="hl-section-text">
-          A healthy routine doesn't have to be complicated. The goal is to create simple habits
-          around food, movement, sleep, and stress management that fit your lifestyle and can be
-          maintained over time.
-        </p>
+      <section className="tp-section tp-section--tint" id="routine">
+        <TopicHead eyebrow="Put it together" title="Creating Your Personal Health & Lifestyle Routine">
+          <p className="tp-lead">
+            A healthy routine doesn't have to be complicated. The goal is to create simple habits
+            around food, movement, sleep, and stress management that fit your lifestyle and can be
+            maintained over time.
+          </p>
+        </TopicHead>
 
-        <div className="hl-journey">
+        <ol className="tp-steps">
           {routineSteps.map((step, idx) => (
-            <div className="hl-journey-step" key={step.title}>
-              <div className="hl-journey-marker">
-                <span className="hl-journey-number">{idx + 1}</span>
+            <li className="tp-step tp-tint" key={step.title}>
+              <span className="tp-step__marker">{idx + 1}</span>
+              <div className="tp-step__body">
+                <h3 className="tp-step__title">{step.title}</h3>
+                <p className="tp-step__text">{step.text}</p>
               </div>
-              <div className="hl-journey-content">
-                <h3 className="hl-journey-title">{step.title}</h3>
-                <p className="hl-journey-text">{step.text}</p>
-              </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
       {/* Explore Health & Lifestyle Articles */}
-      <section className="hl-section">
-        <h2 className="hl-section-title">Explore Health & Lifestyle Articles</h2>
-        <p className="hl-section-text">
-          Explore practical, evidence-informed articles on healthy eating, exercise, sleep, stress
-          management, brain health, and everyday healthy habits.
-        </p>
+      <section className="tp-section" id="articles">
+        <TopicHead eyebrow="Read next" title="Explore Health & Lifestyle Articles">
+          <p className="tp-lead">
+            Explore practical, evidence-informed articles on healthy eating, exercise, sleep, stress
+            management, brain health, and everyday healthy habits.
+          </p>
+        </TopicHead>
 
         {articles.length === 0 ? (
-          <p style={{ fontSize: "18px", color: "#777", margin: "20px 0" }}>
+          <p className="tp-empty">
             No blogs available for this category.
           </p>
         ) : (
-        <div className="hl-articles-grid">
+        <div className="tp-articles">
           {articles.map((post) => (
-            <div className="post-card2" key={post.id}>
-              <div className="post-card2-image-wrapper">
+            <div className="tp-article" key={post.id}>
+              <div className="tp-article__media">
                 <img
                   src={post.image}
                   alt={post.title || "Health & lifestyle article"}
                   title={post.title || "MindWork360 Article"}
-                  className="post-card2-image"
+                  loading="lazy"
                 />
               </div>
-              <div className="post-card2-content">
-                <h3 className="post-card2-title">{post.title || "Untitled Article"}</h3>
-                <p className="post-card2-excerpt" dangerouslySetInnerHTML={{ __html: post.excerpt || "" }} />
-                <div className="post-card2-meta">
+              <div className="tp-article__body">
+                <h3 className="tp-article__title">{post.title || "Untitled Article"}</h3>
+                <p className="tp-article__excerpt" dangerouslySetInnerHTML={{ __html: post.excerpt || "" }} />
+                <div className="tp-article__meta">
                   <a
                     href={`/blogs/${post.slug}`}
-                    className="read-more-link2"
+                    className="tp-article__link"
                     onClick={(e) => {
                       e.preventDefault();
                       if (post.slug) navigate(`/blogs/${post.slug}`);
                     }}
                   >
-                    Read More →
+                    Read More <FaArrowRight aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -331,26 +368,23 @@ const HealthLifestylePage = () => {
         </div>
         )}
 
-        <div className="hl-view-all">
+        <div className="tp-more">
           <button
-            className="hl-view-all-btn"
+            className="tp-btn"
             onClick={() => navigate(`/blogs?category=${encodeURIComponent(CATEGORY_NAME)}`)}
           >
-            Explore All Health & Lifestyle Articles →
+            Explore All Health &amp; Lifestyle Articles <FaArrowRight aria-hidden="true" />
           </button>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="hl-section hl-faq-section">
-        <h2 className="hl-section-title">Frequently Asked Questions on Health & Lifestyle</h2>
-        {healthLifestyleFaqs.map((item) => (
-          <div className="faq-item" key={item.question}>
-            <p className="faq-question">{item.question}</p>
-            <p className="faq-answer">{item.answer}</p>
-          </div>
-        ))}
+      <section className="tp-section tp-section--tint" id="faq">
+        <TopicHead eyebrow="Questions" title="Frequently Asked Questions on Health & Lifestyle" />
+        <TopicFaq items={healthLifestyleFaqs} />
       </section>
+
+      <TopicCta />
 
       <Footer />
     </div>

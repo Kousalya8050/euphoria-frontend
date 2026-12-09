@@ -4,7 +4,21 @@ import { Helmet } from "react-helmet-async";
 import "./HomePage.css";
 import "./FAQPage.css";
 import "./PersonalGrowthPage.css";
+import "./TopicModern.css";
 import Footer from "./Footer_page";
+import { TopicHero, TopicHead, TopicFaq, TopicCta } from "./TopicShared";
+import {
+  FaArrowRight,
+  FaBullseye,
+  FaCompass,
+  FaGraduationCap,
+  FaMagnifyingGlass,
+  FaMountainSun,
+  FaMugHot,
+  FaRepeat,
+  FaSeedling,
+  FaUserGroup,
+} from "react-icons/fa6";
 import pgBanner from "./assets/banner_images/15.jpeg";
 
 const API_URL =
@@ -107,8 +121,19 @@ const PersonalGrowthPage = () => {
       .catch((err) => console.error("Failed to load personal growth articles:", err));
   }, []);
 
+  const everydayIcons = [
+    FaMagnifyingGlass,
+    FaRepeat,
+    FaBullseye,
+    FaMountainSun,
+    FaUserGroup,
+    FaGraduationCap,
+    FaCompass,
+    FaMugHot,
+  ];
+
   return (
-    <div className="pg-page">
+    <div className="tp-page tp-page--pg">
       <Helmet>
         <title>Personal Growth | Goals, Tips & Personal Development</title>
         <meta
@@ -120,162 +145,177 @@ const PersonalGrowthPage = () => {
       </Helmet>
 
       {/* Hero */}
-      <section className="pg-hero">
-        <img src={pgBanner} alt="" role="presentation" className="pg-hero-bg" />
-        <div className="pg-hero-scrim" />
-        <div className="pg-hero-inner">
-          <h1 className="pg-h1">Personal Growth</h1>
-          <p className="pg-hero-text">
-            Personal growth is the ongoing process of understanding yourself, developing new
-            skills, building healthier habits, and making choices that help you grow. It can shape
-            how you approach challenges, relationships, goals, and everyday life.
-          </p>
-        </div>
-      </section>
+      <TopicHero
+        eyebrow="Topic · Personal Growth"
+        title={<>Personal <em>Growth</em></>}
+        image={pgBanner}
+        jumps={[
+          { id: "everyday", label: "Everyday life" },
+          { id: "areas", label: "5 areas" },
+          { id: "causes", label: "What causes it" },
+          { id: "plan", label: "Growth plan" },
+          { id: "exercises", label: "Exercises" },
+          { id: "articles", label: "Articles" },
+          { id: "faq", label: "FAQ" },
+        ]}
+      >
+        Personal growth is the ongoing process of understanding yourself, developing new
+        skills, building healthier habits, and making choices that help you grow. It can shape
+        how you approach challenges, relationships, goals, and everyday life.
+      </TopicHero>
 
       {/* Personal Growth in Everyday Life */}
-      <section className="pg-section">
-        <h2 className="pg-section-title">Personal Growth in Everyday Life</h2>
-        <p className="pg-section-text">
-          Personal growth happens through the small choices we make every day. Learning from
-          experiences, changing unhelpful habits, and becoming more self-aware can help you move
-          toward the life you want.
-        </p>
+      <section className="tp-section" id="everyday">
+        <TopicHead eyebrow="The basics" title="Personal Growth in Everyday Life">
+          <p className="tp-lead">
+            Personal growth happens through the small choices we make every day. Learning from
+            experiences, changing unhelpful habits, and becoming more self-aware can help you move
+            toward the life you want.
+          </p>
+        </TopicHead>
 
-        <div className="pg-cards-grid">
-          {everydayLifeCards.map((card, idx) => (
-            <div className="pg-card" key={card.title}>
-              <span className="pg-card-number">{idx + 1}</span>
-              <h3 className="pg-card-title">{card.title}</h3>
-              <p className="pg-card-text">{card.text}</p>
-            </div>
-          ))}
+        <div className="tp-cards">
+          {everydayLifeCards.map((card, idx) => {
+            const Icon = everydayIcons[idx % everydayIcons.length];
+            return (
+              <div className="tp-card tp-tint" key={card.title}>
+                <span className="tp-card__icon" aria-hidden="true"><Icon /></span>
+                <span className="tp-card__num">{String(idx + 1).padStart(2, "0")}</span>
+                <h3 className="tp-card__title">{card.title}</h3>
+                <p className="tp-card__text">{card.text}</p>
+              </div>
+            );
+          })}
         </div>
       </section>
 
       {/* The 5 Areas of Personal Growth */}
-      <section className="pg-section">
-        <h2 className="pg-section-title">The 5 Areas of Personal Growth</h2>
-        <p className="pg-section-text">
-          Personal growth can happen in different parts of life. Focusing on these five areas can
-          help you understand where you want to grow and set more meaningful personal growth
-          goals.
-        </p>
+      <section className="tp-section tp-section--white" id="areas">
+        <TopicHead eyebrow="Where to grow" title="The 5 Areas of Personal Growth">
+          <p className="tp-lead">
+            Personal growth can happen in different parts of life. Focusing on these five areas can
+            help you understand where you want to grow and set more meaningful personal growth
+            goals.
+          </p>
+        </TopicHead>
 
-        <div className="pg-masonry">
+        <div className="tp-quotes tp-quotes--5">
           {fiveAreasTiles.map((tile) => (
-            <div className="pg-masonry-tile" key={tile.title}>
-              <p className="pg-masonry-quote">{tile.title}</p>
-              <p className="pg-masonry-caption">{tile.text}</p>
+            <div className="tp-quote tp-quote--plain tp-tint" key={tile.title}>
+              <p className="tp-quote__text">{tile.title}</p>
+              <p className="tp-quote__caption">{tile.text}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* What Causes Personal Growth? */}
-      <section className="pg-section">
-        <h2 className="pg-section-title">What Causes Personal Growth?</h2>
-        <p className="pg-section-text">
-          Personal growth can come from many sources. Sometimes we actively choose to grow, while
-          at other times life experiences push us to change, learn, and adapt.
-        </p>
+      <section className="tp-section" id="causes">
+        <TopicHead eyebrow="Sources of change" title="What Causes Personal Growth?">
+          <p className="tp-lead">
+            Personal growth can come from many sources. Sometimes we actively choose to grow, while
+            at other times life experiences push us to change, learn, and adapt.
+          </p>
+        </TopicHead>
 
-        <div className="pg-cards-grid pg-cards-grid--3col">
+        <div className="tp-cards tp-cards--3">
           {causesCards.map((card, idx) => (
-            <div className="pg-card" key={card.title}>
-              <span className="pg-card-number">{idx + 1}</span>
-              <h3 className="pg-card-title">{card.title}</h3>
-              <p className="pg-card-text">{card.text}</p>
+            <div className="tp-card tp-tint" key={card.title}>
+              <span className="tp-card__icon tp-card__icon--num">{idx + 1}</span>
+              <h3 className="tp-card__title">{card.title}</h3>
+              <p className="tp-card__text">{card.text}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Create Your Personal Growth Plan */}
-      <section className="pg-section">
-        <h2 className="pg-section-title">Create Your Personal Growth Plan</h2>
-        <p className="pg-section-text">
-          A personal growth plan gives you a clear direction instead of trying to change
-          everything at once. Start by understanding where you are, decide what you want to
-          improve, and take small, consistent steps toward your goals.
-        </p>
+      <section className="tp-section tp-section--tint" id="plan">
+        <TopicHead eyebrow="Step by step" title="Create Your Personal Growth Plan">
+          <p className="tp-lead">
+            A personal growth plan gives you a clear direction instead of trying to change
+            everything at once. Start by understanding where you are, decide what you want to
+            improve, and take small, consistent steps toward your goals.
+          </p>
+        </TopicHead>
 
-        <div className="pg-journey">
+        <ol className="tp-steps">
           {growthPlanSteps.map((step, idx) => (
-            <div className="pg-journey-step" key={step.title}>
-              <div className="pg-journey-marker">
-                <span className="pg-journey-number">{idx + 1}</span>
+            <li className="tp-step tp-tint" key={step.title}>
+              <span className="tp-step__marker">{idx + 1}</span>
+              <div className="tp-step__body">
+                <h3 className="tp-step__title">{step.title}</h3>
+                <p className="tp-step__text">{step.text}</p>
               </div>
-              <div className="pg-journey-content">
-                <h3 className="pg-journey-title">{step.title}</h3>
-                <p className="pg-journey-text">{step.text}</p>
-              </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
 
-        <p className="pg-section-text" style={{ marginTop: "45px" }}>
-          Small, consistent progress matters more than trying to change everything at once.
+        <p className="tp-callout">
+          <FaSeedling aria-hidden="true" />
+          <span>Small, consistent progress matters more than trying to change everything at once.</span>
         </p>
       </section>
 
       {/* Simple Exercises for Personal Growth */}
-      <section className="pg-section">
-        <h2 className="pg-section-title">Simple Exercises for Personal Growth</h2>
-        <p className="pg-section-text">
-          You don't need a major life change to work on personal growth. Simple exercises can help
-          you build self-awareness, clarify your goals, and develop habits that support ongoing
-          personal development.
-        </p>
+      <section className="tp-section" id="exercises">
+        <TopicHead eyebrow="Try this" title="Simple Exercises for Personal Growth">
+          <p className="tp-lead">
+            You don't need a major life change to work on personal growth. Simple exercises can help
+            you build self-awareness, clarify your goals, and develop habits that support ongoing
+            personal development.
+          </p>
+        </TopicHead>
 
-        <div className="pg-cards-grid pg-cards-grid--3col">
+        <div className="tp-cards tp-cards--3">
           {exercisesCards.map((card, idx) => (
-            <div className="pg-card" key={card.title}>
-              <span className="pg-card-number">{idx + 1}</span>
-              <h3 className="pg-card-title">{card.title}</h3>
-              <p className="pg-card-text">{card.text}</p>
+            <div className="tp-card tp-tint" key={card.title}>
+              <span className="tp-card__icon tp-card__icon--num">{idx + 1}</span>
+              <h3 className="tp-card__title">{card.title}</h3>
+              <p className="tp-card__text">{card.text}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Explore Personal Growth Articles */}
-      <section className="pg-section">
-        <h2 className="pg-section-title">Explore Personal Growth Articles</h2>
-        <p className="pg-section-text">
-          Explore practical articles on self-awareness, habits, confidence, motivation, personal
-          growth goals, personal development, and building a more intentional life.
-        </p>
+      <section className="tp-section tp-section--white" id="articles">
+        <TopicHead eyebrow="Read next" title="Explore Personal Growth Articles">
+          <p className="tp-lead">
+            Explore practical articles on self-awareness, habits, confidence, motivation, personal
+            growth goals, personal development, and building a more intentional life.
+          </p>
+        </TopicHead>
 
         {articles.length === 0 ? (
-          <p style={{ fontSize: "18px", color: "#777", margin: "20px 0" }}>
+          <p className="tp-empty">
             No blogs available for this category.
           </p>
         ) : (
-        <div className="pg-articles-grid">
+        <div className="tp-articles">
           {articles.map((post) => (
-            <div className="post-card2" key={post.id}>
-              <div className="post-card2-image-wrapper">
+            <div className="tp-article" key={post.id}>
+              <div className="tp-article__media">
                 <img
                   src={post.image}
                   alt={post.title || "Personal growth article"}
                   title={post.title || "MindWork360 Article"}
-                  className="post-card2-image"
+                  loading="lazy"
                 />
               </div>
-              <div className="post-card2-content">
-                <h3 className="post-card2-title">{post.title || "Untitled Article"}</h3>
-                <p className="post-card2-excerpt" dangerouslySetInnerHTML={{ __html: post.excerpt || "" }} />
-                <div className="post-card2-meta">
+              <div className="tp-article__body">
+                <h3 className="tp-article__title">{post.title || "Untitled Article"}</h3>
+                <p className="tp-article__excerpt" dangerouslySetInnerHTML={{ __html: post.excerpt || "" }} />
+                <div className="tp-article__meta">
                   <a
                     href={`/blogs/${post.slug}`}
-                    className="read-more-link2"
+                    className="tp-article__link"
                     onClick={(e) => {
                       e.preventDefault();
                       if (post.slug) navigate(`/blogs/${post.slug}`);
                     }}
                   >
-                    Read More →
+                    Read More <FaArrowRight aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -284,26 +324,23 @@ const PersonalGrowthPage = () => {
         </div>
         )}
 
-        <div className="pg-view-all">
+        <div className="tp-more">
           <button
-            className="pg-view-all-btn"
+            className="tp-btn"
             onClick={() => navigate(`/blogs?category=${encodeURIComponent(CATEGORY_NAME)}`)}
           >
-            Explore All Personal Growth Articles →
+            Explore All Personal Growth Articles <FaArrowRight aria-hidden="true" />
           </button>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="pg-section pg-faq-section">
-        <h2 className="pg-section-title">Frequently Asked Questions About Personal Growth</h2>
-        {personalGrowthFaqs.map((item) => (
-          <div className="faq-item" key={item.question}>
-            <p className="faq-question">{item.question}</p>
-            <p className="faq-answer">{item.answer}</p>
-          </div>
-        ))}
+      <section className="tp-section tp-section--tint" id="faq">
+        <TopicHead eyebrow="Questions" title="Frequently Asked Questions About Personal Growth" />
+        <TopicFaq items={personalGrowthFaqs} />
       </section>
+
+      <TopicCta />
 
       <Footer />
     </div>

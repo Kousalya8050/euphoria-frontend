@@ -832,3 +832,365 @@
 }
 
 }
+/* ===== MindWork360 restyle ===== */
+/* Page root is a fragment: main content is scoped to .therapy-container, and the
+   newsletter / benefits blocks that follow it are scoped via `.therapy-container ~ ...`. */
+.therapy-container {
+  max-width: 1080px;
+  padding: 0 24px;
+  font-family: var(--mw-sans);
+  color: var(--mw-text);
+  box-sizing: border-box;
+}
+
+/* Plain page header */
+.therapy-container .psy_heading_h3 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  line-height: 1.12;
+  color: var(--mw-ink);
+  margin: 0 !important;
+  padding: 64px 0 56px;
+}
+.therapy-container .psy_heading_h3::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: var(--mw-gold);
+}
+
+/* Intro */
+.therapy-container .psy-intro-section {
+  align-items: center;
+  gap: 56px;
+  margin-bottom: 72px;
+}
+.therapy-container .psy-intro-bg-box {
+  background: var(--mw-cream);
+  border: 1px solid var(--mw-line);
+  border-radius: var(--mw-r-lg);
+  top: -20px;
+  left: -20px;
+  right: auto;
+  bottom: auto;
+  width: 80%;
+  height: 90%;
+}
+.therapy-container .psy-intro-img {
+  display: block;
+  border-radius: var(--mw-r-md);
+  box-shadow: var(--mw-shadow-sm);
+}
+.therapy-container .psy-intro-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mw-sans);
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  line-height: 1.4;
+  color: var(--mw-gold);
+  margin: 0 0 18px;
+}
+.therapy-container .psy-intro-title::before {
+  content: "";
+  flex: 0 0 32px;
+  height: 1px;
+  background: var(--mw-gold);
+}
+.therapy-container .psy-intro-paragraph {
+  font-family: var(--mw-sans);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--mw-text);
+  margin: 0 0 16px;
+}
+
+/* Section heading */
+.therapy-container .psy-main-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.2;
+  color: var(--mw-ink);
+  padding-top: 72px;
+  border-top: 1px solid var(--mw-line);
+}
+.therapy-container .psy-main-heading::after {
+  content: "";
+  width: 40px;
+  height: 1px;
+  background: var(--mw-gold);
+}
+
+/* Therapy blocks: remove decorative circles, align images */
+.therapy-container .circle-image,
+.therapy-container .green-circle,
+.therapy-container .green-circle1,
+.therapy-container .green-circle2,
+.therapy-container .green-circle3,
+.therapy-container .green-circle4,
+.therapy-container .green-circle5 {
+  display: none !important;
+}
+.therapy-container .offset-image-left {
+  left: 0;
+}
+.therapy-container .therapy-type-block {
+  align-items: center;
+  gap: 56px;
+  margin: 56px 0 0;
+}
+.therapy-container .therapy-type-block:last-child {
+  margin-bottom: 24px;
+}
+.therapy-container .therapy-image-wrapper {
+  min-height: 250px;
+}
+.therapy-container .therapy-img,
+.therapy-container .therapy-img1,
+.therapy-container .therapy-img2,
+.therapy-container .therapy-img3 {
+  border-radius: var(--mw-r-md);
+  box-shadow: var(--mw-shadow-sm);
+}
+.therapy-container .therapy-img1 {
+  width: 350px;
+}
+.therapy-container .therapy-text h4,
+.therapy-container .therapy-text h5 {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: 1.6rem;
+  line-height: 1.25;
+  color: var(--mw-ink);
+  margin: 0 0 14px;
+}
+.therapy-container .therapy-text h5 {
+  font-size: 1.3rem;
+  margin-top: 24px;
+}
+.therapy-container .therapy-text ul {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 1rem;
+}
+.therapy-container .therapy-text li {
+  font-family: var(--mw-sans);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--mw-text);
+  margin-bottom: 10px;
+}
+.therapy-container .therapy-text li::marker {
+  color: var(--mw-gold);
+}
+.therapy-container .therapy-text li strong {
+  font-weight: 500;
+  color: var(--mw-ink);
+}
+
+/* Newsletter (sibling of .therapy-container) */
+.therapy-container ~ .newsletter-section {
+  background: var(--mw-cream);
+  border-top: 1px solid var(--mw-line);
+  border-bottom: 1px solid var(--mw-line);
+  padding: 72px max(24px, calc((100% - 1032px) / 2));
+  margin-top: 72px;
+  align-items: center;
+  box-sizing: border-box;
+  font-family: var(--mw-sans);
+}
+.therapy-container ~ .newsletter-section .newsletter-left h3 {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  line-height: 1.2;
+  color: var(--mw-ink);
+  margin: 0 0 16px;
+}
+.therapy-container ~ .newsletter-section .newsletter-left p {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--mw-text);
+  margin: 0;
+}
+.therapy-container ~ .newsletter-section .newsletter-form {
+  background: #fff;
+  border: 1px solid var(--mw-line);
+  border-radius: var(--mw-r-md);
+  box-shadow: var(--mw-shadow-sm);
+  padding: 28px;
+  box-sizing: border-box;
+}
+.therapy-container ~ .newsletter-section .newsletter-form form {
+  display: flex;
+  flex-direction: column;
+}
+.therapy-container ~ .newsletter-section .newsletter-form label {
+  font-family: var(--mw-sans);
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--mw-ink);
+  margin: 0 0 8px;
+}
+.therapy-container ~ .newsletter-section .newsletter-form input[type="text"],
+.therapy-container ~ .newsletter-section .newsletter-form input[type="email"] {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--mw-line);
+  border-radius: var(--mw-r-sm);
+  background: #fff;
+  font-family: var(--mw-sans);
+  font-size: 1rem;
+  color: var(--mw-ink);
+  margin: 0 0 16px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.therapy-container ~ .newsletter-section .newsletter-form input:focus {
+  outline: none;
+  border-color: var(--mw-brand);
+  box-shadow: 0 0 0 4px rgba(31, 87, 6, 0.12);
+}
+.therapy-container ~ .newsletter-section .newsletter-form button {
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  align-self: flex-start;
+  margin: 4px 0 0;
+  padding: 12px 28px;
+  background: var(--mw-brand);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--mw-sans);
+  font-weight: 500;
+  font-size: 1rem;
+  transition: background-color 0.2s ease;
+}
+.therapy-container ~ .newsletter-section .newsletter-form button:hover {
+  background: var(--mw-brand-dark);
+}
+
+/* "How can therapy help" block */
+.therapy-container ~ .desktop-layout {
+  padding: 56px 0 16px;
+}
+.therapy-container ~ .desktop-layout .therapy-center-text,
+.therapy-container ~ .therapy-benefits-wrapper-mobile .therapy-center-text {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: var(--mw-ink);
+}
+.therapy-container ~ .desktop-layout .benefit-text,
+.therapy-container ~ .therapy-benefits-wrapper-mobile .benefit-text {
+  font-family: var(--mw-sans);
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--mw-brand);
+}
+
+@media (max-width: 1260px) {
+  .therapy-container .therapy-image-wrapper {
+    min-height: 0;
+  }
+  .therapy-container .therapy-type-block {
+    gap: 24px !important;
+  }
+  .therapy-container .therapy-text {
+    text-align: left;
+  }
+}
+@media (max-width: 1234px) {
+  .therapy-container .psy-intro-title {
+    justify-content: center;
+  }
+}
+@media (max-width: 992px) {
+  .therapy-container .psy_heading_h3 {
+    padding: 48px 0 40px;
+  }
+  .therapy-container .psy-intro-section {
+    gap: 28px;
+    margin-bottom: 56px;
+  }
+  .therapy-container .psy-main-heading {
+    padding-top: 56px;
+  }
+  .therapy-container ~ .newsletter-section {
+    width: 100%;
+    padding: 56px 24px;
+    margin-top: 56px;
+    row-gap: 28px;
+  }
+  .therapy-container ~ .newsletter-section .newsletter-form {
+    padding: 24px;
+  }
+  .therapy-container ~ .newsletter-section .newsletter-form button {
+    align-self: center;
+  }
+  .therapy-container ~ .therapy-benefits-wrapper-mobile {
+    padding: 56px 20px 8px;
+    box-sizing: border-box;
+  }
+}
+@media (max-width: 576px) {
+  .therapy-container {
+    padding: 0 18px;
+  }
+  .therapy-container .psy_heading_h3 {
+    padding: 40px 0 32px;
+  }
+  .therapy-container .therapy-image-wrapper img,
+  .therapy-container .therapy-img,
+  .therapy-container .therapy-img1,
+  .therapy-container .therapy-img2,
+  .therapy-container .therapy-img3 {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .therapy-container .therapy-text {
+    width: 100%;
+  }
+  .therapy-container .psy-main-heading {
+    padding-top: 44px;
+  }
+  .therapy-container ~ .newsletter-section {
+    padding: 44px 18px;
+    margin-top: 44px;
+  }
+  .therapy-container ~ .newsletter-section .newsletter-form {
+    padding: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .therapy-container ~ .newsletter-section .newsletter-form input,
+  .therapy-container ~ .newsletter-section .newsletter-form button {
+    transition: none;
+  }
+}
+
+
+/* ===== Full-width layout: content spans the screen inside the site gutter ===== */
+.therapy-container {
+  max-width: none !important;
+}
+
+.therapy-container {
+  padding-left: var(--mw-gutter) !important;
+  padding-right: var(--mw-gutter) !important;
+}

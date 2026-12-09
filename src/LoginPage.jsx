@@ -4,8 +4,11 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
+import { FaBookOpen, FaCirclePlay, FaHandHoldingHeart } from 'react-icons/fa6';
 import './LoginPage.css';
+import './LoginModern.css';
 import rightWave from './assets/homepage/wave-middle-right.png';
+import logo from './assets/header/320px90pxwithoutbackground.png';
 
 const LoginPage = () => {
 
@@ -25,14 +28,44 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="login-page-container">
+    <div className="login-page-container lgn-page">
       <Helmet>
         <title>Login | MindWork360</title>
         <meta name="description" content="Log in to your MindWork360 account to access mental health resources, community forums, and personalized content." />
       </Helmet>
         <img src={rightWave} alt="" title="" className="decorative-wave-l left-waves-l" />
         <img src={rightWave} alt="" title="" className="decorative-wave-l right-wave-l" />
-      <div className="login-form-wrapper">
+      <div className="lgn-shell">
+      <aside className="lgn-panel">
+        <div className="lgn-panel__inner">
+          <span className="lgn-panel__logo">
+            <img src={logo} alt="MindWork360" title="MindWork360" />
+          </span>
+          <span className="lgn-eyebrow">Welcome back</span>
+          <p className="lgn-panel__title">
+            Good to see you <em>again</em>.
+          </p>
+          <p className="lgn-panel__text">
+            Log in to pick up where you left off with MindWork360, a community for people who want to better
+            understand their mental health, relationships and everyday life.
+          </p>
+          <ul className="lgn-panel__list">
+            <li>
+              <span className="lgn-panel__icon"><FaBookOpen aria-hidden="true" /></span>
+              <span>Articles with practical insights</span>
+            </li>
+            <li>
+              <span className="lgn-panel__icon"><FaCirclePlay aria-hidden="true" /></span>
+              <span>Video lessons</span>
+            </li>
+            <li>
+              <span className="lgn-panel__icon"><FaHandHoldingHeart aria-hidden="true" /></span>
+              <span>Curated mental health resources</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+      <div className="login-form-wrapper lgn-card">
         <h1 className="seo-only">Login | MindWork360</h1>
         <h2 className="seo-only">Access Your MindWork360 Account</h2>
         <h2>Log in</h2>
@@ -79,6 +112,7 @@ const LoginPage = () => {
         <div className="signup-link">
           <p>Don't have an account? <Link to="/signup">Sign up</Link></p>
         </div>
+      </div>
       </div>
     </div>
   );

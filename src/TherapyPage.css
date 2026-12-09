@@ -476,3 +476,532 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== MindWork360 restyle ===== */
+/* Scoped under .ts-page (unique to this page). Same block is repeated in each topic page CSS. */
+.ts-page {
+  font-family: var(--mw-sans);
+  color: var(--mw-text);
+  background: var(--mw-ivory);
+}
+
+/* Banner: dark forest shade over the photo, left-aligned white text, no glass card */
+.ts-page .ts-hero {
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 420px;
+  margin: 8px 16px 0;
+  padding: 64px 0;
+  border-radius: var(--mw-r-lg);
+  text-align: left;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -30px rgba(10, 40, 4, 0.45);
+}
+
+.ts-page .ts-hero-scrim {
+  background: var(--mw-banner-shade);
+}
+
+.ts-page .ts-hero-inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.ts-page .ts-h1 {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  margin: 0 0 20px;
+}
+
+.ts-page .ts-h1::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--mw-gold-soft);
+  margin-bottom: 22px;
+}
+
+.ts-page .ts-hero-text {
+  font-family: var(--mw-sans);
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 640px;
+  margin: 0;
+}
+
+/* Sections */
+.ts-page .ts-section {
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 72px 24px 0;
+}
+
+.ts-page .ts-faq-section {
+  padding-bottom: 88px;
+}
+
+.ts-page .ts-section-title {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--mw-ink);
+  margin: 0 0 40px;
+}
+
+.ts-page .ts-section-title::after {
+  width: 40px;
+  height: 1px;
+  border-radius: 0;
+  background: var(--mw-gold);
+  margin: 20px auto 0;
+}
+
+.ts-page .ts-section-title + .ts-section-text {
+  margin-top: -16px;
+}
+
+.ts-page .ts-section-text {
+  font-family: var(--mw-sans);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--mw-text);
+  max-width: 720px;
+  margin: 0 auto 40px;
+}
+
+/* Cards */
+.ts-page .ts-cards-grid,
+.ts-page .ts-masonry {
+  gap: 24px;
+}
+
+.ts-page .ts-card,
+.ts-page .ts-masonry-tile,
+.ts-page .ts-journey-content {
+  background: #fff;
+  border: 1px solid var(--mw-line);
+  border-radius: var(--mw-r-md);
+  box-shadow: var(--mw-shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.ts-page .ts-card {
+  padding: 28px 24px 26px;
+}
+
+.ts-page .ts-card:hover,
+.ts-page .ts-masonry-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--mw-shadow-md);
+  border-color: rgba(31, 87, 6, 0.3);
+}
+
+.ts-page .ts-card-number {
+  width: 32px;
+  height: 32px;
+  background: var(--mw-brand-soft);
+  color: var(--mw-brand);
+  font-family: var(--mw-sans);
+  font-weight: 500;
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+}
+
+.ts-page .ts-card-title {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  color: var(--mw-ink);
+  margin: 0 0 10px;
+}
+
+.ts-page .ts-card-text {
+  font-family: var(--mw-sans);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--mw-text);
+}
+
+/* Journey timeline */
+.ts-page .ts-journey {
+  max-width: 760px;
+}
+
+.ts-page .ts-journey-number {
+  background: var(--mw-brand);
+  font-family: var(--mw-sans);
+  font-weight: 500;
+  font-size: 1rem;
+  box-shadow: 0 0 0 6px var(--mw-ivory);
+}
+
+.ts-page .ts-journey-marker::after {
+  width: 1px;
+  background: var(--mw-gold-soft);
+}
+
+.ts-page .ts-journey-content {
+  padding: 22px 26px;
+}
+
+.ts-page .ts-journey-title {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--mw-ink);
+  margin: 0 0 8px;
+}
+
+.ts-page .ts-journey-text {
+  font-family: var(--mw-sans);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--mw-text);
+}
+
+/* Quote tiles */
+.ts-page .ts-masonry-tile {
+  padding: 26px 24px 24px;
+}
+
+.ts-page .ts-masonry-quote {
+  font-family: var(--mw-serif-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  color: var(--mw-ink);
+  margin: 0 0 12px;
+}
+
+.ts-page .ts-masonry-caption {
+  font-family: var(--mw-sans);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--mw-muted);
+}
+
+/* Article cards (shared .post-card2 markup, scoped to this page) */
+.ts-page .ts-articles-grid {
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.ts-page .post-card2 {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  justify-self: stretch;
+  padding: 0;
+  background: #fff;
+  border: 1px solid var(--mw-line);
+  border-radius: var(--mw-r-md);
+  box-shadow: var(--mw-shadow-sm);
+  overflow: hidden;
+  text-align: left;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.ts-page .post-card2:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--mw-shadow-md);
+  border-color: rgba(31, 87, 6, 0.3);
+}
+
+.ts-page .post-card2-image-wrapper {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+
+.ts-page .post-card2-image {
+  height: 220px;
+  border-radius: 0;
+}
+
+.ts-page .post-card2-content {
+  padding: 22px 24px 24px;
+}
+
+.ts-page .post-card2-title {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--mw-ink);
+}
+
+.ts-page .post-card2-excerpt {
+  font-family: var(--mw-sans);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--mw-text);
+}
+
+.ts-page .post-card2-meta {
+  font-size: 0.9rem;
+}
+
+.ts-page .read-more-link2 {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-family: var(--mw-sans);
+  font-weight: 500;
+  color: var(--mw-brand);
+}
+
+/* Primary button */
+.ts-page .ts-view-all-btn {
+  min-height: 44px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mw-brand);
+  color: #fff;
+  font-family: var(--mw-sans);
+  font-weight: 500;
+  font-size: 1rem;
+  box-shadow: none;
+  transition: background-color 0.2s ease;
+}
+
+.ts-page .ts-view-all-btn:hover {
+  transform: none;
+  background: var(--mw-brand-dark);
+  box-shadow: none;
+}
+
+/* FAQ */
+.ts-page .ts-faq-section .faq-item {
+  max-width: 880px;
+  margin: 0 auto 14px;
+  padding: 20px 24px;
+  background: #fff;
+  border: 1px solid var(--mw-line);
+  border-radius: var(--mw-r-sm);
+  box-shadow: none;
+  text-align: left;
+}
+
+.ts-page .ts-faq-section .faq-question {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  color: var(--mw-ink);
+  margin: 0 0 8px;
+}
+
+.ts-page .ts-faq-section .faq-answer {
+  font-family: var(--mw-sans);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--mw-text);
+  margin: 0;
+}
+
+@media (max-width: 992px) {
+  .ts-page .ts-hero {
+    min-height: 360px;
+  }
+
+  .ts-page .ts-section {
+    padding-top: 56px;
+  }
+
+  .ts-page .ts-faq-section {
+    padding-bottom: 72px;
+  }
+}
+
+@media (max-width: 576px) {
+  .ts-page .ts-hero {
+    min-height: 0;
+    margin: 8px 10px 0;
+    padding: 48px 0;
+    border-radius: 20px;
+  }
+
+  .ts-page .ts-hero-inner {
+    padding: 0 20px;
+  }
+
+  .ts-page .ts-hero-text {
+    font-size: 1.05rem;
+  }
+
+  .ts-page .ts-section {
+    padding: 44px 20px 0;
+  }
+
+  .ts-page .ts-faq-section {
+    padding-bottom: 56px;
+  }
+
+  .ts-page .ts-section-title {
+    margin-bottom: 32px;
+  }
+
+  .ts-page .ts-section-text {
+    font-size: 1rem;
+    margin-bottom: 32px;
+  }
+
+  .ts-page .ts-cards-grid,
+  .ts-page .ts-masonry,
+  .ts-page .ts-articles-grid {
+    gap: 16px;
+  }
+
+  .ts-page .ts-journey-content {
+    padding: 18px 20px;
+  }
+
+  .ts-page .ts-faq-section .faq-item {
+    padding: 18px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-page .ts-card,
+  .ts-page .ts-masonry-tile,
+  .ts-page .post-card2,
+  .ts-page .ts-view-all-btn {
+    transition: none;
+  }
+
+  .ts-page .ts-card:hover,
+  .ts-page .ts-masonry-tile:hover,
+  .ts-page .post-card2:hover {
+    transform: none;
+  }
+}
+
+/* Therapy-only blocks */
+.ts-page .ts-journey-subitem-title {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: var(--mw-ink);
+}
+
+.ts-page .ts-journey-subitem-text {
+  font-family: var(--mw-sans);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--mw-text);
+}
+
+.ts-page .ts-compare {
+  gap: 24px;
+}
+
+.ts-page .ts-compare-col {
+  background: #fff;
+  border: 1px solid var(--mw-line);
+  border-radius: var(--mw-r-md);
+  box-shadow: var(--mw-shadow-sm);
+  padding: 28px;
+}
+
+.ts-page .ts-compare-header {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: 1.4rem;
+  color: var(--mw-ink);
+  background: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--mw-line);
+  padding: 0 0 16px;
+  text-align: left;
+}
+
+.ts-page .ts-compare-item {
+  border-top-color: var(--mw-line);
+}
+
+.ts-page .ts-compare-item-title {
+  font-family: var(--mw-sans);
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--mw-brand);
+}
+
+.ts-page .ts-compare-item-text {
+  font-family: var(--mw-sans);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--mw-text);
+}
+
+.ts-page .ts-tagline {
+  font-family: var(--mw-sans);
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--mw-brand);
+  background: var(--mw-brand-soft);
+  border-radius: 999px;
+  padding: 12px 24px;
+}
+
+@media (max-width: 576px) {
+  .ts-page .ts-compare-col {
+    padding: 22px 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .ts-page .ts-hero-scrim {
+    background: linear-gradient(180deg, rgba(10, 34, 4, 0.78) 0%, rgba(16, 52, 6, 0.88) 100%);
+  }
+}
+
+/* Balanced rows: 3 or 6 items sit in 3 columns instead of leaving a half-empty row */
+@media (min-width: 993px) {
+  .ts-masonry:has(> :nth-child(6):last-child),
+  .ts-masonry:has(> :nth-child(3):last-child),
+  .ts-cards-grid:has(> :nth-child(6):last-child),
+  .ts-cards-grid:has(> :nth-child(3):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+
+/* ===== Full-width layout: content spans the screen inside the site gutter ===== */
+.ts-page .ts-section,
+.ts-page .ts-hero-inner,
+.ts-page .ts-masonry {
+  max-width: none !important;
+}
+
+.ts-page .ts-section,
+.ts-page .ts-hero-inner {
+  padding-left: var(--mw-gutter) !important;
+  padding-right: var(--mw-gutter) !important;
+}

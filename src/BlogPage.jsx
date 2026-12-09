@@ -5,6 +5,9 @@ import { Helmet } from 'react-helmet-async';
 
 import './BlogPage.css';
 import './Disclaimer.css';
+import './BlogPageModern.css';
+import { Link } from "react-router-dom";
+import { FaArrowRight, FaLayerGroup, FaCirclePlay, FaRss } from "react-icons/fa6";
 import Footer from "./Footer_page";
 
 // Import your assets - you will need to add these images to your project
@@ -108,8 +111,9 @@ const BlogPostCard = ({ post }) => {
   };
 
   return (
-    <div className="post-card">
+    <div className="post-card bp-card">
       <div className="post-card-image-wrapper">
+        {post.category && <span className="bp-card__pill">{post.category}</span>}
         <img
           src={getSafeImageUrl(post.image)}
           alt={post.title || "Blog image"}
@@ -139,14 +143,14 @@ const BlogPostCard = ({ post }) => {
             handleReadMore();
           }}
         >
-          Read More →
+          Read More <FaArrowRight className="bp-card__arrow" aria-hidden="true" />
         </a>
 
           <span className="post-card-author-date">
             Admin &nbsp;·&nbsp;
             {post.created_at
               ? new Date(post.created_at).toLocaleDateString()
-              : ""}
+              : post.date || ""}
           </span>
         </div>
       </div>
@@ -271,7 +275,7 @@ const BlogPage = () => {
 
 
   return (
-    <div className="blog-page-container">
+    <div className="blog-page-container bp-page">
       <Helmet>
         <title>MindWork360 Blog | Mental Health & Psychology Articles</title>
         <meta name="description" content="Explore the MindWork360 blog for expert insights on mental health, psychology, relationships, personal growth, and emotional well-being." />
@@ -281,13 +285,23 @@ const BlogPage = () => {
       <main className="blog-content">
         <h1 className="seo-only">Blogs | Psychology & Mental Health Articles | MindWork360</h1>
         <h2 className="seo-only">Psychology & Mental Health Articles — MindWork360 Blog</h2>
-        <header className="blog-header">
-          <p className="blog-subtitle">Blogs</p>
-          <h1 className="blog-main-title">A Place To Have Fun, Learn and Heal</h1>
+        <header className="blog-header bp-hero">
+          <div className="bp-hero__inner">
+            <p className="blog-subtitle">Blogs</p>
+            <h1 className="blog-main-title">A Place To Have Fun, Learn and <em>Heal</em></h1>
+            <p className="bp-hero__lead">
+              Articles on psychology, mental health, relationships and personal growth,
+              written to help you understand yourself and the people around you.
+            </p>
+          </div>
         </header>
 
         {/* ✅ TAGS SECTION */}
-        <section className="tags-section-wrapper">
+        <section className="tags-section-wrapper bp-filter">
+          <div className="bp-filter__label">
+            <span className="bp-filter__icon"><FaLayerGroup aria-hidden="true" /></span>
+            <span>Browse by topic</span>
+          </div>
           <div className="tags-container">
             {(tags.length > 0 ? visibleTags : []).map((tag, index) => (
              <button
@@ -350,7 +364,7 @@ const BlogPage = () => {
             No blogs available for this category.
           </p>
         ) : (
-        <section className="posts-grid">
+        <section className={`posts-grid bp-grid${selectedCategory === null ? " bp-grid--all" : ""}`}>
           {(Array.isArray(filteredPosts) ? filteredPosts : []).slice(0, visibleCount).map(post => (
             <BlogPostCard key={post.id} post={post} />
           ))}
@@ -403,6 +417,21 @@ const BlogPage = () => {
                       </div>
                       
                     </footer> */}
+                    <section className="bp-cta">
+                      <div className="bp-cta__text">
+                        <span className="bp-cta__eyebrow">Keep exploring</span>
+                        <h2 className="bp-cta__title">Prefer to <em>watch</em>, or catch up on the news?</h2>
+                        <p>Explore our video lessons, or browse the latest mental health news and updates.</p>
+                      </div>
+                      <div className="bp-cta__actions">
+                        <Link to="/videolessons" className="bp-btn bp-btn--gold">
+                          <FaCirclePlay aria-hidden="true" /> Video lessons
+                        </Link>
+                        <Link to="/rss_feeds" className="bp-btn bp-btn--light">
+                          <FaRss aria-hidden="true" /> News &amp; updates
+                        </Link>
+                      </div>
+                    </section>
                     <div className="disclaimer-section">
                       <h2 className="disclaimer-heading">Disclaimer</h2>
                       <p className="disclaimer-text">

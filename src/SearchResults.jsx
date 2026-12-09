@@ -5,6 +5,8 @@ import axios from "axios";
 import Modal from "react-modal";
 import "./SearchResults.css";
 import "./BlogPage.css";
+import "./SearchResultsModern.css";
+import { FaMagnifyingGlass, FaCirclePlay, FaRegNewspaper, FaPlay, FaArrowRight } from "react-icons/fa6";
 import Footer from "./Footer_page";
 
 Modal.setAppElement("#root");
@@ -50,7 +52,7 @@ const BlogPostCard = ({ post }) => {
         />
         <div className="post-card1-meta">
           <a href="/blogs" className="read-more1-link" onClick={(e) => { e.preventDefault(); handleReadMore(); }}>
-            Read More →
+            Read More <FaArrowRight className="sr-card__arrow" aria-hidden="true" />
           </a>
           <span className="post-card1-author-date">
            {new Date(post.created_at || Date.now()).toLocaleDateString()}
@@ -153,32 +155,40 @@ export default function SearchResults() {
         <title>{query ? `${query} | Search Results | MindWork360` : 'Search Results | MindWork360'}</title>
         <meta name="description" content={query ? `Search results for "${query}" on MindWork360 — mental health blogs, videos, and resources.` : 'Search MindWork360 for mental health articles, videos, and resources.'} />
       </Helmet>
-      <div className="blog-page-container_s">
+      <div className="blog-page-container_s sr-page">
         <main className="blog-content_s">
         <h1 className="seo-only">Search Results | MindWork360</h1>
         <h2 className="seo-only">Find Mental Health Blogs, Videos & Resources</h2>
-          <header className="blog-header_s">
+          <header className="blog-header_s sr-hero">
+            <span className="sr-hero__icon" aria-hidden="true"><FaMagnifyingGlass /></span>
             {/* --- DYNAMIC HEADER LABELS --- */}
             <p className="blog-subtitle_s">
               {isCategory ? "Categories" : "Search Results"}
             </p>
             <h1 className="blog-main-title_s">
-              {isCategory ? "Category: " : "Results for: "} "{query}"
+              {isCategory ? "Category: " : "Results for: "} &ldquo;<em>{query}</em>&rdquo;
             </h1>
+            <p className="sr-hero__lead">
+              {isCategory
+                ? "Videos and articles from MindWork360 in this category."
+                : "Videos and articles from MindWork360 that match your search."}
+            </p>
           </header>
 
-          <div className="search-tabs-container">
-            <button 
+          <div className="search-tabs-container sr-tabs">
+            <button
               className={`search-tab ${activeTab === "videos" ? "active" : ""}`}
               onClick={() => { setActiveTab("videos"); setCurrentPage(1); }}
             >
-              Videos ({videos.length})
+              <FaCirclePlay className="sr-tab__icon" aria-hidden="true" />
+              Videos <span className="sr-tab__count">({videos.length})</span>
             </button>
-            <button 
+            <button
               className={`search-tab ${activeTab === "blogs" ? "active" : ""}`}
               onClick={() => { setActiveTab("blogs"); setCurrentPage(1); }}
             >
-              Blogs ({blogs.length})
+              <FaRegNewspaper className="sr-tab__icon" aria-hidden="true" />
+              Blogs <span className="sr-tab__count">({blogs.length})</span>
             </button>
           </div>
 
@@ -193,6 +203,7 @@ export default function SearchResults() {
                     >
                       <div className="thumbnail-wrapper_s">
                         <img src={video.snippet?.thumbnails?.medium?.url} alt={video.snippet?.title} title={video.snippet?.title} />
+                        <span className="sr-play" aria-hidden="true"><FaPlay /></span>
                         <span className="duration-tag_s">{formatDuration(video.contentDetails?.duration)}</span>
                       </div>
                       <h4>{video.snippet?.title}</h4>

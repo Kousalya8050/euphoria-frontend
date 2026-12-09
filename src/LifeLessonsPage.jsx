@@ -1,7 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import axios from 'axios';
 import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
+import { FaPlay, FaArrowLeft, FaArrowRight, FaLayerGroup, FaListUl, FaRegEye, FaRegCalendar, FaCirclePlay } from 'react-icons/fa6';
 import './LifeLessonsPage.css';
+import './LifeLessonsModern.css';
 import Footer from "./Footer_page";
 import banner from './assets/homepage/banner_for_landing.jpg';
 
@@ -77,7 +80,7 @@ const LifeLessons = () => {
   const currentVideoTitle = currentVideo?.snippet?.title;
 
   return (
-    <div className="life-lessons-container">
+    <div className="life-lessons-container ll-page">
       <Helmet>
         <title>{currentVideoTitle ? `${currentVideoTitle} | MindWork360` : 'Life Lessons | Personal Growth & Well-Being | MindWork360'}</title>
         <meta name="description" content={currentVideoTitle ? `Watch "${currentVideoTitle}" on MindWork360 — life lessons for personal growth and mental well-being.` : 'Explore inspiring life lessons, practical insights, and expert guidance from MindWork360 to build resilience, improve emotional well-being, and grow with confidence.'} />
@@ -85,15 +88,35 @@ const LifeLessons = () => {
       </Helmet>
       <h1 className="seo-only">Life Lessons | Personal Growth & Well-Being | MindWork360</h1>
       <h2 className="seo-only">Inspiring Life Lessons for Mental Health & Personal Growth</h2>
-      <h3 className="life_heading_h3">Life Lessons</h3>
-      <div className="lessons-hero-banner">
-        <img src={banner} alt="Life Lessons Banner" title="Life Lessons — MindWork360" className="lessons-hero-bg" />
-        <div className="lessons-hero-overlay"></div>
-      </div>
+      <section className="ll-hero">
+        <div className="lessons-hero-banner ll-hero__media">
+          <img src={banner} alt="Life Lessons Banner" title="Life Lessons — MindWork360" className="lessons-hero-bg" />
+          <div className="lessons-hero-overlay"></div>
+        </div>
+        <div className="ll-hero__inner">
+          <span className="ll-eyebrow">Playlists</span>
+          <h3 className="life_heading_h3 ll-hero__title">Life <em>Lessons</em></h3>
+          <p className="ll-hero__lead">
+            Inspiring life lessons, practical insights and guidance to build resilience, improve emotional
+            well-being and grow with confidence.
+          </p>
+          <div className="ll-hero__bar">
+            <span className="ll-hero__chip"><FaLayerGroup aria-hidden="true" /> Watch a series in order</span>
+            <Link to="/videolessons" className="ll-hero__link">
+              <FaCirclePlay aria-hidden="true" /> All video lessons <FaArrowRight aria-hidden="true" className="ll-arrow" />
+            </Link>
+          </div>
+        </div>
+      </section>
 
-      <div className="tab-buttons_l" ref={playerRef}>
+      <div className="tab-buttons_l ll-toolbar" ref={playerRef}>
+        <div className="ll-toolbar__text">
+          <span className="ll-eyebrow ll-eyebrow--dark">Guided series</span>
+          <h2 className="ll-toolbar__title">Playlists</h2>
+        </div>
         {/* Single "Videos" section; clicking it also returns to the playlist list */}
         <button className="active-tab" onClick={closePlaylist}>
+          <FaListUl aria-hidden="true" className="ll-toolbar__icon" />
           Videos
         </button>
       </div>
@@ -101,7 +124,7 @@ const LifeLessons = () => {
       {selectedPlaylist ? (
         <div className="playlist-view_l">
           <button className="back-to-playlists_l" onClick={closePlaylist}>
-            ← All playlists
+            <FaArrowLeft aria-hidden="true" className="ll-back-icon" /> All playlists
           </button>
 
           {loadingVideos ? (
@@ -121,15 +144,19 @@ const LifeLessons = () => {
                     allowFullScreen
                   />
                 </div>
-                <h4 className="now-playing-title_l">{currentVideoTitle}</h4>
-                <div className="video-meta_l now-playing-meta_l">
-                  <span>{parseInt(currentVideo.statistics?.viewCount || 0).toLocaleString()} Views</span>
-                  <span>{new Date(currentVideo.snippet.publishedAt).toLocaleDateString()}</span>
+                <div className="ll-now">
+                  <span className="ll-eyebrow ll-eyebrow--dark">Now playing</span>
+                  <h4 className="now-playing-title_l">{currentVideoTitle}</h4>
+                  <div className="video-meta_l now-playing-meta_l">
+                    <span><FaRegEye aria-hidden="true" /> {parseInt(currentVideo.statistics?.viewCount || 0).toLocaleString()} Views</span>
+                    <span><FaRegCalendar aria-hidden="true" /> {new Date(currentVideo.snippet.publishedAt).toLocaleDateString()}</span>
+                  </div>
                 </div>
               </div>
 
               <aside className="playlist-sidebar_l">
                 <div className="playlist-sidebar-header_l">
+                  <span className="ll-side__icon" aria-hidden="true"><FaLayerGroup /></span>
                   <div className="playlist-sidebar-title_l">{selectedPlaylist.snippet.title}</div>
                   <div className="playlist-sidebar-count_l">
                     {currentIndex + 1} / {playlistVideos.length}
@@ -169,14 +196,36 @@ const LifeLessons = () => {
           {playlists.map(playlist => (
             <div key={playlist.id} className="video-card_l" onClick={() => openPlaylist(playlist)}>
               <div className="thumbnail-wrapper_l">
-                <img src={thumbnailUrl(playlist.snippet)} alt={playlist.snippet.title} title={playlist.snippet.title} />
+                <img className="ll-card__ambient" src={thumbnailUrl(playlist.snippet)} alt="" aria-hidden="true" />
+                <img className="ll-card__poster" src={thumbnailUrl(playlist.snippet)} alt={playlist.snippet.title} title={playlist.snippet.title} />
+                <span className="ll-card__play" aria-hidden="true"><FaPlay /> Play all</span>
                 <span className="playlist-count_l">▶ {playlist.contentDetails.itemCount} videos</span>
               </div>
-              <div className="video-title_l">{playlist.snippet.title}</div>
+              <div className="ll-card__body">
+                <span className="ll-card__kicker">Playlist</span>
+                <div className="video-title_l">{playlist.snippet.title}</div>
+              </div>
             </div>
           ))}
         </div>
       )}
+
+      <section className="ll-cta">
+        <div className="ll-cta__inner">
+          <div>
+            <span className="ll-eyebrow">Keep exploring</span>
+            <h2 className="ll-cta__title">Looking for a <em>single</em> lesson or a deeper read?</h2>
+          </div>
+          <div className="ll-cta__actions">
+            <Link to="/videolessons" className="ll-btn ll-btn--gold">
+              Browse video lessons <FaArrowRight aria-hidden="true" className="ll-arrow" />
+            </Link>
+            <Link to="/blogs" className="ll-btn ll-btn--light">
+              Read the blogs <FaArrowRight aria-hidden="true" className="ll-arrow" />
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <Footer />
     </div>

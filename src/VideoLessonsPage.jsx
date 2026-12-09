@@ -2,7 +2,10 @@ import React, { useEffect, useState, useCallback } from 'react';
 import axios from 'axios';
 import Modal from 'react-modal';
 import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
+import { FaPlay, FaCirclePlay, FaMobileScreenButton, FaArrowDown, FaArrowRight, FaListUl } from 'react-icons/fa6';
 import './VideoLessonsPage.css';
+import './VideoLessonsModern.css';
 import Footer from "./Footer_page";
 import banner from './assets/homepage/banner_for_landing.jpg';
 
@@ -63,7 +66,7 @@ const VideoLessons = () => {
   };
 
   return (
-    <div className="video-lessons-container">
+    <div className="video-lessons-container vl-page">
       <Helmet>
         <title>MindWork360 Video Lessons | Mental Health & Psychology Videos</title>
         <meta name="description" content="Watch mental health and psychology video lessons covering emotional well-being, relationships, personal growth, and practical everyday life skills." />
@@ -71,31 +74,55 @@ const VideoLessons = () => {
       </Helmet>
       <h1 className="seo-only">Video Lessons | Mental Health Videos | MindWork360</h1>
       <h2 className="seo-only">Watch Mental Health & Psychology Video Lessons</h2>
-      <h3 className="video_heading_h3">Video Lessons</h3>
-      <div className="lessons-hero-banner">
-        <img src={banner} alt="Video Lessons Banner" title="Video Lessons — MindWork360" className="lessons-hero-bg" />
-        <div className="lessons-hero-overlay"></div>
-      </div>
-
-      <div className="tab-buttons">
-        <button
-          className={activeTab === 'lessons' ? 'active-tab' : ''}
-          onClick={() => setActiveTab('lessons')}
-        >
-          Videos
-        </button>
-        <button
-          className={activeTab === 'shorts' ? 'active-tab' : ''}
-          onClick={() => setActiveTab('shorts')}
-        >
-          Shorts
-        </button>
-      </div>
+      <section className="vl-hero">
+        <div className="lessons-hero-banner vl-hero__media">
+          <img src={banner} alt="Video Lessons Banner" title="Video Lessons — MindWork360" className="lessons-hero-bg" />
+          <div className="lessons-hero-overlay"></div>
+        </div>
+        <div className="vl-hero__inner">
+          <span className="vl-eyebrow">Watch &amp; learn</span>
+          <h3 className="video_heading_h3 vl-hero__title">Video <em>Lessons</em></h3>
+          <p className="vl-hero__lead">
+            Mental health and psychology lessons on emotional well-being, relationships, personal growth and
+            practical everyday life skills.
+          </p>
+          <div className="vl-hero__bar">
+            <div className="tab-buttons vl-tabs">
+              <button
+                className={activeTab === 'lessons' ? 'active-tab' : ''}
+                onClick={() => setActiveTab('lessons')}
+              >
+                <FaCirclePlay aria-hidden="true" className="vl-tabs__icon" />
+                Videos
+              </button>
+              <button
+                className={activeTab === 'shorts' ? 'active-tab' : ''}
+                onClick={() => setActiveTab('shorts')}
+              >
+                <FaMobileScreenButton aria-hidden="true" className="vl-tabs__icon" />
+                Shorts
+              </button>
+            </div>
+            <Link to="/lifelessons" className="vl-hero__link">
+              <FaListUl aria-hidden="true" /> Browse playlists <FaArrowRight aria-hidden="true" className="vl-arrow" />
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {loading ? (
         <div className="loading-state">Loading {activeTab}...</div>
       ) : (
         <>
+          <div className="vl-head">
+            <div>
+              <span className="vl-eyebrow vl-eyebrow--dark">{activeTab === 'shorts' ? 'Quick watches' : 'Full lessons'}</span>
+              <h2 className="vl-head__title">{activeTab === 'shorts' ? 'Shorts' : 'Videos'}</h2>
+            </div>
+            {allVideos.length > 0 && (
+              <p className="vl-head__count">Showing {videos.length} of {allVideos.length}</p>
+            )}
+          </div>
           <div className={`video-grid ${activeTab === 'shorts' ? 'shorts-grid' : ''}`}>
             {videos.length === 0 && (
               <p style={{ fontSize: "18px", color: "#777", gridColumn: "1 / -1", textAlign: "center" }}>
@@ -118,6 +145,7 @@ const VideoLessons = () => {
                       alt={item.snippet?.title}
                       title={item.snippet?.title}
                     />
+                    <span className="vl-play" aria-hidden="true"><FaPlay /></span>
                     <span className="video-duration">
                       {activeTab === "shorts" ? "Short" : formatDuration(item.contentDetails?.duration)}
                     </span>
@@ -131,10 +159,27 @@ const VideoLessons = () => {
           <div className="load-more-container">
             {videos.length < allVideos.length && (
               <button className="load-more-btn" onClick={handleLoadMore}>
-                Load More
+                Load More <FaArrowDown aria-hidden="true" className="vl-more-icon" />
               </button>
             )}
           </div>
+
+          <section className="vl-cta">
+            <div className="vl-cta__inner">
+              <div>
+                <span className="vl-eyebrow">Keep exploring</span>
+                <h2 className="vl-cta__title">Prefer to <em>read</em>, or follow a guided series?</h2>
+              </div>
+              <div className="vl-cta__actions">
+                <Link to="/lifelessons" className="vl-btn vl-btn--gold">
+                  Life Lessons playlists <FaArrowRight aria-hidden="true" className="vl-arrow" />
+                </Link>
+                <Link to="/blogs" className="vl-btn vl-btn--light">
+                  Read the blogs <FaArrowRight aria-hidden="true" className="vl-arrow" />
+                </Link>
+              </div>
+            </div>
+          </section>
           <Footer />
         </>
       )}

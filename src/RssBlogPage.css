@@ -216,3 +216,208 @@
       padding: 8px 14px;
     }
   }
+/* ===== MindWork360 restyle ===== */
+/* Scoped to .rss-container (RssBlogPage root only). Note: .load-more-container is
+   also styled (unscoped, with !important) in VideoLessonsPage.css. */
+.rss-container {
+  max-width: 1200px;
+  padding: 0 24px 72px;
+  box-sizing: border-box;
+  font-family: var(--mw-sans);
+  color: var(--mw-text);
+  min-height: 0;
+}
+
+/* Plain page header */
+.rss-container .rss-title {
+  margin: 0;
+  padding: 64px 0 28px;
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--mw-ink);
+  text-align: left;
+}
+.rss-container .rss-title::before {
+  content: "Mental health news";
+  display: block;
+  margin-bottom: 16px;
+  padding-left: 44px;
+  background: linear-gradient(var(--mw-gold), var(--mw-gold)) left center / 32px 1px no-repeat;
+  font-family: var(--mw-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--mw-gold);
+}
+
+/* Filter chips */
+.rss-container .rss-filters {
+  justify-content: flex-start;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+.rss-container .filter-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  box-sizing: border-box;
+  padding: 8px 18px;
+  border: 1px solid var(--mw-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--mw-text);
+  font-family: var(--mw-sans);
+  font-size: 0.92rem;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+.rss-container .filter-btn:hover {
+  background: #fff;
+  border-color: var(--mw-brand);
+  color: var(--mw-brand);
+}
+.rss-container .filter-btn.active,
+.rss-container .filter-btn.active:hover {
+  background: var(--mw-brand);
+  border-color: var(--mw-brand);
+  color: #fff;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+/* Cards */
+.rss-container .rss-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.rss-container .rss-card {
+  background: #fff;
+  border: 1px solid var(--mw-line);
+  border-radius: var(--mw-r-md);
+  box-shadow: var(--mw-shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.rss-container .rss-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--mw-shadow-md);
+  border-color: rgba(31, 87, 6, 0.3);
+}
+.rss-container .rss-card-image {
+  aspect-ratio: 16 / 10;
+  background: var(--mw-cream);
+}
+.rss-container .rss-card-image img {
+  display: block;
+  object-fit: cover;
+}
+.rss-container .rss-card:hover .rss-card-image img { transform: scale(1.03); }
+.rss-container .rss-card-body { padding: 22px 24px 20px; }
+.rss-container .rss-card h3 {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: 1.2rem;
+  line-height: 1.35;
+  height: 2.7em;
+  margin: 0 0 12px;
+  color: var(--mw-ink);
+}
+.rss-container .rss-description {
+  font-family: var(--mw-sans);
+  font-size: 0.97rem;
+  line-height: 1.65em;
+  height: 4.95em;
+  min-height: 4.95em;
+  color: var(--mw-text);
+}
+.rss-container .rss-footer {
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--mw-line);
+}
+.rss-container .rss-category-tag {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--mw-brand-soft);
+  color: var(--mw-brand);
+  font-family: var(--mw-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+.rss-container .rss-read-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  flex: none;
+  color: var(--mw-brand);
+  font-family: var(--mw-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.rss-container .rss-read-link:hover {
+  color: var(--mw-brand-dark);
+  text-underline-offset: 3px;
+}
+
+/* Loading / empty */
+.rss-container .rss-loading-state,
+.rss-container .no-results {
+  font-family: var(--mw-sans);
+  font-size: 1.05rem;
+  color: var(--mw-muted);
+  padding: 72px 0;
+}
+
+/* Load more */
+.rss-container .load-more-container { margin-top: 48px; }
+.rss-container .load-more-container .load-more-btn {
+  min-height: 46px;
+  margin: 0;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-family: var(--mw-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  box-shadow: none;
+  transition: background-color 0.2s ease;
+}
+.rss-container .load-more-container .load-more-btn:hover {
+  background-color: var(--mw-brand-dark) !important;
+  transform: none;
+  box-shadow: none;
+}
+
+@media (max-width: 1024px) {
+  .rss-container .rss-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 650px) {
+  .rss-container { padding: 0 20px 56px; }
+  .rss-container .rss-title { padding: 44px 0 20px; font-size: 2.2rem; }
+  .rss-container .rss-filters { gap: 8px; margin-bottom: 32px; }
+  .rss-container .filter-btn { padding: 8px 14px; font-size: 0.88rem; }
+  .rss-container .rss-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rss-container .rss-card,
+  .rss-container .rss-card-image img,
+  .rss-container .filter-btn { transition: none; }
+  .rss-container .rss-card:hover,
+  .rss-container .rss-card:hover .rss-card-image img { transform: none; }
+}
+
+
+/* ===== Full-width layout: content spans the screen inside the site gutter ===== */
+.rss-container {
+  max-width: none !important;
+}
+
+.rss-container {
+  padding-left: var(--mw-gutter) !important;
+  padding-right: var(--mw-gutter) !important;
+}
