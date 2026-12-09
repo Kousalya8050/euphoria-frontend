@@ -4,7 +4,20 @@ import { Helmet } from "react-helmet-async";
 import "./HomePage.css";
 import "./FAQPage.css";
 import "./MentalHealthPage.css";
+import "./TopicModern.css";
 import Footer from "./Footer_page";
+import { TopicHero, TopicHead, TopicFaq, TopicCta } from "./TopicShared";
+import {
+  FaArrowRight,
+  FaCloudRain,
+  FaHandHoldingHeart,
+  FaLightbulb,
+  FaRoute,
+  FaSeedling,
+  FaShoePrints,
+  FaSun,
+  FaUsers,
+} from "react-icons/fa6";
 import mhBanner from "./assets/banner_images/11.jpeg";
 
 const API_URL =
@@ -204,8 +217,10 @@ const MentalHealthPage = () => {
       .catch((err) => console.error("Failed to load mental health articles:", err));
   }, []);
 
+  const everydayIcons = [FaUsers, FaSun, FaSeedling, FaCloudRain, FaHandHoldingHeart, FaLightbulb, FaShoePrints, FaRoute];
+
   return (
-    <div className="mh-page">
+    <div className="tp-page tp-page--mh">
       <Helmet>
         <title>Mental Health: Practical Ways to Support Your Well-Being</title>
         <meta
@@ -217,139 +232,151 @@ const MentalHealthPage = () => {
       </Helmet>
 
       {/* Hero */}
-      <section className="mh-hero">
-        <img src={mhBanner} alt="" role="presentation" className="mh-hero-bg" />
-        <div className="mh-hero-scrim" />
-        <div className="mh-hero-inner">
-          <h1 className="mh-h1">Mental Health</h1>
-          <p className="mh-hero-text">
-            Mental health is part of everyone's life. It influences how we handle stress, build
-            relationships, make decisions, and cope with life's ups and downs. Whether you're
-            looking to understand your emotions, improve your well-being, or simply learn more about
-            how the mind works, this is a place to begin.
-          </p>
-        </div>
-      </section>
+      <TopicHero
+        eyebrow="Topic · Mental Health"
+        title={<>Mental <em>Health</em></>}
+        image={mhBanner}
+        jumps={[
+          { id: "everyday", label: "Everyday life" },
+          { id: "journey", label: "Your journey" },
+          { id: "feelings", label: "Real feelings" },
+          { id: "simple-ways", label: "Simple ways" },
+          { id: "articles", label: "Articles" },
+          { id: "faq", label: "FAQ" },
+        ]}
+      >
+        Mental health is part of everyone's life. It influences how we handle stress, build
+        relationships, make decisions, and cope with life's ups and downs. Whether you're
+        looking to understand your emotions, improve your well-being, or simply learn more about
+        how the mind works, this is a place to begin.
+      </TopicHero>
 
       {/* Mental Health in Everyday Life */}
-      <section className="mh-section">
-        <h2 className="mh-section-title">Mental Health in Everyday Life</h2>
-        <p className="mh-section-text">
-          Mental health influences how we think, feel, and respond to everyday life. Knowing the
-          basics can help you recognize challenges, build healthier habits, and know when to seek
-          support.
-        </p>
+      <section className="tp-section" id="everyday">
+        <TopicHead eyebrow="The basics" title="Mental Health in Everyday Life">
+          <p className="tp-lead">
+            Mental health influences how we think, feel, and respond to everyday life. Knowing the
+            basics can help you recognize challenges, build healthier habits, and know when to seek
+            support.
+          </p>
+        </TopicHead>
 
-        <div className="mh-cards-grid">
-          {everydayLifeCards.map((card, idx) => (
-            <div className="mh-card" key={card.title}>
-              <span className="mh-card-number">{idx + 1}</span>
-              <h3 className="mh-card-title">{card.title}</h3>
-              <p className="mh-card-text">{card.text}</p>
-            </div>
-          ))}
+        <div className="tp-cards">
+          {everydayLifeCards.map((card, idx) => {
+            const Icon = everydayIcons[idx % everydayIcons.length];
+            return (
+              <div className="tp-card tp-tint" key={card.title}>
+                <span className="tp-card__icon" aria-hidden="true"><Icon /></span>
+                <span className="tp-card__num">{String(idx + 1).padStart(2, "0")}</span>
+                <h3 className="tp-card__title">{card.title}</h3>
+                <p className="tp-card__text">{card.text}</p>
+              </div>
+            );
+          })}
         </div>
       </section>
 
       {/* Your Mental Health Journey */}
-      <section className="mh-section">
-        <h2 className="mh-section-title">Your Mental Health Journey</h2>
-        <p className="mh-section-text">
-          Taking care of your mental health doesn't happen overnight. It begins with understanding
-          yourself, recognising what you're experiencing, finding the right support, and building
-          habits that help you feel your best over time.
-        </p>
+      <section className="tp-section tp-section--tint" id="journey">
+        <TopicHead eyebrow="Step by step" title="Your Mental Health Journey">
+          <p className="tp-lead">
+            Taking care of your mental health doesn't happen overnight. It begins with understanding
+            yourself, recognising what you're experiencing, finding the right support, and building
+            habits that help you feel your best over time.
+          </p>
+        </TopicHead>
 
-        <div className="mh-journey">
+        <ol className="tp-steps">
           {journeySteps.map((step, idx) => (
-            <div className="mh-journey-step" key={step.title}>
-              <div className="mh-journey-marker">
-                <span className="mh-journey-number">{idx + 1}</span>
+            <li className="tp-step tp-tint" key={step.title}>
+              <span className="tp-step__marker">{idx + 1}</span>
+              <div className="tp-step__body">
+                <h3 className="tp-step__title">{step.title}</h3>
+                <p className="tp-step__text">{step.text}</p>
               </div>
-              <div className="mh-journey-content">
-                <h3 className="mh-journey-title">{step.title}</h3>
-                <p className="mh-journey-text">{step.text}</p>
-              </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
       {/* Everyday Thoughts. Real Feelings. */}
-      <section className="mh-section">
-        <h2 className="mh-section-title">Everyday Thoughts. Real Feelings.</h2>
-        <p className="mh-section-text">
-          Mental health challenges don't always look the same. Sometimes they show up as racing
-          thoughts, emotional exhaustion, self-doubt, or feeling disconnected. If any of these
-          experiences feel familiar, you're not alone. Understanding them is the first step toward
-          improving your mental health and knowing when to seek the right support.
-        </p>
+      <section className="tp-section" id="feelings">
+        <TopicHead eyebrow="You're not alone" title="Everyday Thoughts. Real Feelings.">
+          <p className="tp-lead">
+            Mental health challenges don't always look the same. Sometimes they show up as racing
+            thoughts, emotional exhaustion, self-doubt, or feeling disconnected. If any of these
+            experiences feel familiar, you're not alone. Understanding them is the first step toward
+            improving your mental health and knowing when to seek the right support.
+          </p>
+        </TopicHead>
 
-        <div className="mh-masonry">
+        <div className="tp-quotes">
           {feelingsTiles.map((tile) => (
-            <div className="mh-masonry-tile" key={tile.quote}>
-              <p className="mh-masonry-quote">"{tile.quote}"</p>
-              <p className="mh-masonry-caption">{tile.caption}</p>
+            <div className="tp-quote tp-tint" key={tile.quote}>
+              <span className="tp-quote__mark" aria-hidden="true">&ldquo;</span>
+              <p className="tp-quote__text">{tile.quote}</p>
+              <p className="tp-quote__caption">{tile.caption}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Simple Ways to Support Your Mental Health */}
-      <section className="mh-section">
-        <h2 className="mh-section-title">Simple Ways to Support Your Mental Health</h2>
+      <section className="tp-section tp-section--white" id="simple-ways">
+        <TopicHead eyebrow="Try this" title="Simple Ways to Support Your Mental Health" />
 
-        <div className="mh-cards-grid mh-cards-grid--3col">
+        <div className="tp-cards tp-cards--3">
           {simpleWaysCards.map((card, idx) => (
-            <div className="mh-card" key={card.title}>
-              <span className="mh-card-number">{idx + 1}</span>
-              <h3 className="mh-card-title">{card.title}</h3>
-              <p className="mh-card-text">{card.text}</p>
+            <div className="tp-card tp-tint" key={card.title}>
+              <span className="tp-card__icon tp-card__icon--num">{idx + 1}</span>
+              <h3 className="tp-card__title">{card.title}</h3>
+              <p className="tp-card__text">{card.text}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Featured Article */}
-      <section className="mh-section">
-        <h2 className="mh-section-title">Featured Article</h2>
-        <p className="mh-section-text">
-          Explore our complete collection of mental health articles covering anxiety, stress,
-          emotional well-being, self-care, resilience, and more.
-        </p>
+      <section className="tp-section" id="articles">
+        <TopicHead eyebrow="Read next" title="Featured Article">
+          <p className="tp-lead">
+            Explore our complete collection of mental health articles covering anxiety, stress,
+            emotional well-being, self-care, resilience, and more.
+          </p>
+        </TopicHead>
 
         {articles.length === 0 ? (
-          <p style={{ fontSize: "18px", color: "#777", margin: "20px 0" }}>
+          <p className="tp-empty">
             No blogs available for this category.
           </p>
         ) : (
-        <div className="mh-articles-grid">
+        <div className="tp-articles">
           {articles.map((post) => (
-            <div className="post-card2" key={post.id}>
-              <div className="post-card2-image-wrapper">
+            <div className="tp-article" key={post.id}>
+              <div className="tp-article__media">
                 <img
                   src={post.image}
                   alt={post.title || "Mental health article"}
                   title={post.title || "MindWork360 Article"}
-                  className="post-card2-image"
+                  loading="lazy"
                 />
               </div>
-              <div className="post-card2-content">
-                <h3 className="post-card2-title">{post.title || "Untitled Article"}</h3>
+              <div className="tp-article__body">
+                <h3 className="tp-article__title">{post.title || "Untitled Article"}</h3>
                 <p
-                  className="post-card2-excerpt"
+                  className="tp-article__excerpt"
                   dangerouslySetInnerHTML={{ __html: post.excerpt || "" }}
                 />
-                <div className="post-card2-meta">
+                <div className="tp-article__meta">
                   <a
                     href={`/blogs/${post.slug}`}
-                    className="read-more-link2"
+                    className="tp-article__link"
                     onClick={(e) => {
                       e.preventDefault();
                       if (post.slug) navigate(`/blogs/${post.slug}`);
                     }}
                   >
-                    Read More →
+                    Read More <FaArrowRight aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -358,26 +385,23 @@ const MentalHealthPage = () => {
         </div>
         )}
 
-        <div className="mh-view-all">
+        <div className="tp-more">
           <button
-            className="mh-view-all-btn"
+            className="tp-btn"
             onClick={() => navigate(`/blogs?category=${encodeURIComponent(CATEGORY_NAME)}`)}
           >
-            View All Articles
+            View All Articles <FaArrowRight aria-hidden="true" />
           </button>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="mh-section mh-faq-section">
-        <h2 className="mh-section-title">Frequently Asked Questions</h2>
-        {mentalHealthFaqs.map((item) => (
-          <div className="faq-item" key={item.question}>
-            <p className="faq-question">{item.question}</p>
-            <p className="faq-answer">{item.answer}</p>
-          </div>
-        ))}
+      <section className="tp-section tp-section--tint" id="faq">
+        <TopicHead eyebrow="Questions" title="Frequently Asked Questions" />
+        <TopicFaq items={mentalHealthFaqs} />
       </section>
+
+      <TopicCta />
 
       <Footer />
     </div>

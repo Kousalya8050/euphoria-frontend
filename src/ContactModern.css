@@ -1,0 +1,377 @@
+/* =====================================================================
+   Contact page — modern layout (scoped to .cu-page)
+   The form keeps its own classes and styles from SignupPage.css.
+   ===================================================================== */
+.cu-page {
+  background: var(--mw-ivory, #faf8f2);
+  font-family: var(--mw-sans);
+  color: var(--mw-text, #3f453b);
+  text-align: left;
+}
+
+.cu-page h2 {
+  text-align: left;
+  margin: 0;
+}
+
+.cu-page .cu-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--mw-gold-soft, #d9c49a);
+}
+
+.cu-page .cu-eyebrow::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+}
+
+/* ---------- hero ---------- */
+.cu-page .cu-hero {
+  position: relative;
+  margin: 8px 16px 0;
+  border-radius: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(50% 120% at 100% 0%, rgba(201, 172, 116, 0.25), transparent 60%),
+    radial-gradient(40% 90% at 0% 100%, rgba(124, 194, 74, 0.18), transparent 60%),
+    linear-gradient(120deg, #15301a 0%, #1f5706 100%);
+  color: #fff;
+}
+
+/* soft rings for depth */
+.cu-page .cu-hero::before,
+.cu-page .cu-hero::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(217, 196, 154, 0.22);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.cu-page .cu-hero::before {
+  width: 520px;
+  height: 520px;
+  right: -140px;
+  top: -220px;
+}
+
+.cu-page .cu-hero::after {
+  width: 320px;
+  height: 320px;
+  right: 120px;
+  bottom: -200px;
+}
+
+.cu-page .cu-hero__inner {
+  position: relative;
+  z-index: 1;
+  padding: clamp(56px, 7vw, 104px) max(28px, calc(var(--mw-gutter) - 16px)) clamp(120px, 11vw, 160px);
+}
+
+.cu-page .cu-hero__title {
+  max-width: 760px;
+  margin-bottom: 18px;
+  font-family: var(--mw-serif-display);
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: #fff;
+}
+
+.cu-page .cu-hero__title em {
+  font-style: italic;
+  font-weight: 400;
+  color: #e3cd9f;
+}
+
+.cu-page .cu-hero__text {
+  max-width: 600px;
+  margin: 0;
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ---------- layout: aside + form overlapping the hero ---------- */
+.cu-page .contact-container.cu-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.8fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: clamp(24px, 3vw, 40px);
+  max-width: none !important;
+  margin: clamp(-110px, -8vw, -80px) 0 0;
+  padding: 0 var(--mw-gutter) clamp(56px, 6vw, 88px) !important;
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- aside ---------- */
+.cu-page .cu-aside {
+  display: grid;
+  gap: 18px;
+}
+
+.cu-page .cu-aside__card {
+  padding: clamp(28px, 3vw, 40px);
+  border: 1px solid var(--mw-line, #e8e2d3);
+  border-radius: 24px;
+  background: #fffdf8;
+  box-shadow: 0 2px 6px rgba(40, 35, 20, 0.05), 0 30px 60px -30px rgba(20, 40, 15, 0.35);
+}
+
+.cu-page .cu-aside__title {
+  margin-bottom: 10px;
+  font-family: var(--mw-serif-display);
+  font-size: clamp(1.6rem, 2.2vw, 2rem);
+  font-weight: 500;
+  color: var(--mw-ink, #1d231b);
+}
+
+.cu-page .cu-aside__text {
+  margin: 0 0 26px;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--mw-muted, #6b6f63);
+}
+
+.cu-page .cu-info {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cu-page .cu-info li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--mw-line, #e8e2d3);
+}
+
+.cu-page .cu-info__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--mw-brand-soft, #eef5e7);
+  color: var(--mw-brand, #1f5706);
+  font-size: 1.05rem;
+}
+
+.cu-page .cu-info li:nth-child(2) .cu-info__icon {
+  background: #fdf0dd;
+  color: #c26a00;
+}
+
+.cu-page .cu-info li:nth-child(3) .cu-info__icon {
+  background: #fce5ee;
+  color: #c0396b;
+}
+
+.cu-page .cu-info__label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mw-gold, #a88a52);
+}
+
+.cu-page .cu-info__value {
+  font-style: normal;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--mw-ink, #1d231b);
+}
+
+.cu-page .cu-info__value strong {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: 1.08rem;
+}
+
+.cu-page .cu-info__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--mw-brand, #1f5706);
+  text-decoration: none;
+}
+
+.cu-page .cu-info__link svg {
+  font-size: 0.8em;
+  transition: transform 0.25s ease;
+}
+
+.cu-page .cu-info__link:hover svg {
+  transform: translateX(3px);
+}
+
+.cu-page .cu-social {
+  margin-top: 6px;
+  padding-top: 18px;
+  border-top: 1px solid var(--mw-line, #e8e2d3);
+}
+
+.cu-page .cu-social__icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.cu-page .cu-social__icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--mw-line, #e8e2d3);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--mw-brand, #1f5706);
+  font-size: 15px;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.cu-page .cu-social__icons a:hover {
+  border-color: var(--mw-brand, #1f5706);
+  background: var(--mw-brand, #1f5706);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.cu-page .cu-crisis {
+  margin: 0;
+  padding: 18px 22px;
+  border: 1px solid rgba(192, 57, 107, 0.2);
+  border-left: 3px solid #c0396b;
+  border-radius: 16px;
+  background: #fdf3f6;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #4a3a40;
+}
+
+.cu-page .cu-crisis strong {
+  color: #a32d5a;
+}
+
+/* ---------- form card ---------- */
+.cu-page .contact-container .contact-right.cu-form-card {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: clamp(28px, 3.4vw, 48px);
+  border: 1px solid var(--mw-line, #e8e2d3);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(40, 35, 20, 0.05), 0 30px 60px -30px rgba(20, 40, 15, 0.35);
+}
+
+.cu-page .cu-form-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--mw-line, #e8e2d3);
+}
+
+.cu-page .cu-form-head__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #2f8f2a, #1f5706);
+  color: #fff;
+  font-size: 1.15rem;
+  box-shadow: 0 10px 20px -10px rgba(31, 87, 6, 0.6);
+}
+
+.cu-page .cu-form-head__title {
+  font-family: var(--mw-serif-display);
+  font-size: clamp(1.5rem, 2vw, 1.85rem);
+  font-weight: 500;
+  color: var(--mw-ink, #1d231b);
+}
+
+.cu-page .cu-form-head__text {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+  color: var(--mw-muted, #6b6f63);
+}
+
+/* first + last name side by side on wide cards */
+.cu-page .cu-form-card .name-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 992px) {
+  .cu-page .contact-container.cu-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cu-page .cu-form-card {
+    order: -1;
+  }
+}
+
+@media (max-width: 576px) {
+  .cu-page .cu-hero {
+    margin: 8px 10px 0;
+  }
+
+  .cu-page .cu-hero::before,
+  .cu-page .cu-hero::after {
+    display: none;
+  }
+
+  .cu-page .contact-container.cu-layout {
+    margin-top: -64px;
+  }
+
+  .cu-page .cu-hero__inner {
+    padding-bottom: 96px;
+  }
+
+  .cu-page .cu-form-card .name-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cu-page .cu-form-head__icon {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.cu-page .disclaimer-section {
+  margin-top: 0;
+}
+
+.cu-page {
+  padding-bottom: 8px;
+}

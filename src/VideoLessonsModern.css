@@ -1,0 +1,783 @@
+/* =====================================================================
+   Video Lessons page — modern layout (every selector scoped to .vl-page)
+   VideoLessonsPage.css is also imported by the home page, so nothing new
+   goes there; this file is imported only by VideoLessonsPage.jsx.
+   ===================================================================== */
+.vl-page {
+  background: var(--mw-ivory, #faf8f2);
+  color: var(--mw-text, #3f453b);
+  font-family: var(--mw-sans);
+  text-align: left;
+  overflow-x: hidden;
+}
+
+/* ---------- shared bits ---------- */
+.vl-page .vl-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-family: var(--mw-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--mw-gold-soft, #d9c49a);
+}
+
+.vl-page .vl-eyebrow::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+}
+
+.vl-page .vl-eyebrow--dark {
+  margin-bottom: 10px;
+  color: var(--mw-gold, #a88a52);
+}
+
+.vl-page .vl-arrow {
+  font-size: 0.85em;
+  transition: transform 0.25s ease;
+}
+
+/* ---------- hero: bamboo under a forest gradient ---------- */
+.vl-page .vl-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(440px, 40vw, 540px);
+  margin: 8px 16px 0;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--mw-forest, #15301a);
+  color: #fff;
+  isolation: isolate;
+}
+
+.vl-page .vl-hero .lessons-hero-banner.vl-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  border-radius: 0;
+  background: var(--mw-forest, #15301a);
+}
+
+.vl-page .vl-hero .lessons-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 65%;
+}
+
+.vl-page .vl-hero .lessons-hero-overlay {
+  background:
+    radial-gradient(50% 120% at 100% 0%, rgba(201, 172, 116, 0.18), transparent 60%),
+    linear-gradient(180deg, rgba(12, 26, 10, 0.1) 0%, rgba(12, 26, 10, 0.45) 55%, rgba(10, 22, 9, 0.9) 100%),
+    linear-gradient(100deg, rgba(14, 30, 12, 0.92) 0%, rgba(18, 38, 15, 0.7) 45%, rgba(20, 42, 17, 0.2) 100%);
+}
+
+/* soft rings for depth */
+.vl-page .vl-hero::before,
+.vl-page .vl-hero::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  border: 1px solid rgba(217, 196, 154, 0.22);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.vl-page .vl-hero::before {
+  width: 520px;
+  height: 520px;
+  right: -140px;
+  top: -240px;
+}
+
+.vl-page .vl-hero::after {
+  width: 300px;
+  height: 300px;
+  right: 140px;
+  bottom: -210px;
+}
+
+.vl-page .vl-hero__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  box-sizing: border-box;
+  padding: clamp(64px, 7vw, 104px) max(28px, calc(var(--mw-gutter) - 16px)) clamp(28px, 3vw, 40px);
+}
+
+.vl-page .vl-hero .video_heading_h3.vl-hero__title {
+  display: block;
+  grid-row: auto;
+  grid-column: auto;
+  min-height: 0;
+  max-width: 820px;
+  margin: 0 0 18px;
+  padding: 0;
+  border-radius: 0;
+  font-family: var(--mw-serif-display);
+  font-size: clamp(2.6rem, 5.4vw, 4.8rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  text-align: left;
+  color: #fff;
+}
+
+.vl-page .vl-hero .video_heading_h3.vl-hero__title::before {
+  content: none;
+  display: none;
+}
+
+.vl-page .vl-hero__title em {
+  font-style: italic;
+  font-weight: 400;
+  color: #e3cd9f;
+}
+
+.vl-page .vl-hero__lead {
+  max-width: 600px;
+  margin: 0;
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.vl-page .vl-hero__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  margin-top: clamp(28px, 3.4vw, 44px);
+  padding-top: clamp(20px, 2vw, 26px);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* tabs: a glassy segmented control */
+.vl-page .vl-hero .tab-buttons.vl-tabs {
+  display: inline-flex;
+  justify-content: flex-start;
+  gap: 4px;
+  width: auto;
+  max-width: none !important;
+  margin: 0;
+  padding: 5px !important;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.vl-page .vl-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  margin: 0;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.86);
+  font-family: var(--mw-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vl-page .vl-tabs button:hover:not(.active-tab) {
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.vl-page .vl-tabs button.active-tab {
+  border-color: transparent;
+  background: #fff;
+  color: var(--mw-brand, #1f5706);
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.5);
+}
+
+.vl-page .vl-tabs__icon {
+  font-size: 0.95em;
+  opacity: 0.9;
+}
+
+.vl-page .vl-hero__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: #e3cd9f;
+  text-decoration: none;
+}
+
+.vl-page .vl-hero__link:hover {
+  color: #fff;
+}
+
+.vl-page .vl-hero__link:hover .vl-arrow {
+  transform: translateX(3px);
+}
+
+/* ---------- section head ---------- */
+.vl-page .vl-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: clamp(48px, 5vw, 72px) var(--mw-gutter) 0;
+}
+
+.vl-page .vl-head__title {
+  margin: 0;
+  font-family: var(--mw-serif-display);
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.1;
+  text-align: left;
+  color: var(--mw-ink, #1d231b);
+}
+
+.vl-page .vl-head__count {
+  margin: 0;
+  padding: 8px 16px;
+  border: 1px solid var(--mw-line, #e8e2d3);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.88rem;
+  color: var(--mw-muted, #6b6f63);
+}
+
+/* ---------- grid ---------- */
+.vl-page .video-grid {
+  margin-top: clamp(24px, 2.4vw, 32px);
+  min-height: 30vh;
+}
+
+.vl-page .video-grid:not(.shorts-grid) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 28px;
+}
+
+/* ---------- cards ---------- */
+.vl-page .video-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border: 1px solid var(--mw-line, #e8e2d3);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--mw-shadow-sm);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.vl-page .video-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(31, 87, 6, 0.28);
+  box-shadow: var(--mw-shadow-md);
+}
+
+.vl-page .thumbnail-wrapper {
+  position: relative;
+  overflow: hidden;
+  background: #10200d;
+}
+
+.vl-page .thumbnail-wrapper img {
+  transition: transform 0.6s ease;
+}
+
+.vl-page .video-card:hover .thumbnail-wrapper img {
+  transform: scale(1.04);
+}
+
+/* soft shade so the pill and the play button read on any thumbnail */
+.vl-page .thumbnail-wrapper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(10, 20, 8, 0) 55%, rgba(10, 20, 8, 0.5) 100%);
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.vl-page .video-card:hover .thumbnail-wrapper::after {
+  opacity: 1;
+}
+
+.vl-page .vl-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--mw-brand, #1f5706);
+  font-size: 18px;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.vl-page .vl-play svg {
+  margin-left: 3px;
+}
+
+.vl-page .video-card:hover .vl-play {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.vl-page .video-duration {
+  top: auto;
+  bottom: 12px;
+  right: 12px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(10, 20, 8, 0.78);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-family: var(--mw-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.vl-page .video-title {
+  align-self: start;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  padding: 16px 20px 0;
+  margin-bottom: 20px;
+  font-family: var(--mw-serif-display);
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.38;
+  text-align: left;
+  color: var(--mw-ink, #1d231b);
+  transition: color 0.2s ease;
+}
+
+.vl-page .video-card:hover .video-title {
+  color: var(--mw-brand, #1f5706);
+}
+
+/* featured first lesson: 2 x 2 tile on wide screens (3-column grid, so
+   batches of 12 always fill complete rows) */
+@media (min-width: 1100px) {
+  .vl-page .video-grid:not(.shorts-grid) .video-card:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .vl-page .video-grid:not(.shorts-grid) .video-card:first-child .thumbnail-wrapper::before {
+    content: "Featured";
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 2;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #c9ac74;
+    color: #14261a;
+    font-family: var(--mw-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .vl-page .video-grid:not(.shorts-grid) .video-card:first-child .vl-play {
+    width: 84px;
+    height: 84px;
+    margin: -42px 0 0 -42px;
+    font-size: 24px;
+    opacity: 1;
+    transform: none;
+  }
+
+  .vl-page .video-grid:not(.shorts-grid) .video-card:first-child .video-duration {
+    bottom: 18px;
+    right: 18px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+  }
+
+  .vl-page .video-grid:not(.shorts-grid) .video-card:first-child .video-title {
+    align-self: center;
+    -webkit-line-clamp: 3;
+    margin: 24px 32px 28px;
+    padding: 0;
+    font-size: clamp(1.5rem, 2vw, 2rem);
+    line-height: 1.25;
+  }
+}
+
+/* ---------- shorts: tall 9:16 reels with the title over the frame ---------- */
+.vl-page .video-grid.shorts-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  justify-content: stretch;
+  gap: 24px 20px;
+}
+
+.vl-page .shorts-grid .video-card {
+  position: relative;
+  display: block;
+  border: 0;
+  background: #10200d;
+}
+
+.vl-page .shorts-grid .thumbnail-wrapper::after {
+  background: linear-gradient(180deg, rgba(8, 16, 6, 0.35) 0%, rgba(8, 16, 6, 0) 22%, rgba(8, 16, 6, 0) 45%, rgba(8, 16, 6, 0.9) 100%);
+  opacity: 1;
+}
+
+.vl-page .shorts-grid .video-duration {
+  top: 12px;
+  bottom: auto;
+  left: 12px;
+  right: auto;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.vl-page .shorts-grid .video-title {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 18px;
+  z-index: 3;
+  -webkit-line-clamp: 3;
+  margin: 0;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1.32;
+  color: #fff;
+}
+
+.vl-page .shorts-grid .video-card:hover .video-title {
+  color: #fff;
+}
+
+/* ---------- load more ---------- */
+.vl-page .load-more-container {
+  margin: clamp(40px, 4vw, 56px) 0 0;
+  padding: 0 var(--mw-gutter);
+  text-align: center;
+}
+
+.vl-page .load-more-container button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  margin: 0;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--mw-brand, #1f5706) !important;
+  color: #fff !important;
+  font-family: var(--mw-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  box-shadow: 0 12px 26px -14px rgba(31, 87, 6, 0.7);
+  cursor: pointer;
+}
+
+.vl-page .load-more-container button:hover:not(:disabled) {
+  background-color: var(--mw-brand-dark, #174304) !important;
+}
+
+.vl-page .vl-more-icon {
+  font-size: 0.85em;
+  transition: transform 0.25s ease;
+}
+
+.vl-page .load-more-container button:hover .vl-more-icon {
+  transform: translateY(2px);
+}
+
+.vl-page .loading-state {
+  padding: 72px var(--mw-gutter);
+  text-align: center;
+}
+
+/* ---------- CTA band ---------- */
+.vl-page .vl-cta {
+  padding: clamp(56px, 6vw, 96px) var(--mw-gutter) clamp(56px, 6vw, 88px);
+}
+
+.vl-page .vl-cta__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) auto;
+  align-items: center;
+  gap: 28px 48px;
+  padding: clamp(36px, 4.4vw, 64px) clamp(28px, 4.4vw, 64px);
+  overflow: hidden;
+  border-radius: 24px;
+  background:
+    radial-gradient(50% 120% at 100% 0%, rgba(201, 172, 116, 0.25), transparent 60%),
+    radial-gradient(40% 90% at 0% 100%, rgba(124, 194, 74, 0.18), transparent 60%),
+    linear-gradient(120deg, #15301a 0%, #1f5706 100%);
+  color: #fff;
+}
+
+.vl-page .vl-cta__inner::before {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  right: -120px;
+  top: -200px;
+  border: 1px solid rgba(217, 196, 154, 0.22);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.vl-page .vl-cta__inner > * {
+  position: relative;
+}
+
+.vl-page .vl-cta__title {
+  max-width: 640px;
+  margin: 0;
+  font-family: var(--mw-serif-display);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: left;
+  color: #fff;
+}
+
+.vl-page .vl-cta__title em {
+  font-style: italic;
+  font-weight: 400;
+  color: #e3cd9f;
+}
+
+.vl-page .vl-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.vl-page .vl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 26px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--mw-sans);
+  font-size: 0.98rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.vl-page .vl-btn:hover .vl-arrow {
+  transform: translateX(3px);
+}
+
+.vl-page .vl-btn--gold {
+  background: #c9ac74;
+  color: #14261a;
+}
+
+.vl-page .vl-btn--gold:hover {
+  background: #e3cd9f;
+  color: #14261a;
+}
+
+.vl-page .vl-btn--light {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+
+.vl-page .vl-btn--light:hover {
+  border-color: #fff;
+  background: #fff;
+  color: var(--mw-brand, #1f5706);
+}
+
+/* touch screens have no hover: keep a quiet play cue visible */
+@media (hover: none) {
+  .vl-page .vl-play {
+    width: 48px;
+    height: 48px;
+    margin: -24px 0 0 -24px;
+    font-size: 15px;
+    opacity: 0.92;
+    transform: none;
+  }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1280px) {
+  .vl-page .video-grid.shorts-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1099px) {
+  .vl-page .video-grid:not(.shorts-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 22px;
+  }
+
+  .vl-page .vl-cta__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .vl-page .video-grid.shorts-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .vl-page .vl-hero {
+    min-height: 0;
+    margin: 8px 10px 0;
+    border-radius: 18px;
+  }
+
+  .vl-page .vl-hero::before,
+  .vl-page .vl-hero::after {
+    display: none;
+  }
+
+  .vl-page .vl-hero__inner {
+    padding: 64px 22px 22px;
+  }
+
+  .vl-page .vl-hero .video_heading_h3.vl-hero__title {
+    font-size: 2.7rem;
+  }
+
+  .vl-page .vl-hero__bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vl-page .vl-hero .tab-buttons.vl-tabs {
+    display: flex;
+  }
+
+  .vl-page .vl-tabs button {
+    flex: 1 1 0;
+    padding: 0 14px;
+  }
+
+  .vl-page .vl-hero__link {
+    justify-content: center;
+  }
+
+  .vl-page .video-grid:not(.shorts-grid) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .vl-page .video-grid.shorts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
+  }
+
+  .vl-page .shorts-grid .video-card {
+    border-radius: 16px;
+  }
+
+  .vl-page .shorts-grid .video-title {
+    left: 12px;
+    right: 12px;
+    bottom: 14px;
+    font-size: 0.92rem;
+  }
+
+  .vl-page .vl-cta {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .vl-page .vl-cta__inner {
+    padding: 32px 22px;
+    border-radius: 18px;
+  }
+
+  .vl-page .vl-cta__inner::before {
+    display: none;
+  }
+
+  .vl-page .vl-cta__actions {
+    flex-direction: column;
+  }
+
+  .vl-page .vl-btn {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vl-page .video-card,
+  .vl-page .thumbnail-wrapper img,
+  .vl-page .thumbnail-wrapper::after,
+  .vl-page .vl-play,
+  .vl-page .video-title,
+  .vl-page .vl-tabs button,
+  .vl-page .vl-arrow,
+  .vl-page .vl-more-icon,
+  .vl-page .vl-btn {
+    transition: none;
+  }
+
+  .vl-page .video-card:hover,
+  .vl-page .video-card:hover .thumbnail-wrapper img {
+    transform: none;
+  }
+}

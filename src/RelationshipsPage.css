@@ -383,3 +383,459 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== MindWork360 restyle ===== */
+/* Scoped under .rel-page (unique to this page). Same block is repeated in each topic page CSS. */
+.rel-page {
+  font-family: var(--mw-sans);
+  color: var(--mw-text);
+  background: var(--mw-ivory);
+}
+
+/* Banner: dark forest shade over the photo, left-aligned white text, no glass card */
+.rel-page .rel-hero {
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 420px;
+  margin: 8px 16px 0;
+  padding: 64px 0;
+  border-radius: var(--mw-r-lg);
+  text-align: left;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -30px rgba(10, 40, 4, 0.45);
+}
+
+.rel-page .rel-hero-scrim {
+  background: var(--mw-banner-shade);
+}
+
+.rel-page .rel-hero-inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.rel-page .rel-h1 {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  margin: 0 0 20px;
+}
+
+.rel-page .rel-h1::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--mw-gold-soft);
+  margin-bottom: 22px;
+}
+
+.rel-page .rel-hero-text {
+  font-family: var(--mw-sans);
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 640px;
+  margin: 0;
+}
+
+/* Sections */
+.rel-page .rel-section {
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 72px 24px 0;
+}
+
+.rel-page .rel-faq-section {
+  padding-bottom: 88px;
+}
+
+.rel-page .rel-section-title {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--mw-ink);
+  margin: 0 0 40px;
+}
+
+.rel-page .rel-section-title::after {
+  width: 40px;
+  height: 1px;
+  border-radius: 0;
+  background: var(--mw-gold);
+  margin: 20px auto 0;
+}
+
+.rel-page .rel-section-title + .rel-section-text {
+  margin-top: -16px;
+}
+
+.rel-page .rel-section-text {
+  font-family: var(--mw-sans);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--mw-text);
+  max-width: 720px;
+  margin: 0 auto 40px;
+}
+
+/* Cards */
+.rel-page .rel-cards-grid,
+.rel-page .rel-masonry {
+  gap: 24px;
+}
+
+.rel-page .rel-card,
+.rel-page .rel-masonry-tile,
+.rel-page .rel-journey-content {
+  background: #fff;
+  border: 1px solid var(--mw-line);
+  border-radius: var(--mw-r-md);
+  box-shadow: var(--mw-shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.rel-page .rel-card {
+  padding: 28px 24px 26px;
+}
+
+.rel-page .rel-card:hover,
+.rel-page .rel-masonry-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--mw-shadow-md);
+  border-color: rgba(31, 87, 6, 0.3);
+}
+
+.rel-page .rel-card-number {
+  width: 32px;
+  height: 32px;
+  background: var(--mw-brand-soft);
+  color: var(--mw-brand);
+  font-family: var(--mw-sans);
+  font-weight: 500;
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+}
+
+.rel-page .rel-card-title {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  color: var(--mw-ink);
+  margin: 0 0 10px;
+}
+
+.rel-page .rel-card-text {
+  font-family: var(--mw-sans);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--mw-text);
+}
+
+/* Journey timeline */
+.rel-page .rel-journey {
+  max-width: 760px;
+}
+
+.rel-page .rel-journey-number {
+  background: var(--mw-brand);
+  font-family: var(--mw-sans);
+  font-weight: 500;
+  font-size: 1rem;
+  box-shadow: 0 0 0 6px var(--mw-ivory);
+}
+
+.rel-page .rel-journey-marker::after {
+  width: 1px;
+  background: var(--mw-gold-soft);
+}
+
+.rel-page .rel-journey-content {
+  padding: 22px 26px;
+}
+
+.rel-page .rel-journey-title {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--mw-ink);
+  margin: 0 0 8px;
+}
+
+.rel-page .rel-journey-text {
+  font-family: var(--mw-sans);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--mw-text);
+}
+
+/* Quote tiles */
+.rel-page .rel-masonry-tile {
+  padding: 26px 24px 24px;
+}
+
+.rel-page .rel-masonry-quote {
+  font-family: var(--mw-serif-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  color: var(--mw-ink);
+  margin: 0 0 12px;
+}
+
+.rel-page .rel-masonry-caption {
+  font-family: var(--mw-sans);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--mw-muted);
+}
+
+/* Article cards (shared .post-card2 markup, scoped to this page) */
+.rel-page .rel-articles-grid {
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.rel-page .post-card2 {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  justify-self: stretch;
+  padding: 0;
+  background: #fff;
+  border: 1px solid var(--mw-line);
+  border-radius: var(--mw-r-md);
+  box-shadow: var(--mw-shadow-sm);
+  overflow: hidden;
+  text-align: left;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.rel-page .post-card2:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--mw-shadow-md);
+  border-color: rgba(31, 87, 6, 0.3);
+}
+
+.rel-page .post-card2-image-wrapper {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+
+.rel-page .post-card2-image {
+  height: 220px;
+  border-radius: 0;
+}
+
+.rel-page .post-card2-content {
+  padding: 22px 24px 24px;
+}
+
+.rel-page .post-card2-title {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--mw-ink);
+}
+
+.rel-page .post-card2-excerpt {
+  font-family: var(--mw-sans);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--mw-text);
+}
+
+.rel-page .post-card2-meta {
+  font-size: 0.9rem;
+}
+
+.rel-page .read-more-link2 {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-family: var(--mw-sans);
+  font-weight: 500;
+  color: var(--mw-brand);
+}
+
+/* Primary button */
+.rel-page .rel-view-all-btn {
+  min-height: 44px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mw-brand);
+  color: #fff;
+  font-family: var(--mw-sans);
+  font-weight: 500;
+  font-size: 1rem;
+  box-shadow: none;
+  transition: background-color 0.2s ease;
+}
+
+.rel-page .rel-view-all-btn:hover {
+  transform: none;
+  background: var(--mw-brand-dark);
+  box-shadow: none;
+}
+
+/* FAQ */
+.rel-page .rel-faq-section .faq-item {
+  max-width: 880px;
+  margin: 0 auto 14px;
+  padding: 20px 24px;
+  background: #fff;
+  border: 1px solid var(--mw-line);
+  border-radius: var(--mw-r-sm);
+  box-shadow: none;
+  text-align: left;
+}
+
+.rel-page .rel-faq-section .faq-question {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  color: var(--mw-ink);
+  margin: 0 0 8px;
+}
+
+.rel-page .rel-faq-section .faq-answer {
+  font-family: var(--mw-sans);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--mw-text);
+  margin: 0;
+}
+
+@media (max-width: 992px) {
+  .rel-page .rel-hero {
+    min-height: 360px;
+  }
+
+  .rel-page .rel-section {
+    padding-top: 56px;
+  }
+
+  .rel-page .rel-faq-section {
+    padding-bottom: 72px;
+  }
+}
+
+@media (max-width: 576px) {
+  .rel-page .rel-hero {
+    min-height: 0;
+    margin: 8px 10px 0;
+    padding: 48px 0;
+    border-radius: 20px;
+  }
+
+  .rel-page .rel-hero-inner {
+    padding: 0 20px;
+  }
+
+  .rel-page .rel-hero-text {
+    font-size: 1.05rem;
+  }
+
+  .rel-page .rel-section {
+    padding: 44px 20px 0;
+  }
+
+  .rel-page .rel-faq-section {
+    padding-bottom: 56px;
+  }
+
+  .rel-page .rel-section-title {
+    margin-bottom: 32px;
+  }
+
+  .rel-page .rel-section-text {
+    font-size: 1rem;
+    margin-bottom: 32px;
+  }
+
+  .rel-page .rel-cards-grid,
+  .rel-page .rel-masonry,
+  .rel-page .rel-articles-grid {
+    gap: 16px;
+  }
+
+  .rel-page .rel-journey-content {
+    padding: 18px 20px;
+  }
+
+  .rel-page .rel-faq-section .faq-item {
+    padding: 18px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rel-page .rel-card,
+  .rel-page .rel-masonry-tile,
+  .rel-page .post-card2,
+  .rel-page .rel-view-all-btn {
+    transition: none;
+  }
+
+  .rel-page .rel-card:hover,
+  .rel-page .rel-masonry-tile:hover,
+  .rel-page .post-card2:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .rel-page .rel-hero-scrim {
+    background: linear-gradient(180deg, rgba(10, 34, 4, 0.78) 0%, rgba(16, 52, 6, 0.88) 100%);
+  }
+}
+
+/* Balanced rows: 3 or 6 items sit in 3 columns instead of leaving a half-empty row */
+@media (min-width: 993px) {
+  .rel-masonry:has(> :nth-child(6):last-child),
+  .rel-masonry:has(> :nth-child(3):last-child),
+  .rel-cards-grid:has(> :nth-child(6):last-child),
+  .rel-cards-grid:has(> :nth-child(3):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+
+/* ===== Full-width layout: content spans the screen inside the site gutter ===== */
+.rel-page .rel-section,
+.rel-page .rel-hero-inner,
+.rel-page .rel-masonry {
+  max-width: none !important;
+}
+
+.rel-page .rel-section,
+.rel-page .rel-hero-inner {
+  padding-left: var(--mw-gutter) !important;
+  padding-right: var(--mw-gutter) !important;
+}

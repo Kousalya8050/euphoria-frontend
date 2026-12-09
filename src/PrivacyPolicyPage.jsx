@@ -1,11 +1,47 @@
 import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
+import { FaArrowRight, FaCalendarDays, FaEnvelope, FaFileLines, FaListUl } from 'react-icons/fa6';
 import './LegalPage.css';
+import './LegalModern.css';
 import Footer from './Footer_page';
 import banner from './assets/homepage/banner_for_landing.jpg';
 
+// "On this page" links: one per section heading below (static anchors)
+const tocSections = [
+  { id: "lg-enterprise-online-privacy-statement", title: "Enterprise Online Privacy Statement" },
+  { id: "lg-strong-board-and-executive-management-commitment", title: "Strong Board and Executive Management Commitment" },
+  { id: "lg-mindwork360s-ethics-and-compliance-office-eco", title: "MindWork360's Ethics and Compliance Office (ECO)" },
+  { id: "lg-mindwork360s-global-privacy-and-data-protection", title: "MindWork360's Global Privacy and Data Protection Office (PDPO)" },
+  { id: "lg-compliance-policies-standards-and-processes", title: "Compliance Policies, Standards, and Processes" },
+  { id: "lg-employee-training-and-awareness", title: "Employee Training and Awareness" },
+  { id: "lg-strong-risk-management-programs", title: "Strong Risk Management Programs" },
+  { id: "lg-strong-collaborative-cross-disciplinary-partners", title: "Strong, Collaborative Cross-Disciplinary Partnerships" },
+  { id: "lg-flexible-service-delivery-model", title: "Flexible Service Delivery Model" },
+  { id: "lg-formal-dispute-resolution-mechanism", title: "Formal Dispute Resolution Mechanism" },
+  { id: "lg-collection-of-personal-information", title: "Collection of Personal Information" },
+  { id: "lg-use-of-personal-information", title: "Use of Personal Information" },
+  { id: "lg-mobile-applications-and-use-of-information-in-th", title: "Mobile Applications and Use of Information in the Social Computing Environment" },
+  { id: "lg-protect-the-rights-and-property", title: "Protect the Rights and Property" },
+  { id: "lg-sharing-of-personal-information", title: "Sharing of Personal Information" },
+  { id: "lg-choices-and-privacy-preferences", title: "Choices and Privacy Preferences" },
+  { id: "lg-international-data-transfers", title: "International Data Transfers" },
+  { id: "lg-privacy-shield-framework", title: "Privacy Shield Framework" },
+  { id: "lg-transfer-of-personal-data-from-the-united-kingdo", title: "Transfer of Personal Data from the United Kingdom to the U.S. post 'Brexit'" },
+  { id: "lg-california-consumer-privacy-act-ccpa", title: "California Consumer Privacy Act – CCPA" },
+  { id: "lg-information-security-accuracy-and-retention", title: "Information Security, Accuracy, and Retention" },
+  { id: "lg-access-to-your-personal-information", title: "Access to Your Personal Information" },
+  { id: "lg-dispute-resolution", title: "Dispute Resolution" },
+  { id: "lg-childrens-privacy", title: "Children's Privacy" },
+  { id: "lg-cookies-web-beacons-and-other-technologies", title: "Cookies, Web Beacons and Other Technologies" },
+  { id: "lg-online-advertising", title: "Online Advertising" },
+  { id: "lg-external-links", title: "External Links" },
+  { id: "lg-notification-of-changes", title: "Notification of Changes" },
+  { id: "lg-inquiries-and-contact", title: "Inquiries and Contact" },
+];
+
 const PrivacyPolicyPage = () => {
   return (
-    <div className="legal-page">
+    <div className="lg-page">
       <Helmet>
         <title>Privacy Policy | MindWork360 Data Protection & Privacy</title>
         <meta name="description" content="Learn how MindWork360 protects your privacy, handles personal information, uses cookies, and safeguards your data in accordance with our Privacy Policy." />
@@ -14,22 +50,52 @@ const PrivacyPolicyPage = () => {
       <h1 className="seo-only">Privacy Policy | MindWork360 Data Protection & Privacy</h1>
       <h2 className="seo-only">How MindWork360 Collects, Uses & Protects Your Personal Data</h2>
       {/* Hero Banner */}
-      <div className="legal-hero-banner">
-        <img src={banner} alt="Privacy Policy Banner" title="Privacy Policy — MindWork360" className="legal-hero-bg" />
-        <div className="legal-hero-overlay">
-          <h1 className="legal-hero-title">Privacy Policy</h1>
-          <p className="legal-hero-subtitle">
+      <section className="lg-hero">
+        <img src={banner} alt="Privacy Policy Banner" title="Privacy Policy — MindWork360" className="lg-hero__bg" />
+        <div className="lg-hero__inner">
+          <nav className="lg-crumbs" aria-label="Breadcrumb">
+            <Link to="/">Home</Link>
+            <span aria-hidden="true">/</span>
+            <span>Legal</span>
+          </nav>
+          <h1 className="legal-hero-title lg-hero__title">Privacy <em>Policy</em></h1>
+          <p className="lg-hero__text">
             How we collect, use, and protect your personal information
           </p>
+          <span className="legal-badge lg-pill"><FaCalendarDays aria-hidden="true" /> Last Updated: July 16, 2025</span>
         </div>
-      </div>
+      </section>
 
-      {/* Content Card */}
-      <div className="legal-card-wrapper">
-        <div className="legal-card">
-          <span className="legal-badge">Last Updated: July 16, 2025</span>
+      {/* Content */}
+      <div className="lg-layout">
+        <aside className="lg-aside">
+          <nav className="lg-toc" aria-label="On this page">
+            <span className="lg-toc__title"><FaListUl aria-hidden="true" /> On this page</span>
+            <ol className="lg-toc__list">
+              {tocSections.map(({ id, title }) => (
+                <li key={id}>
+                  <a href={`#${id}`}>{title}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          <div className="lg-related">
+            <Link to="/terms-of-service" className="lg-related__link">
+              <span className="lg-related__icon"><FaFileLines aria-hidden="true" /></span>
+              <span>Read our Terms of Service</span>
+              <FaArrowRight aria-hidden="true" className="lg-related__arrow" />
+            </Link>
+            <Link to="/contactus" className="lg-related__link">
+              <span className="lg-related__icon lg-related__icon--alt"><FaEnvelope aria-hidden="true" /></span>
+              <span>Questions? Contact us</span>
+              <FaArrowRight aria-hidden="true" className="lg-related__arrow" />
+            </Link>
+          </div>
+        </aside>
 
-          <div className="legal-section">
+        <article className="lg-doc" aria-label="Privacy Policy">
+
+          <section className="legal-section lg-section" id="lg-enterprise-online-privacy-statement">
             <h2>Enterprise Online Privacy Statement</h2>
             <h3>PRIVACY AND DATA PROTECTION AT MindWork360</h3>
             <p>
@@ -54,9 +120,9 @@ const PrivacyPolicyPage = () => {
               ethics and compliance, legal, human resources, and information and physical security –
               to achieve our "best in class" data protection and privacy management objectives.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-strong-board-and-executive-management-commitment">
             <h2>Strong Board and Executive Management Commitment</h2>
             <p>
               Our CLEAR Values are the distinguishing hallmarks of MindWork360's performance and
@@ -64,9 +130,9 @@ const PrivacyPolicyPage = () => {
               CLEAR Values define a culture in which the way we achieve our objectives matters as much,
               if not more, than our results.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-mindwork360s-ethics-and-compliance-office-eco">
             <h2>MindWork360's Ethics and Compliance Office (ECO)</h2>
             <p>
               ECO's Charter and responsibilities are evidenced by Board resolution, which assigns
@@ -78,9 +144,9 @@ const PrivacyPolicyPage = () => {
               performance with integrity that encourages ethical conduct, reinforces the CLEAR Values,
               and drives compliance with the Code of Business Conduct, internal policies, and the law.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-mindwork360s-global-privacy-and-data-protection">
             <h2>MindWork360's Global Privacy and Data Protection Office (PDPO)</h2>
             <p>
               Based in the European Union (EU), MindWork360's global PDPO is a well-resourced and
@@ -94,9 +160,9 @@ const PrivacyPolicyPage = () => {
               personal data protection for its clients, employees and other relevant individuals in all
               geographies and jurisdictions the world over.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-compliance-policies-standards-and-processes">
             <h2>Compliance Policies, Standards, and Processes</h2>
             <p>
               A strong, globally-applicable Privacy and Data Protection Policy which reflects the
@@ -107,9 +173,9 @@ const PrivacyPolicyPage = () => {
               Comprehensive and cohesive compliance standards, processes, and procedures, which ensure
               consistent privacy and data protection across all of MindWork360's legal entities and businesses.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-employee-training-and-awareness">
             <h2>Employee Training and Awareness</h2>
             <p>
               MindWork360 takes a holistic approach to ensure privacy-aware employees throughout the
@@ -117,9 +183,9 @@ const PrivacyPolicyPage = () => {
               training for high-risk populations, and periodic awareness messaging through newsletters
               and PDPO bulletins.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-strong-risk-management-programs">
             <h2>Strong Risk Management Programs</h2>
             <p>
               In light of the inherent exposures to MindWork360's operational and strategic goals,
@@ -141,26 +207,26 @@ const PrivacyPolicyPage = () => {
               center supplement regulatory and contractual notification requirements, enabling constant
               vigilance and readiness in case of a crisis.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-strong-collaborative-cross-disciplinary-partners">
             <h2>Strong, Collaborative Cross-Disciplinary Partnerships</h2>
             <p>
               Inclusive of key internal stakeholders, including strong collaborative ties to
               MindWork360's information and physical security, legal, human resources, and key business
               unit personnel without whom strict compliance with privacy laws is not possible.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-flexible-service-delivery-model">
             <h2>Flexible Service Delivery Model</h2>
             <p>
               A strong and robust global service delivery model that is flexible enough to meet the
               privacy requirements of the highly sensitive, regulated, and classified data environments.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-formal-dispute-resolution-mechanism">
             <h2>Formal Dispute Resolution Mechanism</h2>
             <p>
               A one-stop point of contact for our employees and clients for any privacy related matters
@@ -179,9 +245,9 @@ const PrivacyPolicyPage = () => {
               with a covered individual defines different requirements which will take precedence over
               this Privacy Statement.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-collection-of-personal-information">
             <h2>Collection of Personal Information</h2>
             <p>
               Personal information is any information that personally identifies an individual or from
@@ -203,9 +269,9 @@ const PrivacyPolicyPage = () => {
               representatives, through purchase of goods or services or in the course of an online
               application.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-use-of-personal-information">
             <h2>Use of Personal Information</h2>
 
             <h3>Fulfilling your Transaction Request</h3>
@@ -273,9 +339,9 @@ const PrivacyPolicyPage = () => {
               and in some cases record such interactions for staff training or quality assurance purposes
               or to retain evidence of a particular transaction or interaction.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-mobile-applications-and-use-of-information-in-th">
             <h2>Mobile Applications and Use of Information in the Social Computing Environment</h2>
             <p>
               MindWork360 makes available mobile applications for download from various mobile
@@ -300,9 +366,9 @@ const PrivacyPolicyPage = () => {
               any such social computing platforms may be made broadly available to others inside and
               outside MindWork360.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-protect-the-rights-and-property">
             <h2>Protect the Rights and Property</h2>
             <p>
               We may also use or share your information to protect the rights or property of MindWork360,
@@ -312,9 +378,9 @@ const PrivacyPolicyPage = () => {
               believe that disclosure is necessary to protect our rights, or the rights of others, or
               to comply with a judicial proceeding, court order, law enforcement or legal process.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-sharing-of-personal-information">
             <h2>Sharing of Personal Information</h2>
             <p>
               MindWork360 will not sell, rent or lease your personal information to others.
@@ -351,9 +417,9 @@ const PrivacyPolicyPage = () => {
               property of MindWork360, our business partners, suppliers or clients, and others when we
               have reasonable grounds to believe that such rights or property have been or could be affected.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-choices-and-privacy-preferences">
             <h2>Choices and Privacy Preferences</h2>
             <p>
               Registration is not required to gain access to MindWork360 websites. However, if you
@@ -378,9 +444,9 @@ const PrivacyPolicyPage = () => {
               and transactional notices where the primary purpose of these communications is not
               promotional in nature.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-international-data-transfers">
             <h2>International Data Transfers</h2>
             <p>
               MindWork360 recognizes and respects the varying national laws and obligations and their
@@ -412,9 +478,9 @@ const PrivacyPolicyPage = () => {
               MindWork360 group companies, including those located outside the EU, is adequately
               protected in accordance with applicable data protection law.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-privacy-shield-framework">
             <h2>Privacy Shield Framework</h2>
             <p><strong>A message to our customers about EU–US Privacy Shield</strong></p>
             <p>
@@ -498,9 +564,9 @@ const PrivacyPolicyPage = () => {
               information it receives under the Privacy Shield and subsequently transfers to a third
               party acting as an agent on its behalf.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-transfer-of-personal-data-from-the-united-kingdo">
             <h2>Transfer of Personal Data from the United Kingdom to the U.S. post 'Brexit'</h2>
             <p>
               The European Council and the United Kingdom (UK) have agreed to extend the period for
@@ -520,9 +586,9 @@ const PrivacyPolicyPage = () => {
                 www.privacyshield.gov
               </a>
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-california-consumer-privacy-act-ccpa">
             <h2>California Consumer Privacy Act – CCPA</h2>
             <p>
               MindWork360 is committed to the lawful treatment and confidential handling of sensitive
@@ -541,9 +607,9 @@ const PrivacyPolicyPage = () => {
               not process personal information for any purpose other than for the specific purpose of
               performing the services specified in the contract.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-information-security-accuracy-and-retention">
             <h2>Information Security, Accuracy, and Retention</h2>
             <p>
               Security is a high priority for MindWork360 and to protect the personal data and other
@@ -560,9 +626,9 @@ const PrivacyPolicyPage = () => {
               with MindWork360's legal obligations, resolve complaints and disputes, and enforce our
               agreements.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-access-to-your-personal-information">
             <h2>Access to Your Personal Information</h2>
             <p>
               MindWork360 has implemented technology, management processes and policies aimed to
@@ -575,9 +641,9 @@ const PrivacyPolicyPage = () => {
               Global Privacy and Data Protection Office at{' '}
               <a href="360mindwork@gmail.com">360mindwork@gmail.com</a>.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-dispute-resolution">
             <h2>Dispute Resolution</h2>
             <p>
               MindWork360 is committed to resolve any complaints you may have in relation to your
@@ -590,9 +656,9 @@ const PrivacyPolicyPage = () => {
               their support. MindWork360 is committed to coordinate and collaborate with foreign
               regulators, including EU member state privacy authorities.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-childrens-privacy">
             <h2>Children's Privacy</h2>
             <p>
               This site is intended for adult use only. MindWork360 does not knowingly collect
@@ -601,9 +667,9 @@ const PrivacyPolicyPage = () => {
               parents and guardians to take an active role in their children's online and mobile
               activities and interests and ask that minors should not submit any personal information.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-cookies-web-beacons-and-other-technologies">
             <h2>Cookies, Web Beacons and Other Technologies</h2>
             <p>
               A cookie is a string of information that a web site saves on a visitor's computer and
@@ -636,9 +702,9 @@ const PrivacyPolicyPage = () => {
               not hesitate to email{' '}
               <a href="mailto:360mindwork@gmail.com">360mindwork@gmail.com</a>.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-online-advertising">
             <h2>Online Advertising</h2>
             <p>
               MindWork360 makes use of third party advertising systems to promote content on this
@@ -648,9 +714,9 @@ const PrivacyPolicyPage = () => {
               and services. Please visit these third party sites for additional details regarding their
               privacy policies and practices.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-external-links">
             <h2>External Links</h2>
             <p>
               MindWork360 sites or services may provide links to third-party applications, products,
@@ -670,9 +736,9 @@ const PrivacyPolicyPage = () => {
               policies and settings on the social media sites with which you interact to make sure you
               understand the information that may be collected, used, and shared by those sites.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-notification-of-changes">
             <h2>Notification of Changes</h2>
             <p>
               We will post a notice for 30 days at the top of this page notifying users when this
@@ -681,9 +747,9 @@ const PrivacyPolicyPage = () => {
               we will notify you, and you will have, subject to legal and/or contractual provisions,
               a choice as to whether or not we can use your personal information in such a way.
             </p>
-          </div>
+          </section>
 
-          <div className="legal-section">
+          <section className="legal-section lg-section" id="lg-inquiries-and-contact">
             <h2>Inquiries and Contact</h2>
             <p>
               We value your opinion. If you have any comments or questions about this Privacy
@@ -702,9 +768,9 @@ const PrivacyPolicyPage = () => {
               outline options regarding how they may be resolved. We will aim to ensure that your
               complaint is resolved in timely and appropriate manner.
             </p>
-          </div>
+          </section>
 
-        </div>
+        </article>
       </div>
 
       <Footer />

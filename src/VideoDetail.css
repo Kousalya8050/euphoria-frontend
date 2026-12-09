@@ -144,3 +144,159 @@
         align-items: flex-start;
     }
 }
+/* ===== MindWork360 restyle ===== */
+/* Scoped to .video-detail-page (VideoDetail root only). */
+.video-detail-page {
+  background: var(--mw-ivory);
+  font-family: var(--mw-sans);
+  color: var(--mw-text);
+  padding-top: 48px;
+  padding-bottom: 72px;
+}
+.video-detail-page .video-detail-container {
+  max-width: 1000px;
+  padding: 0 24px;
+}
+.video-detail-page .video-nav-header {
+  margin-bottom: 24px;
+  gap: 16px;
+}
+.video-detail-page .back-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 8px 20px;
+  border: 1px solid rgba(31, 87, 6, 0.4);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mw-brand);
+  font-family: var(--mw-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.video-detail-page .back-btn:hover {
+  background: var(--mw-brand);
+  border-color: var(--mw-brand);
+  color: #fff;
+}
+.video-detail-page .breadcrumb {
+  font-family: var(--mw-sans);
+  font-size: 0.85rem;
+  color: var(--mw-muted);
+}
+.video-detail-page .breadcrumb a { color: var(--mw-brand); }
+.video-detail-page .breadcrumb a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.video-detail-page .video-responsive-wrapper {
+  border-radius: var(--mw-r-lg);
+  box-shadow: var(--mw-shadow-md);
+}
+
+.video-detail-page .video-info-section {
+  margin-top: 32px;
+  padding: 40px 44px;
+  background: #fff;
+  border: 1px solid var(--mw-line);
+  border-radius: var(--mw-r-lg);
+  box-shadow: var(--mw-shadow-sm);
+}
+.video-detail-page .video-main-title {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--mw-ink);
+  margin: 0 0 14px;
+}
+.video-detail-page .video-meta-tags { margin-bottom: 0; }
+.video-detail-page .date-tag {
+  font-family: var(--mw-sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: var(--mw-muted);
+}
+.video-detail-page .divider {
+  border: none;
+  border-top: 1px solid var(--mw-line);
+  margin: 24px 0 28px;
+}
+.video-detail-page .video-description-text h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  font-family: var(--mw-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--mw-gold);
+}
+.video-detail-page .video-description-text h3::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: var(--mw-gold);
+  flex: none;
+}
+.video-detail-page .video-description-text p {
+  font-family: var(--mw-sans);
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--mw-text);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* CTA */
+.video-detail-page .video-cta-banner {
+  margin-top: 40px;
+  padding: 48px 40px;
+  border-radius: var(--mw-r-lg);
+  background: linear-gradient(135deg, var(--mw-forest) 0%, #1d4314 100%);
+  box-shadow: var(--mw-shadow-md);
+}
+.video-detail-page .video-cta-banner h3 {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.2;
+  color: #fff;
+  margin: 0 0 10px;
+}
+.video-detail-page .video-cta-banner p {
+  font-family: var(--mw-sans);
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+}
+.video-detail-page .video-cta-banner button {
+  min-height: 46px;
+  margin-top: 24px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--mw-brand);
+  font-family: var(--mw-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.video-detail-page .video-cta-banner button:hover {
+  background: var(--mw-gold-soft);
+  color: var(--mw-forest);
+}
+
+@media (max-width: 768px) {
+  .video-detail-page { padding-top: 28px; padding-bottom: 56px; }
+  .video-detail-page .video-detail-container { padding: 0 16px; }
+  .video-detail-page .video-nav-header { gap: 12px; }
+  .video-detail-page .video-responsive-wrapper { border-radius: var(--mw-r-md); }
+  .video-detail-page .video-info-section { padding: 28px 22px; border-radius: var(--mw-r-md); }
+  .video-detail-page .video-cta-banner { padding: 36px 22px; border-radius: var(--mw-r-md); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-detail-page .video-cta-banner button { transition: none; }
+}

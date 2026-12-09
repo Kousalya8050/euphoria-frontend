@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import "./AdminLogin.css"; 
+import { FaUserShield, FaPenNib } from "react-icons/fa6";
+import "./AdminLogin.css";
+import "./AdminLoginModern.css";
+import logo from "./assets/header/320px90pxwithoutbackground.png";
 
 function AdminLogin() {
   const [username, setUsername] = useState("");
@@ -23,10 +26,29 @@ function AdminLogin() {
   };
 
   return (
-    <div className="admin-login-container">
-    <div className="login-container">
-      <div className="login-box">
+    <div className="admin-login-container al-page">
+    <div className="al-shell">
+    <aside className="al-panel">
+      <div className="al-panel__inner">
+        <span className="al-panel__logo">
+          <img src={logo} alt="MindWork360" title="MindWork360" />
+        </span>
+        <span className="al-eyebrow">Admin area</span>
+        <p className="al-panel__title">
+          Write, publish and <em>share</em>.
+        </p>
+        <p className="al-panel__text">
+          Sign in with your admin credentials to create and manage MindWork360 blog posts.
+        </p>
+      </div>
+    </aside>
+    <div className="login-container al-main">
+      <div className="login-box al-card">
+        <span className="al-card__icon"><FaUserShield aria-hidden="true" /></span>
         <h2 className="login-title">Admin Login</h2>
+        <p className="al-card__text">
+          <FaPenNib aria-hidden="true" /> For site administrators
+        </p>
         <form onSubmit={handleLogin}>
           <input
             type="text"
@@ -49,6 +71,7 @@ function AdminLogin() {
           <button type="submit" className="login-button">Login</button>
         </form>
       </div>
+    </div>
     </div>
     </div>
   );

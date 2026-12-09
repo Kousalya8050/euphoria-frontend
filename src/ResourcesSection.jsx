@@ -2,9 +2,14 @@ import React, { useRef, useEffect, useState } from "react";
 import { Helmet } from 'react-helmet-async';
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import {
+  FaArrowRight, FaArrowUpRightFromSquare, FaBullhorn, FaEnvelopeOpenText, FaFlask, FaHandHoldingHeart, FaHeart,
+  FaLightbulb, FaLocationDot,
+} from "react-icons/fa6";
 import './ResourcesSection.css';
 import Footer from "./Footer_page";
 import './Disclaimer.css';
+import './ResourcesModern.css';
 import neverGiveUp from './assets/resources/never-give-up.png';
 import learnToRest from './assets/resources/learn-to-rest.png';
 import whenLifeGetsBlurry from './assets/resources/when-life-blurry.png';
@@ -137,7 +142,7 @@ const ResourcesSection = () => {
     }
   }, [popup.show]);
     return (
-      <div className="resources-container">
+      <div className="rc-page">
         <Helmet>
           <title>Mental Health Resources | Guides & Tools | MindWork360</title>
           <meta name="description" content="Access trusted mental health resources, self-help guides, wellness articles, coping strategies, and expert insights to improve your emotional well-being with MindWork360." />
@@ -145,57 +150,46 @@ const ResourcesSection = () => {
         </Helmet>
         <h1 className="seo-only">Mental Health Resources | MindWork360</h1>
         <h2 className="seo-only">Trusted Mental Health Organizations & Wellness Guides</h2>
-        <h2 className="resources-heading">RESOURCES</h2>
-  
-        {/* <div className="images-layout">
-         
-          <div className="img-box never-give-up">
-            <div className="bg-square green-bg"></div>
-            <img src={neverGiveUp} alt="Never Give Up" />
+        {/* Hero */}
+        <section className="rc-hero">
+          <div className="rc-hero__text">
+            <h2 className="rc-eyebrow">Resources</h2>
+            <h3 className="rc-hero__title">
+              Charitable Organizations for <em>Mental Health</em>
+            </h3>
+            <p className="rc-lead">
+              Here’s a list of well-known and reputable charitable organizations focused on mental health. These organizations work on advocacy, awareness, support services, and research globally and regionally.
+            </p>
+            <div className="rc-hero__tags">
+              <span className="rc-tag"><FaBullhorn aria-hidden="true" /> Advocacy</span>
+              <span className="rc-tag"><FaLightbulb aria-hidden="true" /> Awareness</span>
+              <span className="rc-tag"><FaHandHoldingHeart aria-hidden="true" /> Support services</span>
+              <span className="rc-tag"><FaFlask aria-hidden="true" /> Research</span>
+            </div>
           </div>
-  
-          <div className="img-box learn-to-rest">
-            <div className="bg-square lightgreen-bg"></div>
-            <img src={learnToRest} alt="Learn to Rest" />
-          </div>
-  
-          
-          <div className="img-box blurry-focus">
-            <div className="bg-square darkgreen-bg"></div>
-            <img src={whenLifeGetsBlurry} alt="Blurry Focus" />
-          </div>
-  
-          
-          <div className="img-box success-revenge">
-            <div className="bg-square lime-bg"></div>
-            <img src={successRevenge} alt="Success is the Best Revenge" />
-          </div>
-        </div> */}
+
+          <div className="rc-hero__art">
         {/* ✅ Desktop Grid Layout */}
-      <div className="images-layout desktop-only_r">
-        <div className="img-box never-give-up">
-          <div className="bg-square green-bg"></div>
+      <div className="rc-collage desktop-only_r">
+        <figure className="rc-collage__item rc-collage__item--1">
           <img src={neverGiveUp} alt="Never Give Up" title="Never Give Up — MindWork360" />
-        </div>
+        </figure>
 
-        <div className="img-box learn-to-rest">
-          <div className="bg-square lightgreen-bg"></div>
+        <figure className="rc-collage__item rc-collage__item--2">
           <img src={learnToRest} alt="Learn to Rest" title="Learn to Rest — MindWork360" />
-        </div>
+        </figure>
 
-        <div className="img-box blurry-focus">
-          <div className="bg-square darkgreen-bg"></div>
+        <figure className="rc-collage__item rc-collage__item--3">
           <img src={whenLifeGetsBlurry} alt="When Life Gets Blurry" title="When Life Gets Blurry — MindWork360" />
-        </div>
+        </figure>
 
-        <div className="img-box success-revenge">
-          <div className="bg-square lime-bg"></div>
+        <figure className="rc-collage__item rc-collage__item--4">
           <img src={successRevenge} alt="Success is the Best Revenge" title="Success is the Best Revenge — MindWork360" />
-        </div>
+        </figure>
       </div>
 
       {/* ✅ Mobile/Tablet Carousel */}
-      <div className="mobile-carousel_r">
+      <div className="mobile-carousel_r rc-carousel">
         <div className="mobile-carousel-container_r" ref={containerRef}>
           {images.map((img, index) => (
             <div className="mobile-carousel-slide_r" key={index}>
@@ -219,10 +213,15 @@ const ResourcesSection = () => {
           ))}
         </div>
       </div>
-      <div className="section-divider"></div>
+          </div>
+        </section>
+
         {/* Charitable Organizations Section */}
-        <div className="charity-section">
-        <div className="region-buttons">
+        <div className="rc-directory">
+        <div className="rc-regions">
+          <div className="rc-regions__inner">
+          <span className="rc-regions__label"><FaLocationDot aria-hidden="true" /> Jump to</span>
+          <div className="region-buttons rc-regions__chips">
             {[
               ...new Set(
                 [
@@ -234,12 +233,12 @@ const ResourcesSection = () => {
                   "USA",
                   "Switzerland",
                   "Australia",
-                ] 
+                ]
               ),
             ].map((region) => (
               <button
                 key={region}
-                className="region-button"
+                className="region-button rc-chip"
                 onClick={() =>
                   document.getElementById(region.replace(/\s+/g, "-")).scrollIntoView({
                     behavior: "smooth",
@@ -251,10 +250,8 @@ const ResourcesSection = () => {
               </button>
             ))}
           </div>
-          <h3>Charitable Organizations for Mental Health</h3>
-          <p>
-            Here’s a list of well-known and reputable charitable organizations focused on mental health. These organizations work on advocacy, awareness, support services, and research globally and regionally.
-          </p>
+          </div>
+        </div>
 
           {Object.entries(
             [
@@ -539,39 +536,41 @@ const ResourcesSection = () => {
               groups[org.region].push(org);
               return groups;
             }, {})
-          ).map(([region, orgs]) => (
-            <div key={region} className="region-section" id={region.replace(/\s+/g, "-")}>
-              <h2 className="region-heading">{region}</h2>
+          ).map(([region, orgs], r) => (
+            <section key={region} className="rc-region" id={region.replace(/\s+/g, "-")} style={{ "--r": r }}>
+              <div className="rc-region__head">
+                <span className="rc-region__num">{String(r + 1).padStart(2, "0")}</span>
+                <h2 className="rc-region__title">{region}</h2>
+                <span className="rc-region__count">
+                  {orgs.length} {orgs.length === 1 ? "organization" : "organizations"}
+                </span>
+              </div>
+              <div className="rc-region__grid">
               {orgs.map((org, index) => (
-                <div className="charity-box" key={index}>
-                  <p>
+                <article className="rc-org" key={index}>
+                  <span className="rc-org__icon"><FaHandHoldingHeart aria-hidden="true" /></span>
+                  <p className="rc-org__name">
                     <strong>{org.name}</strong>
                   </p>
-                  <p>Focus: {org.focus}</p>
-                  <p>
-                    Website:{" "}
+                  <p className="rc-org__focus"><span className="rc-org__label">Focus:</span> {org.focus}</p>
+                  <p className="rc-org__site">
+                    <span className="rc-org__label">Website:</span>{" "}
                     <a href={org.url} target="_blank" rel="noreferrer">
-                      {org.website}
+                      {org.website} <FaArrowUpRightFromSquare aria-hidden="true" />
                     </a>
                   </p>
-                </div>
+                </article>
               ))}
-            </div>
+              </div>
+            </section>
           ))}
         </div>
-        <div className="disclaimer-section">
-              <h2 className="disclaimer-heading">Disclaimer</h2>
-              <p className="disclaimer-text">
-                MindWork360 is a community and educational platform and does not provide medical advice,
-                diagnosis, or emergency services. If you're in immediate danger or think you may harm
-                yourself or someone else, please contact your local mental health emergency number right
-                now or reach out to a crisis hotline in your country of residence. You can find such
-                resources on our website at <a href="https://www.mindwork360.com" target="_blank" rel="noopener noreferrer">www.mindwork360.com</a>
-              </p>
-            </div>
+
         {/* Newsletter Section */}
-        <div className="newsletter-section_r">
-        <div className="newsletter-left_r">
+        <section className="rc-news">
+        <div className="rc-news__inner">
+        <div className="rc-news__text">
+            <span className="rc-eyebrow rc-eyebrow--light">Newsletter</span>
             <h3>Ideas to Help You Learn, Heal and Grow</h3>
             <p>
             Get weekly insights for better relationships, deeper self-knowledge, and inner calm.
@@ -580,10 +579,14 @@ const ResourcesSection = () => {
             You can unsubscribe at any time. For more details, please refer to our Privacy Policy.
             </p>
         </div>
-        <div className="newsletter-form_r">
+        <div className="rc-news__form">
+      <div className="rc-news__formhead">
+        <span className="rc-news__icon"><FaEnvelopeOpenText aria-hidden="true" /></span>
+        <span>Join the newsletter</span>
+      </div>
       <form onSubmit={handleSubmit}>
         <label>Name</label>
-        <input 
+        <input
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -591,7 +594,7 @@ const ResourcesSection = () => {
         />
 
         <label>Email</label>
-        <input 
+        <input
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -602,6 +605,7 @@ const ResourcesSection = () => {
       </form>
     </div>
         </div>
+        </section>
         {popup.show && (
           <div
             className="popup-overlay"
@@ -632,26 +636,41 @@ const ResourcesSection = () => {
 
 
 
-        <div className="contact-section_r">
-        <div className="contact-left_r">
-          <h4 className="contact-title">CONTACT</h4>
-          <h3>No matter the challenge, we're by your side in more ways than one</h3>
+        <section className="rc-contact">
+        <div className="rc-contact__media">
+          <img src={contactIllustration} alt="Contact Illustration" title="Contact MindWork360 — We're Here to Help" loading="lazy" />
+        </div>
+        <div className="rc-contact__text">
+          <h4 className="rc-eyebrow">CONTACT</h4>
+          <h3 className="rc-title">No matter the challenge, we're by your side in more ways than one</h3>
           <p>
             We’re committed to helping people find fulfilment all over the world. As well as a complete online affiliate store,
             we also have international schools & flagship stores (see below). Each of these branches of The School of Life offer
             people and businesses around the world the chance to find fulfilment in person.
           </p>
-          <p className="contact-note">
-            <strong>Struggling with depression? You’re not alone.</strong><br />
-            <span className="green-link">Browse our directory and connect with a therapist who’s right for you.</span>
+          <p className="rc-contact__note">
+            <span className="rc-contact__noteicon"><FaHeart aria-hidden="true" /></span>
+            <span>
+              <strong>Struggling with depression? You’re not alone.</strong><br />
+              <span className="rc-contact__notelink">Browse our directory and connect with a therapist who’s right for you.</span>
+            </span>
           </p>
-          <button className="connect-button" onClick={() => navigate("/contactus")} >Connect with Us</button>
+          <button className="rc-btn" onClick={() => navigate("/contactus")} >Connect with Us <FaArrowRight aria-hidden="true" /></button>
         </div>
-        <div className="contact-right_r">
-          <img src={contactIllustration} alt="Contact Illustration" title="Contact MindWork360 — We're Here to Help" />
-        </div>
-      </div>
+      </section>
 
+        <div className="disclaimer-section">
+              <h2 className="disclaimer-heading">Disclaimer</h2>
+              <p className="disclaimer-text">
+                MindWork360 is a community and educational platform and does not provide medical advice,
+                diagnosis, or emergency services. If you're in immediate danger or think you may harm
+                yourself or someone else, please contact your local mental health emergency number right
+                now or reach out to a crisis hotline in your country of residence. You can find such
+                resources on our website at <a href="https://www.mindwork360.com" target="_blank" rel="noopener noreferrer">www.mindwork360.com</a>
+              </p>
+            </div>
+
+        {/* --- FOOTER SECTION --- */}
         {/* --- FOOTER SECTION --- */}
                     {/* <footer className="euphoria-footer">
                     <div

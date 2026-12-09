@@ -492,3 +492,274 @@ textarea {
   from { transform: scale(0.8); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
 }
+
+/* ===== MindWork360 restyle ===== */
+/* Scoped to the Contact Us page: .contact-container1 (page title) and .contact-container (body).
+   Both class names are only used in SignupPage.jsx. Global rules above are intentionally left as-is. */
+.contact-container1 {
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 64px 24px 12px;
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  line-height: 1.1;
+  color: var(--mw-ink);
+  text-align: left;
+  letter-spacing: -0.01em;
+}
+.contact-container1::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--mw-gold);
+  margin-bottom: 20px;
+}
+
+.contact-container {
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 24px 72px;
+  gap: 64px;
+  font-family: var(--mw-sans);
+  color: var(--mw-text);
+  align-items: flex-start;
+}
+.contact-container .contact-left {
+  max-width: 420px;
+  gap: 32px;
+}
+
+.contact-container .help-section h2,
+.contact-container .location-section h3 {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  color: var(--mw-ink);
+  text-align: left;
+  margin: 0 0 12px;
+  line-height: 1.2;
+}
+.contact-container .help-section h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.contact-container .location-section h3 { font-size: 1.5rem; margin-top: 0; }
+.contact-container .help-section p {
+  font-family: var(--mw-sans);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--mw-text);
+  text-align: left;
+  margin: 0;
+}
+.contact-container .location-section {
+  align-items: stretch;
+  margin-top: 0;
+}
+.contact-container .location-box {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 24px 28px;
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--mw-line);
+  border-left: 3px solid var(--mw-gold);
+  border-radius: var(--mw-r-md);
+  box-shadow: var(--mw-shadow-sm);
+  font-family: var(--mw-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--mw-text);
+}
+.contact-container .location-box p { margin: 0; }
+.contact-container .location-box strong {
+  font-family: var(--mw-serif-display);
+  font-weight: 500;
+  font-size: 1.15rem;
+  color: var(--mw-ink);
+  display: inline-block;
+  margin-bottom: 4px;
+}
+
+/* Form card */
+.contact-container .contact-right {
+  box-sizing: border-box;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--mw-line);
+  border-radius: var(--mw-r-lg);
+  box-shadow: var(--mw-shadow-sm);
+  padding: 36px;
+}
+.contact-container .signin-input-box { margin-bottom: 18px; min-width: 0; }
+.contact-container .name-row { gap: 16px; }
+.contact-container .contact-right .form-group { margin-bottom: 18px; }
+.contact-container .signin-label {
+  font-family: var(--mw-sans);
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--mw-ink);
+  margin-bottom: 8px;
+  letter-spacing: 0.01em;
+}
+.contact-container .contactus-input {
+  box-sizing: border-box;
+  min-height: 48px;
+  margin: 0;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid var(--mw-line);
+  border-radius: var(--mw-r-sm);
+  font-family: var(--mw-sans);
+  font-size: 1rem;
+  color: var(--mw-ink);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.contact-container textarea.contactus-input {
+  height: auto; /* CreateBlog.css sets a global textarea height of 48px */
+  min-height: 140px;
+  line-height: 1.6;
+  resize: vertical;
+}
+.contact-container .contactus-input::placeholder { color: #9a9d92; }
+.contact-container .contactus-input:focus,
+.contact-container .react-tel-input .form-control:focus {
+  outline: none;
+  border-color: var(--mw-brand);
+  box-shadow: 0 0 0 4px rgba(31, 87, 6, 0.12);
+}
+
+/* Phone country picker (react-phone-input-2) */
+.contact-container .phone-container { margin-bottom: 0; }
+.contact-container .react-tel-input { font-family: var(--mw-sans); }
+.contact-container .react-tel-input .form-control {
+  box-sizing: border-box;
+  height: 48px;
+  min-height: 48px;
+  padding-left: 56px !important;
+  border: 1px solid var(--mw-line);
+  border-radius: var(--mw-r-sm);
+  font-family: var(--mw-sans);
+  font-size: 1rem;
+  color: var(--mw-ink);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.contact-container .react-tel-input .flag-dropdown {
+  background: var(--mw-cream);
+  border: 1px solid var(--mw-line);
+  border-radius: var(--mw-r-sm) 0 0 var(--mw-r-sm);
+}
+.contact-container .react-tel-input .selected-flag {
+  width: 46px;
+  padding-left: 12px;
+  border-radius: var(--mw-r-sm) 0 0 var(--mw-r-sm);
+}
+.contact-container .react-tel-input .flag-dropdown.open,
+.contact-container .react-tel-input .flag-dropdown.open .selected-flag,
+.contact-container .react-tel-input .selected-flag:hover,
+.contact-container .react-tel-input .selected-flag:focus {
+  background: var(--mw-brand-soft);
+}
+.contact-container .react-tel-input .country-list {
+  border-radius: var(--mw-r-sm);
+  border: 1px solid var(--mw-line);
+  box-shadow: var(--mw-shadow-md);
+  max-width: calc(100vw - 48px);
+}
+.contact-container .react-tel-input .country-list .country.highlight,
+.contact-container .react-tel-input .country-list .country:hover {
+  background: var(--mw-brand-soft);
+}
+.contact-container .react-tel-input .country-list .search-box {
+  min-height: 0;
+  width: auto;
+}
+
+/* Verification box */
+.contact-container .recaptcha-wrapper {
+  box-sizing: border-box;
+  border: 1px solid var(--mw-line);
+  border-radius: var(--mw-r-sm);
+  box-shadow: none;
+  background: var(--mw-paper);
+  margin: 8px 0 8px;
+}
+.contact-container .recaptcha-label { font-family: var(--mw-sans); color: var(--mw-text); }
+.contact-container .recaptcha-box { border-radius: 4px; border-color: #b9b6a8; }
+.contact-container .recaptcha-box.checked {
+  background-color: var(--mw-brand);
+  border-color: var(--mw-brand);
+}
+
+/* Submit */
+.contact-container .signin-button {
+  align-self: flex-start;
+  width: auto;
+  min-width: 160px;
+  height: auto;
+  min-height: 48px;
+  margin-top: 20px;
+  padding: 12px 32px;
+  border-radius: 999px;
+  background-color: var(--mw-brand);
+  font-family: var(--mw-sans);
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  transition: background-color 0.2s ease;
+}
+.contact-container .signin-button:hover { background-color: var(--mw-brand-dark); }
+.contact-container .signin-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(31, 87, 6, 0.2);
+}
+.contact-container .form-status { font-family: var(--mw-sans); font-size: 0.9rem; color: var(--mw-text); margin: 12px 0 0; }
+.contact-container .form-status.error { color: #b3261e; }
+.contact-container .error-message { font-family: var(--mw-sans); color: #b3261e; font-size: 0.82rem; }
+
+@media (max-width: 1023px) {
+  .contact-container1 { padding: 56px 24px 8px; }
+  .contact-container { gap: 40px; padding: 24px 24px 56px; }
+  .contact-container .help-section h2,
+  .contact-container .help-section p,
+  .contact-container .location-section h3 { text-align: left; }
+  .contact-container .location-section { margin-top: 0; }
+  .contact-container .signin-button { width: auto; max-width: none; }
+}
+@media (max-width: 767px) {
+  .contact-container .name-row { gap: 0; }
+}
+@media (max-width: 576px) {
+  .contact-container1 { padding: 44px 16px 4px; }
+  .contact-container { gap: 32px; padding: 20px 16px 44px; }
+  .contact-container .contact-right { padding: 24px 18px; border-radius: var(--mw-r-md); }
+  .contact-container .signin-button { align-self: stretch; width: 100%; }
+  .contact-container .recaptcha-wrapper { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-container .contactus-input,
+  .contact-container .react-tel-input .form-control,
+  .contact-container .signin-button { transition: none; }
+}
+@media (min-width: 768px) {
+  .contact-container .name-row .signin-input-box { margin-bottom: 0; }
+}
+@media (max-width: 1023px) {
+  .contact-container { align-items: stretch; }
+}
+@media (max-width: 767px) {
+  .contact-container .name-row .signin-input-box:last-child { margin-bottom: 0; }
+}
+
+
+/* ===== Full-width layout: content spans the screen inside the site gutter ===== */
+.contact-container1,
+.contact-container {
+  max-width: none !important;
+}
+
+.contact-container1,
+.contact-container {
+  padding-left: var(--mw-gutter) !important;
+  padding-right: var(--mw-gutter) !important;
+}

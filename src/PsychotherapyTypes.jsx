@@ -4,12 +4,14 @@ import { Helmet } from 'react-helmet-async';
 
 import './PsychotherapyTypes.css';
 import './Disclaimer.css';
+import './PsychotherapyModern.css';
+import {
+  FaArrowsRotate, FaBrain, FaBullseye, FaEnvelopeOpenText, FaHandHoldingHeart, FaHeartPulse, FaLightbulb,
+  FaMountainSun, FaPuzzlePiece, FaToolbox, FaUserGroup,
+} from "react-icons/fa6";
 import Footer from "./Footer_page";
 import introImagePsycho from './assets/psychotherapy/creative-minds-office-collaboration.png';
 import psychodynamicImg from './assets/psychotherapy/woman-lying-couch-therapy-session.png';
-import Ellipse1 from './assets/psychotherapy/Ellipse1.svg';
-import Ellipse2 from './assets/psychotherapy/Ellipse2.svg';
-import Ellipse3 from './assets/psychotherapy/Ellipse3.svg';
 
 import circleImage from './assets/psychotherapy/caucasian-teenage-girl.png';
 import behavioralImg from './assets/psychotherapy/children-psyhology-concept-session-psychologist-treatment.png';
@@ -18,12 +20,20 @@ import humanisticImg from './assets/psychotherapy/back-view-female-therapist-hol
 import holisticImg from './assets/psychotherapy/energy-healing-session-alternative-therapy-energy-work.png';
 import familyImg from './assets/psychotherapy/psychologist-explaining-situation-family-session.png'
 import otherImg from './assets/psychotherapy/childs-painting-selective-focus-professional-female-psychologist-holding-childs-painting.png'
-import Icon1 from './assets/psychotherapy/icon1.svg';
-import Icon2 from './assets/psychotherapy/icon2.svg';
-import Icon3 from './assets/psychotherapy/icon3.svg';
-import Icon4 from './assets/psychotherapy/icon4.svg';
-import Icon5 from './assets/psychotherapy/icon5.svg';
-import Icon6 from './assets/psychotherapy/icon6.svg';
+
+// "How can therapy help" benefits (same text as the original diagram)
+const benefits = [
+  { Icon: FaLightbulb, label: "Improved Self-Awareness" },
+  { Icon: FaHandHoldingHeart, label: "Emotional Support" },
+  { Icon: FaUserGroup, label: "Better Relationships" },
+  { Icon: FaArrowsRotate, label: "Behavioral Change" },
+  { Icon: FaBullseye, label: "Goal Clarity and Motivation" },
+  { Icon: FaBrain, label: "Mental Health Management" },
+  { Icon: FaHeartPulse, label: "Healing from Trauma" },
+  { Icon: FaToolbox, label: "Coping Strategies" },
+  { Icon: FaPuzzlePiece, label: "Problem-Solving Skills" },
+  { Icon: FaMountainSun, label: "Increased Resilience" },
+];
 
 // import Vector1 from './assets/psychotherapy/Vector1.svg';
 // import Vector2 from './assets/psychotherapy/Vector2.svg';
@@ -132,56 +142,86 @@ useEffect(() => {
       <meta name="description" content="Get professional psychotherapy and counseling at MindWork360. Our licensed therapists provide confidential support for anxiety, depression, stress, trauma, relationships, and overall mental well-being." />
       <link rel="canonical" href="https://mindwork360.com/psychotherapy" />
     </Helmet>
-    <div className="therapy-container">
+    <div className="pt-page">
+    <div className="pt-main">
     <h1 className="seo-only">Psychotherapy Types | MindWork360</h1>
     <h2 className="seo-only">Types of Psychotherapy & Mental Health Therapy</h2>
-    <h3 className="psy_heading_h3">Psychotherapy Types</h3>
+
+      {/* Hero */}
+      <section className="pt-hero">
+        <div className="pt-hero__text">
+          <span className="pt-eyebrow">A guide to therapy</span>
+          <h3 className="pt-hero__title">Psychotherapy <em>Types</em></h3>
+          <p className="pt-lead">
+            What psychotherapy is, the main families of therapy and the approaches within them, and the ways
+            therapy can help.
+          </p>
+          <nav className="pt-chips" aria-label="On this page">
+            <a href="#pt-what" className="pt-chip">What is psychotherapy?</a>
+            <a href="#pt-types" className="pt-chip">Types of therapy</a>
+            <a href="#pt-benefits" className="pt-chip">How therapy helps</a>
+            <a href="#pt-newsletter" className="pt-chip">Newsletter</a>
+          </nav>
+        </div>
+        <div className="pt-hero__art">
+          <div className="pt-hero__frame">
+            <img src={introImagePsycho} alt="Psychotherapy Intro" title="What Is Psychotherapy — MindWork360" className="pt-hero__img" />
+          </div>
+          <img src={circleImage} alt="" title="" className="pt-hero__inset" />
+          <span className="pt-float pt-float--a">Cognitive</span>
+          <span className="pt-float pt-float--b">Humanistic</span>
+          <span className="pt-float pt-float--c">Somatic</span>
+        </div>
+      </section>
+
       {/* Intro Section */}
-      <div className="psy-intro-section">
-        <div className="psy-intro-left">
-          <div className="psy-intro-bg-box"></div>
-          <img src={introImagePsycho} alt="Psychotherapy Intro" title="What Is Psychotherapy — MindWork360" className="psy-intro-img" />
+      <section className="pt-section pt-what" id="pt-what">
+        <div className="pt-what__inner">
+          <div className="pt-what__head">
+            <h3 className="pt-eyebrow pt-what__label">What is psychotherapy?</h3>
+            <h2 className="pt-title">
+              Concentrated time on yourself, <em>with insight</em>
+            </h2>
+          </div>
+          <div className="pt-what__body">
+            <p className="pt-what__lead">
+            Online psychotherapy at The School of Life is a truly global service which assists clients from over 40 countries. Our highly skilled and qualified practitioners help you get to the root of issues and will give you new clarity on your past and your present.
+            </p>
+            <p>
+            Our online psychotherapists use the ideas of The School of Life – found in our YouTube films and books – to work with you to unpack your story and offer you a chance to spend concentrated time on yourself, deepening insight into whatever feels most urgent. The journey is always creative, with the therapist actively listening and proposing ideas, perspectives, and challenges with sensitivity and insight.
+            </p>
+          </div>
         </div>
-        <div className="psy-intro-right">
-          <h3 className="psy-intro-title">WHAT IS PSYCHOTHERAPY?</h3>
-          <p className="psy-intro-paragraph">
-          Online psychotherapy at The School of Life is a truly global service which assists clients from over 40 countries. Our highly skilled and qualified practitioners help you get to the root of issues and will give you new clarity on your past and your present.
-          </p>
-          <p className="psy-intro-paragraph">
-          Our online psychotherapists use the ideas of The School of Life – found in our YouTube films and books – to work with you to unpack your story and offer you a chance to spend concentrated time on yourself, deepening insight into whatever feels most urgent. The journey is always creative, with the therapist actively listening and proposing ideas, perspectives, and challenges with sensitivity and insight.
-          </p>
-          {/* <button className="psy-read-more">Read More</button> */}
+      </section>
+
+      {/* Types */}
+      <section className="pt-section pt-section--tint" id="pt-types">
+        <div className="pt-heading">
+          <span className="pt-eyebrow">Approaches</span>
+          <h2 className="pt-title">Types of Psychotherapy</h2>
         </div>
-      </div>
 
-      <h2 className="psy-main-heading">Types of Psychotherapy</h2>
-
-      <div className="therapy-type-section">
-        {/* Section 1: Content Left, Image Right with Circle */}
-        <div className="therapy-type-block">
-          <div className="therapy-text">
+      <div className="pt-types">
+        <article className="pt-type pt-type--feature">
+          <div className="pt-type__media">
+            <img src={psychodynamicImg} alt="Psychodynamic Therapy" title="Psychodynamic Therapy — MindWork360" loading="lazy" />
+          </div>
+          <div className="pt-type__body">
+            <span className="pt-type__num">01</span>
             <h4>Psychodynamic Therapy</h4>
             <ul>
               <li><strong >Psychodynamic Therapy</strong>: Explores unconscious thoughts and early life experiences.</li>
               <li><strong>Brief Psychodynamic Therapy</strong>: A shorter, focused version of psychodynamic therapy.</li>
             </ul>
           </div>
-          <div className="therapy-image-wrapper">
-            <img src={psychodynamicImg} alt="Psychodynamic Therapy" title="Psychodynamic Therapy — MindWork360" className="therapy-img" />
-            <img src={circleImage} alt="" title="" className="circle-image" />
-            <img src={Ellipse1} alt="" title="" className="green-circle" />
-            <img src={Ellipse2} alt="" title="" className="green-circle1" />
-           
-          </div>
-        </div>
+        </article>
 
-        {/* Section 2: Image Left, Content Right */}
-        <div className="therapy-type-block reverse">
-          <div className="therapy-image-wrapper">
-            <img src={behavioralImg} alt="Behavioral Therapy" title="Behavioral Therapy — MindWork360" className="therapy-img3" />
-            <img src={Ellipse3} alt="" title="" className="green-circle2" />
+        <article className="pt-type">
+          <div className="pt-type__media">
+            <img src={behavioralImg} alt="Behavioral Therapy" title="Behavioral Therapy — MindWork360" loading="lazy" />
           </div>
-          <div className="therapy-text">
+          <div className="pt-type__body">
+            <span className="pt-type__num">02</span>
             <h4>Behavioral Therapy</h4>
             <ul>
               <li><strong>Applied Behavior Analysis (ABA)</strong>: Often used for autism and behavioral issues.</li>
@@ -189,15 +229,14 @@ useEffect(() => {
               <li><strong>Aversion Therapy</strong>: Links unwanted behavior with discomfort.</li>
             </ul>
           </div>
-        </div>
+        </article>
 
-        {/* Section 3: Image Farther Left, Content Right */}
-        <div className="therapy-type-block reverse offset-image-left">
-          <div className="therapy-image-wrapper offset-img-wrapper">
-            <img src={cognitiveImg} alt="Cognitive Therapy" title="Cognitive Therapy — MindWork360" className="therapy-img1" />
-            <img src={Ellipse1} alt="" title="" className="green-circle3" />
+        <article className="pt-type">
+          <div className="pt-type__media">
+            <img src={cognitiveImg} alt="Cognitive Therapy" title="Cognitive Therapy — MindWork360" loading="lazy" />
           </div>
-          <div className="therapy-text">
+          <div className="pt-type__body">
+            <span className="pt-type__num">03</span>
             <h4>Cognitive Therapy</h4>
             <ul>
               <li><strong>Cognitive Behavioral Therapy (CBT)</strong>: Combines cognitive and behavioral strategies.</li>
@@ -205,11 +244,14 @@ useEffect(() => {
               <li><strong>Mindfulness-Based Cognitive Therapy (MBCT)</strong>: Combines cognitive therapy with mindfulness strategies.</li>
             </ul>
           </div>
-        </div>
+        </article>
 
-        {/* Section 4: Content Left, Image Right */}
-        <div className="therapy-type-block">
-          <div className="therapy-text">
+        <article className="pt-type">
+          <div className="pt-type__media">
+            <img src={humanisticImg} alt="Humanistic Therapy" title="Humanistic Therapy — MindWork360" loading="lazy" />
+          </div>
+          <div className="pt-type__body">
+            <span className="pt-type__num">04</span>
             <h4>Humanistic Therapy</h4>
             <ul>
               <li><strong>Client-Centered (Rogerian) Therapy</strong>: Emphasizes empathy and unconditional positive regard.</li>
@@ -217,18 +259,14 @@ useEffect(() => {
               <li><strong>Existential Therapy</strong>: Explores meaning, freedom, and responsibility.</li>
             </ul>
           </div>
-          <div className="therapy-image-wrapper">
-            <img src={humanisticImg} alt="Humanistic Therapy" title="Humanistic Therapy — MindWork360" className="therapy-img3" />
-            <img src={Ellipse2} alt="" title="" className="green-circle4" />
-          </div>
-        </div>
+        </article>
 
-        {/* Section 5: Image Left, Content Right */}
-        <div className="therapy-type-block reverse">
-          <div className="therapy-image-wrapper">
-            <img src={holisticImg} alt="Holistic Therapy" title="Holistic & Integrative Therapy — MindWork360" className="therapy-img2" />
+        <article className="pt-type">
+          <div className="pt-type__media">
+            <img src={holisticImg} alt="Holistic Therapy" title="Holistic & Integrative Therapy — MindWork360" loading="lazy" />
           </div>
-          <div className="therapy-text">
+          <div className="pt-type__body">
+            <span className="pt-type__num">05</span>
             <h4>Holistic & Integrative Therapy</h4>
             <ul>
               <li><strong>Integrative Psychotherapy</strong>: Tailors different approaches to fit the client.</li>
@@ -240,11 +278,14 @@ useEffect(() => {
               <li><strong>Sensorimotor Psychotherapy</strong>: Combines somatic and attachment theories.</li>
             </ul>
           </div>
-        </div>
+        </article>
 
-        {/* Section 6: Content Left, Image Right */}
-        <div className="therapy-type-block">
-          <div className="therapy-text">
+        <article className="pt-type">
+          <div className="pt-type__media">
+            <img src={familyImg} alt="Family & Couples Therapy" title="Family & Couples Therapy — MindWork360" loading="lazy" />
+          </div>
+          <div className="pt-type__body">
+            <span className="pt-type__num">06</span>
             <h4>Family & Couples Therapy</h4>
             <ul>
               <li><strong>Systemic Therapy</strong>: Looks at family dynamics and patterns.</li>
@@ -252,17 +293,14 @@ useEffect(() => {
               <li><strong>Gottman Method</strong>: Evidence-based therapy for couples.</li>
             </ul>
           </div>
-          <div className="therapy-image-wrapper">
-            <img src={familyImg} alt="Family & Couples Therapy" title="Family & Couples Therapy — MindWork360" className="therapy-img3" />
-            <img src={Ellipse3} alt="" title="" className="green-circle5" />
+        </article>
+
+        <article className="pt-type">
+          <div className="pt-type__media">
+            <img src={otherImg} alt="Other Specialized Therapies" title="Other Specialized Therapies — MindWork360" loading="lazy" />
           </div>
-        </div>
-        {/* Section 7: Image Left, Content Right */}
-        <div className="therapy-type-block reverse">
-          <div className="therapy-image-wrapper">
-            <img src={otherImg} alt="Other Specialized Therapies" title="Other Specialized Therapies — MindWork360" className="therapy-img" />
-          </div>
-          <div className="therapy-text">
+          <div className="pt-type__body">
+            <span className="pt-type__num">07</span>
             <h4>Other Specialized Therapies</h4>
             <ul>
               <li><strong>Dialectical Behavior Therapy (DBT)</strong>: Designed for emotion regulation and borderline personality disorder.</li>
@@ -270,12 +308,32 @@ useEffect(() => {
               <li><strong>Eye Movement Desensitization and Reprocessing (EMDR)</strong>: Treats trauma and PTSD.</li>
             </ul>
           </div>
-        </div>
+        </article>
       </div>
+      </section>
     </div>
+
+    {/* How therapy helps */}
+    <section className="pt-section pt-benefits" id="pt-benefits">
+      <div className="pt-heading">
+        <span className="pt-eyebrow">Benefits</span>
+        <h2 className="pt-title">How Exactly Can Therapy Help Us?</h2>
+      </div>
+      <ul className="pt-benefits__grid">
+        {benefits.map(({ Icon, label }) => (
+          <li className="pt-benefit" key={label}>
+            <span className="pt-benefit__icon"><Icon aria-hidden="true" /></span>
+            <span className="pt-benefit__label">{label}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
     {/* Newsletter Section */}
-<div className="newsletter-section">
-  <div className="newsletter-left">
+<section className="pt-news" id="pt-newsletter">
+<div className="pt-news__inner">
+  <div className="pt-news__text">
+    <span className="pt-eyebrow pt-eyebrow--light">Newsletter</span>
     <h3>Ideas to Help You Learn, Heal and Grow</h3>
     <p>
       Get weekly insights for better relationships, deeper self-knowledge, and inner calm.
@@ -284,10 +342,14 @@ useEffect(() => {
       You can unsubscribe at any time. For more details, please refer to our Privacy Policy.
     </p>
   </div>
-  <div className="newsletter-form">
+  <div className="pt-news__form">
+      <div className="pt-news__formhead">
+        <span className="pt-news__icon"><FaEnvelopeOpenText aria-hidden="true" /></span>
+        <span>Join the newsletter</span>
+      </div>
       <form onSubmit={handleSubmit}>
         <label>Name</label>
-        <input 
+        <input
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -295,7 +357,7 @@ useEffect(() => {
         />
 
         <label>Email</label>
-        <input 
+        <input
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -306,6 +368,7 @@ useEffect(() => {
       </form>
     </div>
 </div>
+</section>
 
 {popup.show && (
           <div
@@ -336,90 +399,6 @@ useEffect(() => {
         )}
 
 
-
-<div className="therapy-benefits-wrapper desktop-layout">
-<div className="therapy-benefits-wrapper">
-  {/* <svg className="therapy-svg-lines" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="400" cy="300" r="220" fill="none" stroke="#C5D8A4" strokeWidth="1.5" strokeDasharray="6 4"/>
-  </svg> */}
-{/* <img src={Vector1} alt="Icon1" className="therapy-icon vector1" />
-<img src={Vector2} alt="Icon1" className="therapy-icon vector1" />
-<img src={Vector3} alt="Icon1" className="therapy-icon vector2" />
-<img src={Vector4} alt="Icon1" className="therapy-icon vector3" />
-<img src={Vector5} alt="Icon1" className="therapy-icon vector3" />
-<img src={Vector6} alt="Icon1" className="therapy-icon vector4" />
-<img src={Vector1} alt="Icon1" className="therapy-icon vector6" />
-<img src={Vector2} alt="Icon1" className="therapy-icon vector6" />
-<img src={Vector3} alt="Icon1" className="therapy-icon vector7" />
-<img src={Vector4} alt="Icon1" className="therapy-icon vector8" />
-<img src={Vector5} alt="Icon1" className="therapy-icon vector8" />
-<img src={Vector6} alt="Icon1" className="therapy-icon vector9" /> */}
-  <img src={Icon1} alt="" title="" className="therapy-icon icon1" />
-  <img src={Icon2} alt="" title="" className="therapy-icon icon2" />
-  <img src={Icon3} alt="" title="" className="therapy-icon icon3" />
-  <img src={Icon5} alt="" title="" className="therapy-icon icon4" />
-  <img src={Icon4} alt="" title="" className="therapy-icon icon5" />
-  <img src={Icon6} alt="" title="" className="therapy-icon icon6" />
-
-  <div className="therapy-center-text">How Exactly Can Therapy Help Us?</div>
-
-  <div className="benefit-text bt2">Improved Self-Awareness</div>
-  <div className="benefit-text bt1">Emotional Support</div>
-  <div className="benefit-text bt3">Better Relationships</div>
-  <div className="benefit-text bt4">Behavioral Change</div>
-  <div className="benefit-text bt5">Goal Clarity and Motivation</div>
-  <div className="benefit-text bt6">Mental Health Management</div>
-  <div className="benefit-text bt7">Healing from Trauma</div>
-  <div className="benefit-text bt8">Coping Strategies</div>
-  <div className="benefit-text bt9">Problem-Solving Skills</div>
-  <div className="benefit-text bt10">Increased Resilience</div>
-</div>
-</div>
-<div className="therapy-benefits-wrapper-mobile">
-  <div className="therapy-center-text">How Exactly Can Therapy Help Us?</div>
-
-  <div className="therapy-mobile-pair">
-    <img src={Icon1} alt="" title="" className="therapy-icon" />
-    <div className="therapy-benefit-texts">
-      <div className="benefit-text">Improved Self-Awareness</div>
-      <div className="benefit-text">Emotional Support</div>
-    </div>
-  </div>
-
-  <div className="therapy-mobile-pair">
-    <img src={Icon2} alt="" title="" className="therapy-icon" />
-    <div className="therapy-benefit-texts">
-      <div className="benefit-text">Better Relationships</div>
-      <div className="benefit-text">Behavioral Change</div>
-    </div>
-  </div>
-
-  <div className="therapy-mobile-pair">
-    <img src={Icon3} alt="" title="" className="therapy-icon" />
-    <div className="therapy-benefit-texts">
-      <div className="benefit-text">Goal Clarity and Motivation</div>
-      <div className="benefit-text">Mental Health Management</div>
-    </div>
-  </div>
-
-  <div className="therapy-mobile-pair">
-    <img src={Icon4} alt="" title="" className="therapy-icon" />
-    <div className="therapy-benefit-texts">
-      <div className="benefit-text">Healing from Trauma</div>
-      <div className="benefit-text">Coping Strategies</div>
-    </div>
-  </div>
-
-  <div className="therapy-mobile-pair">
-    <img src={Icon5} alt="" title="" className="therapy-icon5" />
-    <div className="therapy-benefit-texts">
-      <div className="benefit-text">Problem-Solving Skills</div>
-      <div className="benefit-text">Increased Resilience</div>
-    </div>
-  </div>
-</div>
-
-
 {/* --- FOOTER SECTION --- */}
 <div className="disclaimer-section">
   <h2 className="disclaimer-heading">Disclaimer</h2>
@@ -432,7 +411,7 @@ useEffect(() => {
   </p>
 </div>
 <Footer />
-
+    </div>
 
     </>
   );

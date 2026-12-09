@@ -403,3 +403,30 @@ button.cancel-btn_create:active {
     border-bottom: 3px solid orange; /* warning color */
   }
   
+/* ===== MindWork360 restyle ===== */
+/* Admin-only page (not previewable). Light, scoped refinements under .container_d only;
+   the global element rules above are intentionally left untouched. */
+.container_d {
+  border: 1px solid var(--mw-line);
+  border-radius: var(--mw-r-lg);
+  box-shadow: var(--mw-shadow-sm);
+}
+.container_d .form-control:focus,
+.container_d .form-select:focus,
+.container_d input:focus,
+.container_d select:focus,
+.container_d textarea:focus {
+  outline: none;
+  border-color: var(--mw-brand);
+  box-shadow: 0 0 0 4px rgba(31, 87, 6, 0.12) !important;
+}
+.container_d .tab-item.active-tab,
+.container_d .status-tab.active {
+  border-bottom-color: var(--mw-brand);
+  color: var(--mw-brand);
+}
+.container_d .submit-button {
+  border-radius: 999px;
+  min-height: 48px;
+  font-weight: 500;
+}

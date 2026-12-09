@@ -4,7 +4,18 @@ import { Helmet } from "react-helmet-async";
 import "./HomePage.css";
 import "./FAQPage.css";
 import "./PsychologyPage.css";
+import "./TopicModern.css";
 import Footer from "./Footer_page";
+import { TopicHero, TopicHead, TopicFaq, TopicCta } from "./TopicShared";
+import {
+  FaArrowRight,
+  FaBrain,
+  FaFaceSmile,
+  FaHeart,
+  FaRepeat,
+  FaScaleBalanced,
+  FaUserGroup,
+} from "react-icons/fa6";
 import psBanner from "./assets/banner_images/14.jpeg";
 
 const API_URL =
@@ -92,8 +103,10 @@ const PsychologyPage = () => {
       .catch((err) => console.error("Failed to load psychology articles:", err));
   }, []);
 
+  const everydayIcons = [FaRepeat, FaHeart, FaScaleBalanced, FaBrain, FaUserGroup, FaFaceSmile];
+
   return (
-    <div className="ps-page">
+    <div className="tp-page tp-page--ps">
       <Helmet>
         <title>Psychology | Understand the Mind and Human Behaviour</title>
         <meta
@@ -105,163 +118,187 @@ const PsychologyPage = () => {
       </Helmet>
 
       {/* Hero */}
-      <section className="ps-hero">
-        <img src={psBanner} alt="" role="presentation" className="ps-hero-bg" />
-        <div className="ps-hero-scrim" />
-        <div className="ps-hero-inner">
-          <h1 className="ps-h1">Psychology</h1>
-          <p className="ps-hero-text">
-            Psychology helps us understand why we think, feel, behave, and interact the way we do.
-            Explore the basics of psychology, major branches, everyday psychological concepts,
-            human behaviour, and approaches used to support mental and emotional well-being.
-          </p>
+      <TopicHero
+        eyebrow="Topic · Psychology"
+        title={<><em>Psychology</em></>}
+        image={psBanner}
+        jumps={[
+          { id: "what-is", label: "What is it?" },
+          { id: "everyday", label: "Everyday life" },
+          { id: "areas", label: "Major areas" },
+          { id: "life-stages", label: "Life stages" },
+          { id: "articles", label: "Articles" },
+          { id: "faq", label: "FAQ" },
+        ]}
+      >
+        Psychology helps us understand why we think, feel, behave, and interact the way we do.
+        Explore the basics of psychology, major branches, everyday psychological concepts,
+        human behaviour, and approaches used to support mental and emotional well-being.
+      </TopicHero>
+
+      {/* What Is Psychology? */}
+      <section className="tp-section" id="what-is">
+        <div className="tp-intro">
+          <div>
+            <span className="tp-eyebrow">The basics</span>
+            <h2 className="tp-title">What Is Psychology?</h2>
+          </div>
+          <div className="tp-intro__body">
+            <p>
+              Psychology is the scientific study of how people think, feel, and behave. It helps us
+              understand everything from emotions, habits, and decision-making to relationships,
+              personality, and human development. By exploring psychology, we can better understand
+              ourselves, make sense of human behaviour, and learn how our thoughts and experiences
+              shape the way we respond to everyday life.
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* What Is Psychology? */}
-      <section className="ps-section">
-        <h2 className="ps-section-title">What Is Psychology?</h2>
-        <p className="ps-section-text">
-          Psychology is the scientific study of how people think, feel, and behave. It helps us
-          understand everything from emotions, habits, and decision-making to relationships,
-          personality, and human development. By exploring psychology, we can better understand
-          ourselves, make sense of human behaviour, and learn how our thoughts and experiences
-          shape the way we respond to everyday life.
-        </p>
-      </section>
-
       {/* Psychology in Everyday Life */}
-      <section className="ps-section">
-        <h2 className="ps-section-title">Psychology in Everyday Life</h2>
-        <p className="ps-section-text">
-          Psychology helps explain many of the thoughts, feelings, and behaviours we experience
-          every day.
-        </p>
+      <section className="tp-section tp-section--white" id="everyday">
+        <TopicHead eyebrow="All around us" title="Psychology in Everyday Life">
+          <p className="tp-lead">
+            Psychology helps explain many of the thoughts, feelings, and behaviours we experience
+            every day.
+          </p>
+        </TopicHead>
 
-        <div className="ps-cards-grid ps-cards-grid--3col">
-          {everydayLifeCards.map((card, idx) => (
-            <div className="ps-card" key={card.title}>
-              <span className="ps-card-number">{idx + 1}</span>
-              <h3 className="ps-card-title">{card.title}</h3>
-              <p className="ps-card-text">{card.text}</p>
-            </div>
-          ))}
+        <div className="tp-cards tp-cards--3">
+          {everydayLifeCards.map((card, idx) => {
+            const Icon = everydayIcons[idx % everydayIcons.length];
+            return (
+              <div className="tp-card tp-tint" key={card.title}>
+                <span className="tp-card__icon" aria-hidden="true"><Icon /></span>
+                <span className="tp-card__num">{String(idx + 1).padStart(2, "0")}</span>
+                <h3 className="tp-card__title">{card.title}</h3>
+                <p className="tp-card__text">{card.text}</p>
+              </div>
+            );
+          })}
         </div>
       </section>
 
       {/* Explore the Major Areas of Psychology */}
-      <section className="ps-section">
-        <h2 className="ps-section-title">Explore the Major Areas of Psychology</h2>
-        <p className="ps-section-text">
-          Psychology covers different areas of human thought, behaviour, and development. Explore
-          some of the major branches of psychology and what they can help us understand.
-        </p>
+      <section className="tp-section" id="areas">
+        <TopicHead eyebrow="Branches" title="Explore the Major Areas of Psychology">
+          <p className="tp-lead">
+            Psychology covers different areas of human thought, behaviour, and development. Explore
+            some of the major branches of psychology and what they can help us understand.
+          </p>
+        </TopicHead>
 
-        <div className="ps-masonry">
+        <div className="tp-quotes tp-quotes--3">
           {majorAreasTiles.map((tile) => (
-            <div className="ps-masonry-tile" key={tile.title}>
-              <p className="ps-masonry-quote">{tile.title}</p>
-              <p className="ps-masonry-caption">{tile.text}</p>
+            <div className="tp-quote tp-quote--plain tp-tint" key={tile.title}>
+              <p className="tp-quote__text">{tile.title}</p>
+              <p className="tp-quote__caption">{tile.text}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Psychology Concepts You Encounter Every Day */}
-      <section className="ps-section">
-        <h2 className="ps-section-title">Psychology Concepts You Encounter Every Day</h2>
-        <p className="ps-section-text">
-          Psychology can help explain many of the thoughts, reactions, and behaviours we
-          experience every day.
-        </p>
+      <section className="tp-section tp-section--white" id="concepts">
+        <TopicHead eyebrow="Concepts" title="Psychology Concepts You Encounter Every Day">
+          <p className="tp-lead">
+            Psychology can help explain many of the thoughts, reactions, and behaviours we
+            experience every day.
+          </p>
+        </TopicHead>
 
-        <div className="ps-cards-grid ps-cards-grid--3col">
+        <div className="tp-cards tp-cards--3">
           {dailyConceptsCards.map((card, idx) => (
-            <div className="ps-card" key={card.title}>
-              <span className="ps-card-number">{idx + 1}</span>
-              <h3 className="ps-card-title">{card.title}</h3>
-              <p className="ps-card-text">{card.text}</p>
+            <div className="tp-card tp-tint" key={card.title}>
+              <span className="tp-card__icon tp-card__icon--num">{idx + 1}</span>
+              <h3 className="tp-card__title">{card.title}</h3>
+              <p className="tp-card__text">{card.text}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Psychology Across Different Stages of Life */}
-      <section className="ps-section">
-        <h2 className="ps-section-title">Psychology Across Different Stages of Life</h2>
-        <p className="ps-section-text">
-          Our thoughts, emotions, relationships, and behaviour continue to change as we move
-          through life. Developmental psychology helps us understand how these changes shape who
-          we become.
-        </p>
+      <section className="tp-section tp-section--tint" id="life-stages">
+        <TopicHead eyebrow="Through the years" title="Psychology Across Different Stages of Life">
+          <p className="tp-lead">
+            Our thoughts, emotions, relationships, and behaviour continue to change as we move
+            through life. Developmental psychology helps us understand how these changes shape who
+            we become.
+          </p>
+        </TopicHead>
 
-        <div className="ps-journey">
+        <ol className="tp-steps">
           {lifeStages.map((stage, idx) => (
-            <div className="ps-journey-step" key={stage.title}>
-              <div className="ps-journey-marker">
-                <span className="ps-journey-number">{idx + 1}</span>
+            <li className="tp-step tp-tint" key={stage.title}>
+              <span className="tp-step__marker">{idx + 1}</span>
+              <div className="tp-step__body">
+                <h3 className="tp-step__title">{stage.title}</h3>
+                <p className="tp-step__text">{stage.text}</p>
               </div>
-              <div className="ps-journey-content">
-                <h3 className="ps-journey-title">{stage.title}</h3>
-                <p className="ps-journey-text">{stage.text}</p>
-              </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
       {/* From Psychology to Psychotherapy */}
-      <section className="ps-section">
-        <h2 className="ps-section-title">From Psychology to Psychotherapy</h2>
-        <p className="ps-section-text">
-          Psychology helps us understand how thoughts, emotions, and behaviour shape our lives.
-          Psychotherapy applies this knowledge through different therapeutic approaches to help
-          people work through emotional, behavioural, and mental health challenges.
-        </p>
-        <div className="ps-view-all">
-          <button className="ps-view-all-btn" onClick={() => navigate("/psychotherapy")}>
-            Explore Psychotherapy Types →
-          </button>
+      <section className="tp-section" id="psychotherapy">
+        <div className="tp-intro">
+          <div>
+            <span className="tp-eyebrow">Putting it into practice</span>
+            <h2 className="tp-title">From Psychology to Psychotherapy</h2>
+          </div>
+          <div className="tp-intro__body">
+            <p>
+              Psychology helps us understand how thoughts, emotions, and behaviour shape our lives.
+              Psychotherapy applies this knowledge through different therapeutic approaches to help
+              people work through emotional, behavioural, and mental health challenges.
+            </p>
+            <button className="tp-btn" onClick={() => navigate("/psychotherapy")}>
+              Explore Psychotherapy Types <FaArrowRight aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </section>
 
       {/* Explore Psychology Articles */}
-      <section className="ps-section">
-        <h2 className="ps-section-title">Explore Psychology Articles</h2>
-        <p className="ps-section-text">
-          Go deeper into psychology with practical, easy-to-understand articles on human
-          behaviour, emotions, habits, relationships, personality, and everyday life.
-        </p>
+      <section className="tp-section tp-section--white" id="articles">
+        <TopicHead eyebrow="Read next" title="Explore Psychology Articles">
+          <p className="tp-lead">
+            Go deeper into psychology with practical, easy-to-understand articles on human
+            behaviour, emotions, habits, relationships, personality, and everyday life.
+          </p>
+        </TopicHead>
 
         {articles.length === 0 ? (
-          <p style={{ fontSize: "18px", color: "#777", margin: "20px 0" }}>
+          <p className="tp-empty">
             No blogs available for this category.
           </p>
         ) : (
-        <div className="ps-articles-grid">
+        <div className="tp-articles">
           {articles.map((post) => (
-            <div className="post-card2" key={post.id}>
-              <div className="post-card2-image-wrapper">
+            <div className="tp-article" key={post.id}>
+              <div className="tp-article__media">
                 <img
                   src={post.image}
                   alt={post.title || "Psychology article"}
                   title={post.title || "MindWork360 Article"}
-                  className="post-card2-image"
+                  loading="lazy"
                 />
               </div>
-              <div className="post-card2-content">
-                <h3 className="post-card2-title">{post.title || "Untitled Article"}</h3>
-                <p className="post-card2-excerpt" dangerouslySetInnerHTML={{ __html: post.excerpt || "" }} />
-                <div className="post-card2-meta">
+              <div className="tp-article__body">
+                <h3 className="tp-article__title">{post.title || "Untitled Article"}</h3>
+                <p className="tp-article__excerpt" dangerouslySetInnerHTML={{ __html: post.excerpt || "" }} />
+                <div className="tp-article__meta">
                   <a
                     href={`/blogs/${post.slug}`}
-                    className="read-more-link2"
+                    className="tp-article__link"
                     onClick={(e) => {
                       e.preventDefault();
                       if (post.slug) navigate(`/blogs/${post.slug}`);
                     }}
                   >
-                    Read More →
+                    Read More <FaArrowRight aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -270,26 +307,23 @@ const PsychologyPage = () => {
         </div>
         )}
 
-        <div className="ps-view-all">
+        <div className="tp-more">
           <button
-            className="ps-view-all-btn"
+            className="tp-btn"
             onClick={() => navigate(`/blogs?category=${encodeURIComponent(CATEGORY_NAME)}`)}
           >
-            Explore All Psychology Articles →
+            Explore All Psychology Articles <FaArrowRight aria-hidden="true" />
           </button>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="ps-section ps-faq-section">
-        <h2 className="ps-section-title">Frequently Asked Questions About Psychology</h2>
-        {psychologyFaqs.map((item) => (
-          <div className="faq-item" key={item.question}>
-            <p className="faq-question">{item.question}</p>
-            <p className="faq-answer">{item.answer}</p>
-          </div>
-        ))}
+      <section className="tp-section tp-section--tint" id="faq">
+        <TopicHead eyebrow="Questions" title="Frequently Asked Questions About Psychology" />
+        <TopicFaq items={psychologyFaqs} />
       </section>
+
+      <TopicCta />
 
       <Footer />
     </div>

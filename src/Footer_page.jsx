@@ -1,104 +1,116 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import "./Footer_page.css";
-import YouTube from './assets/footer/Youtube_final_icon.png';
-import Instagram from './assets/footer/Instagram_final_icon.png';
-import Facebook from './assets/footer/facebook_final_icon.png';
-import Linkedin from './assets/footer/linkedin_finale_icon.png';
-import Twitter from './assets/footer/Twitter_final_icon.png';
-import Bluesky from './assets/footer/bsky_final_icon.png'
-import footerLogo from './assets/320x90(1).png'
+import footerLogo from "./assets/320x90(1).png";
+import { SOCIAL_LINKS } from "./socialLinks";
 
-import footerWaveImage from './assets/homepage/footer.png';
-
-
-/* ---- Footer data ---- */
-const navLinks = [
-  { name: "Home", path: "/" },
-  { name: "About Us", path: "/about" },
-  { name: "Blogs", path: "/blogs" },
-  { name: "Video Lessons", path: "/videolessons" },
-  { name: "Life Lessons", path: "/lifelessons" },
-  { name: "Psychotherapy Types", path: "/psychotherapy" },
-  { name: "Resources", path: "/resources" },
-  { name: "Contact Us", path: "/contactus" },
-  { name: "FAQ", path: "/faq" },
-  { name: "News", path: "/rss_feeds" },
+const columns = [
+  {
+    title: "Explore",
+    links: [
+      { name: "Home", path: "/" },
+      { name: "About Us", path: "/about" },
+      { name: "Blogs", path: "/blogs" },
+      { name: "Video Lessons", path: "/videolessons" },
+      { name: "Life Lessons", path: "/lifelessons" },
+      { name: "News", path: "/rss_feeds" },
+    ],
+  },
+  {
+    title: "Topics",
+    links: [
+      { name: "Mental Health", path: "/mental-health" },
+      { name: "Psychology", path: "/psychology" },
+      { name: "Relationships", path: "/relationships" },
+      { name: "Personal Growth", path: "/personal-growth" },
+      { name: "Therapy & Self-Help", path: "/therapy" },
+      { name: "Health & Lifestyle", path: "/health-lifestyle" },
+    ],
+  },
+  {
+    title: "Support",
+    links: [
+      { name: "Psychotherapy Types", path: "/psychotherapy" },
+      { name: "Resources", path: "/resources" },
+      { name: "FAQ", path: "/faq" },
+      { name: "Contact Us", path: "/contactus" },
+    ],
+  },
 ];
 
-const socialLinks = [
-  { name: "YouTube", icon: YouTube, path: "https://www.youtube.com/@mindwork360" },
-  { name: "Instagram", icon: Instagram, path: "https://www.instagram.com/mindwork360" },
-  { name: "Facebook", icon: Facebook, path: "https://www.facebook.com/mindwork360/" },
-  { name: "LinkedIn", icon: Linkedin, path: "http://linkedin.com/company/mindwork360" },
-  { name: "Twitter", icon: Twitter, path: "https://x.com/MindWork360" },
-  { name: "Bluesky", icon: Bluesky, path: "https://bsky.app/profile/360mindwork.bsky.social" },
-];
+const ArrowUp = () => (
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    style={{ transform: "rotate(-90deg)" }}
+  >
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+);
 
-const firstColumn = navLinks.slice(0, 6);
-const secondColumn = navLinks.slice(6);
-
-const Footer = () => {
-  return (
-    <footer className="euphoria-footer">
-      <div
-        className="euphoria-footer-wave-bg"
-        style={{ backgroundImage: `url(${footerWaveImage})` }}
-      >
-        <div className="euphoria-footer-content">
-
-          {/* Logo */}
-          <div className="euphoria-footer-logo">
-            <Link to="/"><img src={footerLogo} alt="MindWork360 Logo" title="MindWork360 — Mental Health & Healing Community" className="footer-logo-img" />
-            </Link>           
-            </div>
-
-          {/* Nav + Socials */}
-          <div className="euphoria-nav-and-socials-container">
-
-            {/* Nav */}
-            <nav className="euphoria-footer-nav">
-              <div className="footer-nav-column">
-                {firstColumn.map(link => (
-                  <Link key={link.name} to={link.path}>{link.name}</Link>
-                ))}
-              </div>
-
-              <div className="footer-nav-column1">
-                {secondColumn.map(link => (
-                  <Link key={link.name} to={link.path}>{link.name}</Link>
-                ))}
-              </div>
-            </nav>
-
-            {/* Social Icons (ROW) */}
-            <div className="euphoria-footer-socials">
-              {socialLinks.map(social => (
-                <a
-                  key={social.name}
-                  href={social.path}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.name}
-                >
-                  <img src={social.icon} alt={social.name} title={social.name} style={{ height: "45px", width: "45px" }} />
-                </a>
-              ))}
-            </div>
-
-          </div>
-        </div>
-      </div>
-      <div className="footer-legal-bar">
-        <span>© {new Date().getFullYear()} MindWork360. All rights reserved.</span>
-        <div className="footer-legal-links">
-          <Link to="/privacy-policy">Privacy Policy</Link>
-          <span className="footer-legal-sep">|</span>
-          <Link to="/terms-of-service">Terms of Service</Link>
-        </div>
-      </div>
-    </footer>
-  );
+const scrollToTop = () => {
+  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
 };
+
+const Footer = () => (
+  <footer className="site-footer">
+    <div className="site-footer__inner">
+      <div className="site-footer__brand">
+        <Link to="/" aria-label="MindWork360 home">
+          <img
+            src={footerLogo}
+            alt="MindWork360 Logo"
+            title="MindWork360 — Mental Health & Healing Community"
+            className="site-footer__logo"
+          />
+        </Link>
+        <p className="site-footer__tagline">
+          Evidence-informed articles and videos to help you understand how you think, feel and behave.
+        </p>
+        <div className="site-footer__social">
+          {SOCIAL_LINKS.map(({ name, path, Icon }) => (
+            <a key={name} href={path} target="_blank" rel="noopener noreferrer" aria-label={name} title={name}>
+              <Icon />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {columns.map((col) => (
+        <nav className="site-footer__col" key={col.title} aria-label={col.title}>
+          <h2 className="site-footer__heading">{col.title}</h2>
+          <ul>
+            {col.links.map((l) => (
+              <li key={l.path}>
+                <Link to={l.path}>{l.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+
+    <div className="site-footer__bar">
+      <div className="site-footer__bar-inner">
+        <span>© {new Date().getFullYear()} MindWork360. All rights reserved.</span>
+        <div className="site-footer__legal">
+          <Link to="/privacy-policy">Privacy Policy</Link>
+          <Link to="/terms-of-service">Terms of Service</Link>
+          <button type="button" className="site-footer__top" onClick={scrollToTop}>
+            Back to top <ArrowUp />
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;

@@ -1,0 +1,215 @@
+/* =====================================================================
+   Admin login — split auth layout (scoped to .al-page)
+   ===================================================================== */
+.admin-login-container.al-page {
+  display: block;
+  min-height: 100vh;
+  padding: 16px var(--mw-gutter);
+  background: var(--mw-ivory, #faf8f2);
+  text-align: left;
+}
+
+.al-page .al-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  min-height: calc(100vh - 32px);
+}
+
+/* ---------- left panel ---------- */
+.al-page .al-panel {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border-radius: 24px;
+  background:
+    radial-gradient(50% 70% at 100% 0%, rgba(201, 172, 116, 0.26), transparent 60%),
+    radial-gradient(45% 60% at 0% 100%, rgba(124, 194, 74, 0.2), transparent 60%),
+    linear-gradient(140deg, #15301a 0%, #1f5706 100%);
+  color: #fff;
+}
+
+.al-page .al-panel::before,
+.al-page .al-panel::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(217, 196, 154, 0.22);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.al-page .al-panel::before {
+  width: 560px;
+  height: 560px;
+  right: -220px;
+  top: -220px;
+}
+
+.al-page .al-panel::after {
+  width: 300px;
+  height: 300px;
+  right: 80px;
+  top: 60px;
+}
+
+.al-page .al-panel__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 540px;
+  padding: clamp(36px, 5vw, 72px);
+}
+
+.al-page .al-panel__logo {
+  display: inline-flex;
+  margin-bottom: clamp(28px, 4vw, 44px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #fffdf8;
+  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.5);
+}
+
+.al-page .al-panel__logo img {
+  display: block;
+  width: 150px;
+  height: auto;
+}
+
+.al-page .al-eyebrow {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--mw-gold-soft, #d9c49a);
+}
+
+.al-page .al-eyebrow::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+}
+
+.al-page .al-panel__title {
+  margin: 0 0 16px;
+  font-family: var(--mw-serif-display);
+  font-size: clamp(2.2rem, 3.8vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  color: #fff;
+}
+
+.al-page .al-panel__title em {
+  font-style: italic;
+  font-weight: 400;
+  color: #e3cd9f;
+}
+
+.al-page .al-panel__text {
+  max-width: 420px;
+  margin: 0;
+  font-size: 1.04rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ---------- right: card ---------- */
+.al-page .login-container.al-main {
+  background: transparent;
+}
+
+.al-page .login-box.al-card {
+  width: 100%;
+  max-width: 420px;
+  padding: clamp(32px, 3.4vw, 48px);
+  border-radius: 24px;
+  box-shadow: 0 2px 6px rgba(40, 35, 20, 0.05), 0 30px 60px -30px rgba(20, 40, 15, 0.35);
+  text-align: left;
+}
+
+.al-page .al-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 20px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #2f8f2a, #1f5706);
+  color: #fff;
+  font-size: 1.15rem;
+  box-shadow: 0 10px 20px -10px rgba(31, 87, 6, 0.6);
+}
+
+.al-page .al-card .login-title {
+  margin: 0 0 6px;
+  text-align: left;
+  color: var(--mw-ink, #1d231b);
+}
+
+.al-page .al-card .login-title::before {
+  display: none;
+}
+
+.al-page .al-card__text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 26px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--mw-line, #e8e2d3);
+  font-size: 0.92rem;
+  color: var(--mw-muted, #6b6f63);
+}
+
+.al-page .al-card__text svg {
+  color: var(--mw-gold, #a88a52);
+}
+
+.al-page .al-card .login-button {
+  width: 100%;
+  color: #fff;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .al-page .al-shell {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .al-page .al-main {
+    order: -1;
+    padding-top: 16px;
+  }
+
+  .al-page .login-box.al-card {
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 576px) {
+  .admin-login-container.al-page {
+    padding: 12px 12px 24px;
+  }
+
+  .al-page .al-panel {
+    border-radius: 20px;
+  }
+
+  .al-page .al-panel::before,
+  .al-page .al-panel::after {
+    display: none;
+  }
+
+  .al-page .al-panel__inner {
+    padding: 32px 24px;
+  }
+}

@@ -48,3 +48,92 @@
     font-size: 14px;
   }
 }
+
+/* ===== MindWork360 restyle ===== */
+.disclaimer-section {
+  position: relative;
+  max-width: 860px;
+  margin: 56px auto 64px;
+  padding: 32px 40px 32px 44px;
+  background: var(--mw-cream);
+  border: 1px solid var(--mw-line);
+  border-radius: var(--mw-r-md);
+  box-shadow: none;
+  font-family: var(--mw-sans);
+  text-align: left;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.disclaimer-section::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 24px;
+  bottom: 24px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--mw-gold);
+}
+.disclaimer-section .disclaimer-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  font-family: var(--mw-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--mw-gold);
+  margin: 0 0 12px;
+}
+.disclaimer-section .disclaimer-heading::after {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: var(--mw-gold);
+}
+.disclaimer-section .disclaimer-text {
+  font-family: var(--mw-sans);
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--mw-text);
+  text-align: left;
+  margin: 0;
+}
+.disclaimer-section .disclaimer-text a {
+  color: var(--mw-brand);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(31, 87, 6, 0.35);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.disclaimer-section .disclaimer-text a:hover {
+  color: var(--mw-brand-dark);
+  text-decoration-color: currentColor;
+}
+@media (max-width: 767px) {
+  .disclaimer-section {
+    margin: 44px 14px 48px;
+    padding: 24px 22px 24px 26px;
+  }
+  .disclaimer-section .disclaimer-heading {
+    font-size: 0.72rem;
+  }
+  .disclaimer-section .disclaimer-text {
+    font-size: 0.95rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .disclaimer-section .disclaimer-text a {
+    transition: none;
+  }
+}
+
+/* Full width: the notice spans the content width like the rest of the page */
+.disclaimer-section {
+  max-width: calc(100% - 2 * var(--mw-gutter));
+  box-sizing: border-box;
+}

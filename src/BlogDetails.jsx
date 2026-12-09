@@ -1,8 +1,10 @@
 import { useEffect, useState, useMemo } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, Link } from "react-router-dom";
 import { Helmet } from 'react-helmet-async';
 import { getBlogBySlug } from "./blogService";
 import "./BlogDetails.css";
+import "./BlogDetailsModern.css";
+import { FaChevronRight, FaRegCalendar, FaFeather, FaListUl, FaArrowRight, FaArrowLeft } from "react-icons/fa6";
 import Footer from "./Footer_page";
 
 const BlogDetails = () => {
@@ -114,7 +116,7 @@ const BlogDetails = () => {
   if (!blog) return <div className="loading">Loading...</div>;
 
   return (
-    <div className="blog-page">
+    <div className="blog-page bd-page">
       <Helmet>
         <title>{blog.blog_title ? `${blog.blog_title} | MindWork360` : 'Blog | MindWork360'}</title>
         <meta name="description" content={blog.excerpt ? blog.excerpt.replace(/<[^>]+>/g, '').substring(0, 160) : 'Read this article on MindWork360 — mental health and psychology insights.'} />
@@ -122,6 +124,33 @@ const BlogDetails = () => {
       </Helmet>
       <h1 className="seo-only">{blog.blog_title ? `${blog.blog_title} | MindWork360` : 'Blog | MindWork360'}</h1>
       <h2 className="seo-only">{blog.product_category ? `${blog.product_category} — MindWork360 Blog` : 'Mental Health & Psychology — MindWork360 Blog'}</h2>
+      <header className={`bd-hero${blog.banner_image ? " bd-hero--cover" : ""}`}>
+        <div className="bd-hero__inner">
+          <nav className="bd-crumbs" aria-label="Breadcrumb">
+            <Link to="/">Home</Link>
+            <FaChevronRight className="bd-crumbs__sep" aria-hidden="true" />
+            <Link to="/blogs">Blogs</Link>
+            {blog.product_category && (
+              <>
+                <FaChevronRight className="bd-crumbs__sep" aria-hidden="true" />
+                <Link to={`/blogs?category=${encodeURIComponent(blog.product_category)}`}>{blog.product_category}</Link>
+              </>
+            )}
+          </nav>
+          <p className="category bd-pill">{blog.product_category}</p>
+          <h1 className="bd-title">{blog.blog_title}</h1>
+          <div className="bd-meta">
+            <span className="bd-meta__item"><FaFeather aria-hidden="true" /> MindWork360 Blog</span>
+            {blog.created_at && (
+              <span className="bd-meta__item">
+                <FaRegCalendar aria-hidden="true" />
+                {new Date(blog.created_at).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" })}
+              </span>
+            )}
+          </div>
+        </div>
+      </header>
+
       <section className="blog-banner">
         {blog.banner_image && (
           <img
@@ -136,6 +165,7 @@ const BlogDetails = () => {
       <section className="blog-layout">
         <aside className="toc">
           <div className="toc-header" onClick={() => setTocOpen(!tocOpen)}>
+            <span className="bd-toc__icon"><FaListUl aria-hidden="true" /></span>
             <h4>Table of Contents</h4>
             <span className={`arrow ${tocOpen ? "open" : ""}`}>⌄</span>
           </div>
@@ -180,9 +210,6 @@ const BlogDetails = () => {
         </aside>
 
         <article className="content">
-          <p className="category">{blog.product_category}</p>
-          <h1>{blog.blog_title}</h1>
-
           <div id="content">
             <div dangerouslySetInnerHTML={{ __html: cleanHTML(blog.blog_content1) }} />
             {blog.image1 && <img src={getSafeUrl(blog.image1)} alt={blog.blog_title || "Blog image"} title={blog.blog_title || "MindWork360 Blog"} className="blog-mid-img" />}
@@ -199,6 +226,24 @@ const BlogDetails = () => {
             <div dangerouslySetInnerHTML={{ __html: cleanHTML(blog.blog_content5) }} />
           </div>
         </article>
+      </section>
+
+      <section className="bd-cta">
+        <div className="bd-cta__text">
+          <span className="bd-cta__eyebrow">Keep reading</span>
+          <p className="bd-cta__title">Find your <em>next</em> read</p>
+          <p className="bd-cta__lead">Explore more articles on psychology, mental health, relationships and personal growth.</p>
+        </div>
+        <div className="bd-cta__actions">
+          {blog.product_category && (
+            <Link to={`/blogs?category=${encodeURIComponent(blog.product_category)}`} className="bd-btn bd-btn--gold">
+              More in {blog.product_category} <FaArrowRight aria-hidden="true" />
+            </Link>
+          )}
+          <Link to="/blogs" className="bd-btn bd-btn--light">
+            <FaArrowLeft aria-hidden="true" /> All articles
+          </Link>
+        </div>
       </section>
       <Footer />
     </div>
