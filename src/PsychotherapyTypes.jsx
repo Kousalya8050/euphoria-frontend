@@ -185,10 +185,10 @@ useEffect(() => {
           </div>
           <div className="pt-what__body">
             <p className="pt-what__lead">
-            Online psychotherapy at The School of Life is a truly global service which assists clients from over 40 countries. Our highly skilled and qualified practitioners help you get to the root of issues and will give you new clarity on your past and your present.
+            Online psychotherapy at MindWork360 is a truly global service which assists our community from many countries. Our clinically research based content will help you get to the root of issues and will give you new clarity on your mental and physical performance, health and well being.
             </p>
             <p>
-            Our online psychotherapists use the ideas of The School of Life – found in our YouTube films and books – to work with you to unpack your story and offer you a chance to spend concentrated time on yourself, deepening insight into whatever feels most urgent. The journey is always creative, with the therapist actively listening and proposing ideas, perspectives, and challenges with sensitivity and insight.
+            Our online community use the ideas of MindWork360 – found in our YouTube videos and website articles – to work with you to unpack your story and offer you a chance to spend concentrated time on yourself, deepening insight into whatever feels most urgent. The journey is always creative, with the community engagement actively listening and proposing ideas, perspectives, and challenges with sensitivity and insight.
             </p>
           </div>
         </div>
@@ -338,7 +338,7 @@ useEffect(() => {
     <p>
       Get weekly insights for better relationships, deeper self-knowledge, and inner calm.
       Sign up for inspiration, plus 10% off your first shop order.
-      By signing up, you agree to receive email marketing material from The School of Life.
+      By signing up, you agree to receive email marketing material from MindWork360.
       You can unsubscribe at any time. For more details, please refer to our Privacy Policy.
     </p>
   </div>

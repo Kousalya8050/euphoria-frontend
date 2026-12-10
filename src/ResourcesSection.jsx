@@ -468,6 +468,13 @@ const ResourcesSection = () => {
                 url: "https://www.samhsa.gov/",
               },
               {
+                name: "International Association for Suicide Prevention",
+                region: "USA",
+                focus: "Dedicated to preventing suicidal behaviour, alleviating its effects, and providing a forum for academics, mental health professionals, crisis workers, volunteers and suicide survivors",
+                website: "www.iasp.info",
+                url: "https://www.iasp.info/",
+              },
+              {
                 name: "Swiss Society of Psychiatry and Psychotherapy",
                 region: "Switzerland",
                 focus: "Advancing psychiatric excellence through professional training, high clinical standards, and research in Switzerland",
@@ -575,7 +582,7 @@ const ResourcesSection = () => {
             <p>
             Get weekly insights for better relationships, deeper self-knowledge, and inner calm.
             Sign up for inspiration, plus 10% off your first shop order.
-            By signing up, you agree to receive email marketing material from The School of Life.
+            By signing up, you agree to receive email marketing material from MindWork360.
             You can unsubscribe at any time. For more details, please refer to our Privacy Policy.
             </p>
         </div>
@@ -644,9 +651,8 @@ const ResourcesSection = () => {
           <h4 className="rc-eyebrow">CONTACT</h4>
           <h3 className="rc-title">No matter the challenge, we're by your side in more ways than one</h3>
           <p>
-            We’re committed to helping people find fulfilment all over the world. As well as a complete online affiliate store,
-            we also have international schools & flagship stores (see below). Each of these branches of The School of Life offer
-            people and businesses around the world the chance to find fulfilment in person.
+            We’re committed to helping people find fulfilment all over the world. Through our articles, video lessons and the trusted
+            organisations listed on this page, MindWork360 helps you find the support that is right for you, wherever you are.
           </p>
           <p className="rc-contact__note">
             <span className="rc-contact__noteicon"><FaHeart aria-hidden="true" /></span>

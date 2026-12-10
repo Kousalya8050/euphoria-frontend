@@ -322,7 +322,7 @@ useEffect(() => {
   <div className="signin-input-box">
     <label className="signin-label">Phone Number</label>
     <PhoneInput
-  country={'sg'}
+  country={'us'}
   value={formData.phone}
   onChange={(value, countryData, e, formattedValue) => {
 

@@ -3402,3 +3402,45 @@
   padding-left: clamp(24px, 8vw, 160px);
   padding-right: clamp(24px, 8vw, 160px);
 }
+
+/* ticker pictures: a little larger so the image reads inside the circle */
+.mw-ticker__img {
+  width: 42px;
+  height: 42px;
+  object-position: center;
+  background: #fff;
+}
+@media (max-width: 768px) {
+  .mw-ticker__img {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* Quote gallery on desktop: four cards in view, sliding through all of them */
+@media (min-width: 993px) {
+  .mw-quotes__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: calc((100% - 3 * 20px) / 4);
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .mw-quotes__track::-webkit-scrollbar {
+    display: none;
+  }
+  .mw-quote {
+    scroll-snap-align: start;
+  }
+}
+
+/* quote cards sit side by side in a scrolling row, where the scroll-reveal
+   observer never sees the off-screen ones, so keep them always visible */
+.mw-quotes .mw-quote.mw-reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}

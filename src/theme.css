@@ -67,3 +67,82 @@ h3 {
 :root {
   --mw-gutter: clamp(16px, 4vw, 80px);
 }
+
+/* Title Case for every title: "hello world" renders as "Hello World".
+   Class rules that set uppercase (eyebrows, footer labels) still win. */
+h1, h2, h3, h4, h5, h6,
+.video-title,
+.video-title_l,
+.post-card-title,
+.tp-compare__title,
+.tp-step__subtitle,
+.tp-cta__title,
+.lp-hero__title,
+.lp-value__title,
+.lp-form-head__title,
+.lgn-panel__title,
+.al-panel__title,
+.bd-cta__title {
+  text-transform: capitalize;
+}
+
+/* =====================================================================
+   Tighter vertical rhythm site-wide: less empty space above headings.
+   `body` raises specificity so this wins over each page's own sheet.
+   ===================================================================== */
+/* content sections */
+body .mw-section,
+body .ab-page .ab-section,
+body .pt-page .pt-section,
+body .tp-page .tp-section {
+  padding-top: clamp(24px, 2.6vw, 38px);
+  padding-bottom: clamp(24px, 2.6vw, 38px);
+}
+body .mw-section:has(> .mw-container > .mw-callout) {
+  padding-top: clamp(22px, 2.4vw, 34px);
+  padding-bottom: clamp(22px, 2.4vw, 34px);
+}
+body .vl-page .vl-cta,
+body .ll-page .ll-cta {
+  padding-top: clamp(24px, 2.6vw, 38px);
+  padding-bottom: clamp(24px, 2.6vw, 38px);
+}
+body .lp-page .about-section.lp-about,
+body .lp-page .signup-section.lp-signup {
+  padding-top: clamp(28px, 3vw, 44px);
+  padding-bottom: clamp(28px, 3vw, 44px);
+}
+body .vl-page .vl-head {
+  padding-top: clamp(18px, 2vw, 28px);
+}
+body .lg-page .lg-layout {
+  padding-top: clamp(18px, 2vw, 30px);
+}
+
+/* page heroes: trim only the top; bottoms stay where cards overlap them */
+body .ab-page .ab-hero,
+body .fq-page .fq-hero,
+body .pt-page .pt-hero,
+body .rc-page .rc-hero,
+body .rs-page .rs-hero,
+body .tp-page .tp-hero__inner,
+body .vl-page .vl-hero__inner,
+body .ll-page .ll-hero__inner,
+body .bp-page .bp-hero__inner,
+body .cu-page .cu-hero__inner,
+body .lg-page .lg-hero__inner,
+body .sr-page .blog-header_s.sr-hero,
+body .bd-page .bd-hero__inner {
+  padding-top: clamp(22px, 2.8vw, 42px);
+}
+
+/* space between a section heading and its content */
+body .mw-heading,
+body .ab-page .ab-heading,
+body .pt-page .pt-heading,
+body .tp-page .tp-head {
+  margin-bottom: clamp(28px, 3vw, 44px);
+}
+body .ab-page .ab-gallery {
+  padding-bottom: 8px;
+}

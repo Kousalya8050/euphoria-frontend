@@ -12,6 +12,9 @@ import quote1 from "./assets/homepage/h5.jpg";
 import quote2 from "./assets/homepage/h2.jpeg";
 import quote3 from "./assets/homepage/h3.jpg";
 import quote4 from "./assets/homepage/h6.jpg";
+import quote5 from "./assets/homepage/autumn-maple-avenue.jpg";
+import quote6 from "./assets/homepage/autumn-forest-steps.jpg";
+import quote7 from "./assets/homepage/autumn-tree-tunnel.jpg";
 import videoIcon from "./assets/homepage/video3.png";
 import blogIcon from "./assets/homepage/blog4.png";
 
@@ -114,8 +117,11 @@ export const SectionHeading = ({ eyebrow, title, subtitle, as: Tag = "h2", align
 /* ---------- Quote gallery: 4-up grid on desktop, swipeable carousel on mobile ---------- */
 const QUOTES = [
   { src: quote1, text: "There is a way to be happy: if you don’t expect anything, you don’t get disappointed." },
+  { src: quote5, text: "Autumn shows us how beautiful it is to let things go." },
   { src: quote2, text: "A smile is the beauty of the soul." },
+  { src: quote6, text: "Small steps every day add up to big change." },
   { src: quote3, text: "Happiness is a habit — cultivate it." },
+  { src: quote7, text: "Be patient with yourself. Nothing in nature blooms all year." },
   { src: quote4, text: "You will be exactly as happy as you decide to be." },
 ];
 
@@ -143,8 +149,11 @@ export const QuoteGallery = () => {
     if (!prefersReducedMotion()) {
       timer = setInterval(() => {
         if (track.scrollWidth <= track.clientWidth + 4) return;
-        const next = (Math.round(track.scrollLeft / slideStep()) + 1) % QUOTES.length;
-        track.scrollTo({ left: next * slideStep(), behavior: "smooth" });
+        const step = slideStep();
+        const last = Math.round((track.scrollWidth - track.clientWidth) / step);
+        const current = Math.round(track.scrollLeft / step);
+        const next = current >= last ? 0 : current + 1;
+        track.scrollTo({ left: next * step, behavior: "smooth" });
       }, 4000);
     }
 
@@ -577,7 +586,7 @@ export const Marquee = ({ items, title = 'Topics', kicker = 'Explore', speed = 4
       const inner = (
         <>
           {item.img ? (
-            <img className="mw-ticker__img" src={item.img} alt="" loading="lazy" />
+            <img className="mw-ticker__img" src={item.img} alt="" />
           ) : (
             <span className="mw-ticker__img mw-ticker__img--dot" aria-hidden="true">
               {item.label.charAt(0)}
@@ -692,11 +701,26 @@ export const useScrollReveal = (rootRef) => {
 // x/y = start position in % of the section, s = scale, d = flight loop (s),
 // f = wing beat (s), path = flight pattern a|b|c, c1/c2 = wing gradient.
 const FLUTTER_PRESETS = {
+  footer: [
+    { x: 30, y: 22, s: 0.8, d: 26, f: 0.44, delay: -3, path: "a", c1: "#fff4d6", c2: "#d4b06a" },
+    { x: 68, y: 58, s: 0.65, d: 30, f: 0.5, delay: -12, path: "b", c1: "#d8f0b8", c2: "#7cc24a" },
+    { x: 88, y: 16, s: 0.7, d: 24, f: 0.4, delay: -7, path: "c", c1: "#ffffff", c2: "#e3cd9f" },
+    { x: 12, y: 70, s: 0.6, d: 28, f: 0.46, delay: -18, path: "b", c1: "#ffe1ec", c2: "#e48aa8" },
+  ],
   hero: [
     { x: 64, y: 20, s: 1.25, d: 24, f: 0.42, delay: 0, path: "a", c1: "#fff4d6", c2: "#d4b06a" },
     { x: 84, y: 52, s: 0.95, d: 28, f: 0.5, delay: -9, path: "b", c1: "#ffffff", c2: "#e3cd9f" },
     { x: 56, y: 66, s: 0.72, d: 21, f: 0.38, delay: -5, path: "c", c1: "#d8f0b8", c2: "#7cc24a" },
     { x: 90, y: 16, s: 0.6, d: 26, f: 0.46, delay: -14, path: "b", c1: "#ffe2bd", c2: "#e0a458" },
+  ],
+  menuTop: [
+    { x: 50, y: 14, s: 0.95, d: 18, f: 0.4, delay: -3, path: "a", c1: "#ffd27a", c2: "#e07a00" },
+    { x: 66, y: 26, s: 0.8, d: 21, f: 0.46, delay: -9, path: "b", c1: "#ffb3d0", c2: "#d23a74" },
+  ],
+  menuGarden: [
+    { x: 64, y: 12, s: 0.85, d: 20, f: 0.42, delay: -2, path: "a", c1: "#ffb3d0", c2: "#d23a74" },
+    { x: 78, y: 30, s: 0.7, d: 24, f: 0.5, delay: -8, path: "c", c1: "#a8d4ff", c2: "#1f72d0" },
+    { x: 88, y: 4, s: 0.8, d: 22, f: 0.45, delay: -13, path: "b", c1: "#ffd27a", c2: "#e07a00" },
   ],
   light: [
     { x: 4, y: 14, s: 0.95, d: 22, f: 0.44, delay: -3, path: "a", c1: "#ffd27a", c2: "#e07a00" },

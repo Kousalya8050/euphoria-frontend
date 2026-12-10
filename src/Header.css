@@ -1280,3 +1280,111 @@ body, html {
   margin: 0;
   padding: 0;
 }
+
+
+/* ---------- menu butterflies: their own spaces, never behind links ---------- */
+.site-drawer__top {
+  position: relative;
+}
+.site-drawer__top > .mw-flutter {
+  z-index: 0;
+  border-radius: 0;
+}
+.site-drawer__logo,
+.site-drawer__close {
+  position: relative;
+  z-index: 1;
+}
+.site-drawer__top .mw-bfly {
+  width: 40px;
+  height: 34px;
+}
+
+.site-drawer__garden {
+  position: relative;
+  flex: none;
+  height: 92px;
+  margin: 0;
+  overflow: hidden;
+  border-top: 1px solid #e8e2d3;
+  background:
+    radial-gradient(60% 120% at 15% 100%, rgba(159, 212, 127, 0.28), transparent 70%),
+    radial-gradient(50% 120% at 90% 100%, rgba(255, 210, 122, 0.25), transparent 70%),
+    linear-gradient(180deg, #faf8f2 0%, #f1f6ea 100%);
+}
+.site-drawer__garden > .mw-flutter {
+  z-index: 1;
+  border-radius: 0;
+}
+.site-drawer__garden .mw-bfly {
+  width: 54px;
+  height: 46px;
+}
+.site-drawer__garden .mw-bfly svg {
+  filter: drop-shadow(0 6px 8px rgba(30, 50, 20, 0.18));
+}
+.site-drawer__garden-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  z-index: 0;
+  margin: 0;
+  font-family: var(--sh-serif, "Playfair Display", Georgia, serif);
+  font-size: 0.98rem;
+  text-align: center;
+  color: #5b6457;
+}
+.site-drawer__garden-text em {
+  color: #1f5706;
+}
+@media (max-height: 760px) {
+  .site-drawer__garden {
+    height: 70px;
+  }
+  .site-drawer__garden-text {
+    bottom: 10px;
+    font-size: 0.9rem;
+  }
+}
+.site-drawer__garden {
+  height: 74px;
+}
+.site-drawer__garden-text {
+  bottom: 10px;
+  font-size: 0.94rem;
+}
+.site-drawer__garden .mw-bfly {
+  width: 48px;
+  height: 41px;
+}
+@media (max-height: 940px) {
+  .site-drawer__garden {
+    height: 62px;
+  }
+  .site-drawer__garden-text {
+    bottom: 8px;
+    font-size: 0.88rem;
+  }
+}
+.site-drawer__garden > .mw-flutter {
+  z-index: 0;
+}
+.site-drawer__garden-text {
+  top: 50%;
+  bottom: auto;
+  left: 24px;
+  right: auto;
+  z-index: 1;
+  transform: translateY(-50%);
+  text-align: left;
+  line-height: 1.35;
+}
+.site-drawer__garden-text em {
+  display: block;
+}
+@media (max-width: 480px) {
+  .site-drawer__garden-text {
+    left: 20px;
+  }
+}

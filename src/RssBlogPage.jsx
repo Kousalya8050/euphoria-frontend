@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Helmet } from 'react-helmet-async';
 import "./RssBlogPage.css";
 import "./RssBlogModern.css";
-import { FaRegNewspaper, FaBrain, FaHeart, FaLeaf, FaLayerGroup, FaArrowUpRightFromSquare } from "react-icons/fa6";
+import { FaRegNewspaper, FaBrain, FaHeart, FaLeaf, FaLayerGroup, FaArrowUpRightFromSquare, FaBandage, FaWind, FaComments } from "react-icons/fa6";
 import Footer from "./Footer_page";
 
 // --- DYNAMIC IMAGE LOADER (category-aware) ---
@@ -117,8 +117,11 @@ const RssBlogPage = () => {
             <span className="rs-hero__disc" />
             <span className="rs-hero__tile"><FaRegNewspaper /></span>
             <span className="rs-chip rs-chip--1"><span className="rs-chip__icon"><FaBrain /></span>Mental Health</span>
-            <span className="rs-chip rs-chip--2"><span className="rs-chip__icon"><FaHeart /></span>Trauma</span>
+            <span className="rs-chip rs-chip--2"><span className="rs-chip__icon"><FaBandage /></span>Trauma</span>
             <span className="rs-chip rs-chip--3"><span className="rs-chip__icon"><FaLeaf /></span>ADHD</span>
+            <span className="rs-chip rs-chip--4"><span className="rs-chip__icon"><FaHeart /></span>Sex &amp; Relationship</span>
+            <span className="rs-chip rs-chip--5"><span className="rs-chip__icon"><FaWind /></span>Stress &amp; Anxiety</span>
+            <span className="rs-chip rs-chip--6"><span className="rs-chip__icon"><FaComments /></span>Therapy</span>
           </div>
         </section>
 

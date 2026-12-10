@@ -396,3 +396,23 @@
 .site-footer {
   text-align: left;
 }
+
+/* Butterflies drifting behind the footer content */
+.site-footer {
+  isolation: isolate;
+}
+.site-footer > .mw-flutter {
+  z-index: 0;
+  opacity: 0.7;
+}
+.site-footer > :not(.mw-flutter) {
+  position: relative;
+  z-index: 1;
+}
+.site-footer .mw-bfly {
+  width: 46px;
+  height: 39px;
+}
+.site-footer .mw-bfly svg {
+  filter: drop-shadow(0 0 8px rgba(255, 236, 190, 0.35));
+}
