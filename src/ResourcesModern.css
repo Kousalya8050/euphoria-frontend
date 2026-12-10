@@ -859,3 +859,10 @@
     transform: none;
   }
 }
+
+/* a country with exactly 6 organizations: two full rows of 3 on wide screens */
+@media (min-width: 1301px) {
+  .rc-page .rc-region__grid:has(> :nth-child(6):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

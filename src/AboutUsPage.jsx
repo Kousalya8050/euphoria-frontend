@@ -232,7 +232,7 @@ const AboutUsPage = () => {
                 Browse articles <FaArrowRight aria-hidden="true" />
               </Link>
               <Link to="/contactus" className="ab-btn ab-btn--light">
-                Contact us
+                Contact Us
               </Link>
             </div>
           </div>

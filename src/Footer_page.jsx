@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import "./Footer_page.css";
 import footerLogo from "./assets/320x90(1).png";
 import { SOCIAL_LINKS } from "./socialLinks";
+import { Butterflies } from "./HomeShared";
 
 const columns = [
   {
@@ -62,6 +63,7 @@ const scrollToTop = () => {
 
 const Footer = () => (
   <footer className="site-footer">
+    <Butterflies preset="footer" />
     <div className="site-footer__inner">
       <div className="site-footer__brand">
         <Link to="/" aria-label="MindWork360 home">

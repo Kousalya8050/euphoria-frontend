@@ -373,3 +373,59 @@
     transform: none;
   }
 }
+
+/* ---------- hero art: six topic chips orbiting the news tile ---------- */
+.rs-page .rs-hero__art {
+  min-height: 380px;
+}
+.rs-page .rs-hero__disc::after {
+  animation: rs-spin 40s linear infinite;
+}
+.rs-page .rs-hero__tile {
+  animation: rs-float 6s ease-in-out infinite;
+}
+.rs-page .rs-chip {
+  z-index: 1;
+  animation: rs-float 5.5s ease-in-out infinite;
+}
+.rs-page .rs-chip--1 { top: 4%; left: 6%; animation-delay: 0s; }
+.rs-page .rs-chip--4 { top: 2%; right: 6%; animation-delay: -1.4s; }
+.rs-page .rs-chip--5 { top: 42%; left: 0; animation-delay: -2.6s; }
+.rs-page .rs-chip--2 { top: 36%; right: 0; animation-delay: -0.8s; }
+.rs-page .rs-chip--3 { bottom: 6%; left: 10%; animation-delay: -3.4s; }
+.rs-page .rs-chip--6 { bottom: 4%; right: 10%; animation-delay: -2s; }
+.rs-page .rs-chip--4 .rs-chip__icon { background: #fce5ee; color: #d23a74; }
+.rs-page .rs-chip--2 .rs-chip__icon { background: #f1ebfb; color: #6a46c2; }
+.rs-page .rs-chip--5 .rs-chip__icon { background: #fdf0dd; color: #e07a00; }
+.rs-page .rs-chip--6 .rs-chip__icon { background: #e0f3f0; color: #0f8a7a; }
+
+@keyframes rs-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes rs-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 650px) {
+  .rs-page .rs-hero__art {
+    min-height: 300px;
+  }
+  .rs-page .rs-chip {
+    font-size: 0.76rem;
+    gap: 6px;
+    padding: 5px 10px 5px 5px;
+  }
+  .rs-page .rs-chip__icon {
+    width: 24px;
+    height: 24px;
+    font-size: 0.7rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rs-page .rs-chip,
+  .rs-page .rs-hero__tile,
+  .rs-page .rs-hero__disc::after {
+    animation: none;
+  }
+}

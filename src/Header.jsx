@@ -4,6 +4,7 @@ import "./Header.css";
 
 import headerLogo from "./assets/header/320px90pxwithoutbackground.png";
 import { SOCIAL_LINKS } from "./socialLinks";
+import { Butterflies } from "./HomeShared";
 import {
   FaHouse, FaCircleInfo, FaNewspaper, FaCirclePlay, FaBookOpen, FaRss,
   FaLayerGroup, FaLifeRing, FaCircleQuestion, FaEnvelope,
@@ -204,7 +205,7 @@ const Header = () => {
 
           <div className="site-header__actions">
             <Link to="/contactus" className="site-header__cta">
-              Contact us <Arrow />
+              Contact Us <Arrow />
             </Link>
             <button
               ref={menuBtnRef}
@@ -235,6 +236,7 @@ const Header = () => {
         aria-hidden={!isMenuOpen}
       >
         <div className="site-drawer__top">
+          {isMenuOpen && <Butterflies preset="menuTop" />}
           <Link to="/" onClick={closeMenu} className="site-drawer__logo">
             <img src={headerLogo} alt="MindWork360" />
           </Link>
@@ -285,6 +287,13 @@ const Header = () => {
               </div>
             </section>
           ))}
+        </div>
+
+        <div className="site-drawer__garden" aria-hidden="true">
+          {isMenuOpen && <Butterflies preset="menuGarden" />}
+          <p className="site-drawer__garden-text">
+            Breathe. <em>You're in the right place.</em>
+          </p>
         </div>
 
         <div className="site-drawer__footer">

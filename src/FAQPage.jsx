@@ -182,7 +182,7 @@ const FAQPage = () => {
               </li>
             </ul>
             <Link to="/contactus" className="fq-btn fq-btn--primary fq-btn--block">
-              Contact us <FaArrowRight aria-hidden="true" />
+              Contact Us <FaArrowRight aria-hidden="true" />
             </Link>
           </div>
         </aside>
@@ -234,7 +234,7 @@ const FAQPage = () => {
           </div>
           <div className="fq-actions">
             <Link to="/contactus" className="fq-btn fq-btn--gold">
-              Contact us <FaArrowRight aria-hidden="true" />
+              Contact Us <FaArrowRight aria-hidden="true" />
             </Link>
             <Link to="/blogs" className="fq-btn fq-btn--light">
               Browse articles

@@ -141,7 +141,7 @@ const VideoLessons = () => {
                 >
                   <div className="thumbnail-wrapper">
                     <img
-                      src={item.snippet?.thumbnails?.high?.url || item.snippet?.thumbnails?.medium?.url}
+                      src={item.snippet?.thumbnails?.standard?.url || item.snippet?.thumbnails?.high?.url || item.snippet?.thumbnails?.medium?.url}
                       alt={item.snippet?.title}
                       title={item.snippet?.title}
                     />

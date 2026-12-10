@@ -594,3 +594,26 @@
     overflow-x: auto;
   }
 }
+
+/* Gallery: the source pictures are small (about 150px), so show each one near
+   its real size and in its own shape instead of stretching it into one frame. */
+.ab-page .ab-gallery__item,
+.ab-page .ab-gallery__row--reverse .ab-gallery__item {
+  width: auto;
+  height: 160px;
+  aspect-ratio: auto;
+}
+.ab-page .ab-gallery__item img {
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+}
+.ab-page .ab-gallery__item:hover img {
+  transform: none;
+}
+@media (max-width: 600px) {
+  .ab-page .ab-gallery__item,
+  .ab-page .ab-gallery__row--reverse .ab-gallery__item {
+    height: 130px;
+  }
+}

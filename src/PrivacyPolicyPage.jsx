@@ -87,7 +87,7 @@ const PrivacyPolicyPage = () => {
             </Link>
             <Link to="/contactus" className="lg-related__link">
               <span className="lg-related__icon lg-related__icon--alt"><FaEnvelope aria-hidden="true" /></span>
-              <span>Questions? Contact us</span>
+              <span>Questions? Contact Us</span>
               <FaArrowRight aria-hidden="true" className="lg-related__arrow" />
             </Link>
           </div>

@@ -30,6 +30,16 @@ import relationshipsImg from "./assets/rss-fallback-resized/sex-and-relationship
 import personalGrowthImg from "./assets/rss-fallback-resized/regulation/1.jpg";
 import therapyImg from "./assets/rss-fallback-resized/therapy/1.jpg";
 import healthLifestyleImg from "./assets/rss-fallback-resized/health/1.jpg";
+// Ticker pictures: close-up, simple images that read well inside a small circle
+import tkMental from "./assets/rss-fallback-resized/mental-health/10.jpg";
+import tkPsych from "./assets/rss-fallback-resized/cognition/2.jpg";
+import tkRel from "./assets/rss-fallback-resized/sex-and-relationship/10.jpg";
+import tkGrowth from "./assets/video_lessonspage/video_lesson1.png";
+import tkTherapy from "./assets/rss-fallback-resized/therapy/18.jpg";
+import tkHealth from "./assets/rss-fallback-resized/diet-and-nutrition/9.jpg";
+import tkEmotion from "./assets/rss-fallback-resized/mental-health/1.jpg";
+import tkMindful from "./assets/rss-fallback-resized/mental-health/8.jpg";
+import tkVideo from "./assets/rss-fallback-resized/mental-health/6.jpg";
 
 const pillarsList = [
   { id: "mental-health", label: "Mental Health", imgSrc: mentalHealthImg, path: "/mental-health" },
@@ -42,10 +52,15 @@ const pillarsList = [
 
 // Moving ticker under the hero — each topic links to its page.
 const topicTicker = [
-  ...pillarsList.map((p) => ({ label: p.label, to: p.path, img: p.imgSrc })),
-  { label: "Emotional Intelligence", to: "/blogs" },
-  { label: "Mindfulness", to: "/blogs" },
-  { label: "Video Lessons", to: "/videolessons" },
+  { label: "Mental Health", to: "/mental-health", img: tkMental },
+  { label: "Psychology", to: "/psychology", img: tkPsych },
+  { label: "Relationships", to: "/relationships", img: tkRel },
+  { label: "Personal Growth", to: "/personal-growth", img: tkGrowth },
+  { label: "Therapy & Self-Help", to: "/therapy", img: tkTherapy },
+  { label: "Health & Lifestyle", to: "/health-lifestyle", img: tkHealth },
+  { label: "Emotional Intelligence", to: "/blogs", img: tkEmotion },
+  { label: "Mindfulness", to: "/blogs", img: tkMindful },
+  { label: "Video Lessons", to: "/videolessons", img: tkVideo },
 ];
 
 const questions = [
@@ -125,7 +140,7 @@ const HomePageNew = () => {
       >
         <p>
           Why do some arguments stay with us long after they're over? Why are some habits so hard to break?
-          MindWork360 helps you understand the psychology behind everyday life through evidence-informed
+          Why do I feel empty all the time? MindWork360 helps you understand the psychology behind everyday life through evidence-informed
           articles and practical insights you can actually relate to.
         </p>
       </HomeHero>

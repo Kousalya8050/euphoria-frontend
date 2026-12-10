@@ -72,7 +72,7 @@ const TermsAndConditionsPage = () => {
             </Link>
             <Link to="/contactus" className="lg-related__link">
               <span className="lg-related__icon lg-related__icon--alt"><FaEnvelope aria-hidden="true" /></span>
-              <span>Questions? Contact us</span>
+              <span>Questions? Contact Us</span>
               <FaArrowRight aria-hidden="true" className="lg-related__arrow" />
             </Link>
           </div>
@@ -175,9 +175,17 @@ const TermsAndConditionsPage = () => {
             <h2>Professional Services and Advice</h2>
             <p>
               In accessing any of Our Sites, no client, advisory, fiduciary or professional relationship
-              is implicated or established and neither MindWork360 nor any other person is, in connection
-              with Our Sites, engaged in rendering auditing, accounting, tax, legal, advisory, consulting
-              or other professional services or advice.
+              is implicated or established.
+            </p>
+            <p>
+              MindWork360 is a community and educational platform and does not provide medical advice, diagnosis, or
+              emergency services. If you're in immediate danger or think you may harm yourself or someone else, please
+              contact your local mental health emergency number right now or reach out to a crisis hotline in your
+              country of residence. You can find such resources on our website at{" "}
+              <a href="https://www.mindwork360.com" target="_blank" rel="noopener noreferrer">
+                www.mindwork360.com
+              </a>
+              .
             </p>
           </section>
 

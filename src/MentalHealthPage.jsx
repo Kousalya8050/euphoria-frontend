@@ -7,6 +7,7 @@ import "./MentalHealthPage.css";
 import "./TopicModern.css";
 import Footer from "./Footer_page";
 import { TopicHero, TopicHead, TopicFaq, TopicCta } from "./TopicShared";
+import CrisisHotlines from "./CrisisHotlines";
 import {
   FaArrowRight,
   FaCloudRain,
@@ -242,6 +243,7 @@ const MentalHealthPage = () => {
           { id: "feelings", label: "Real feelings" },
           { id: "simple-ways", label: "Simple ways" },
           { id: "articles", label: "Articles" },
+          { id: "hotlines", label: "Crisis hotlines" },
           { id: "faq", label: "FAQ" },
         ]}
       >
@@ -393,6 +395,17 @@ const MentalHealthPage = () => {
             View All Articles <FaArrowRight aria-hidden="true" />
           </button>
         </div>
+      </section>
+
+      {/* Crisis hotlines by country */}
+      <section className="tp-section tp-section--white" id="hotlines">
+        <TopicHead eyebrow="Get help now" title="Crisis Hotlines Around the World">
+          <p className="tp-lead">
+            If you or someone you know is struggling or thinking about suicide, you don't have to face it
+            alone. Find a free, confidential hotline in your country and reach out now.
+          </p>
+        </TopicHead>
+        <CrisisHotlines />
       </section>
 
       {/* FAQ */}
