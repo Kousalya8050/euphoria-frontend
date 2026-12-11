@@ -7,9 +7,9 @@ import "./MentalHealthPage.css";
 import "./TopicModern.css";
 import Footer from "./Footer_page";
 import { TopicHero, TopicHead, TopicFaq, TopicCta } from "./TopicShared";
-import CrisisHotlines from "./CrisisHotlines";
 import {
   FaArrowRight,
+  FaPhone,
   FaCloudRain,
   FaHandHoldingHeart,
   FaLightbulb,
@@ -209,9 +209,10 @@ const MentalHealthPage = () => {
           blogs = data.rows;
         }
 
-        const filtered = blogs.filter(
-          (post) => String(post.category).trim().toLowerCase() === CATEGORY_NAME.toLowerCase()
-        );
+        // Few blogs are loaded yet, so every topic page shows all of them, this topic's own first.
+        const isTopic = (post) =>
+          String(post.category).trim().toLowerCase() === CATEGORY_NAME.toLowerCase();
+        const filtered = [...blogs.filter(isTopic), ...blogs.filter((post) => !isTopic(post))];
 
         setArticles(filtered.slice(0, 6));
       })
@@ -390,22 +391,35 @@ const MentalHealthPage = () => {
         <div className="tp-more">
           <button
             className="tp-btn"
-            onClick={() => navigate(`/blogs?category=${encodeURIComponent(CATEGORY_NAME)}`)}
+            onClick={() => navigate("/blogs")}
           >
             View All Articles <FaArrowRight aria-hidden="true" />
           </button>
         </div>
       </section>
 
-      {/* Crisis hotlines by country */}
+      {/* Crisis hotlines: full table lives on the How To Get Help page */}
       <section className="tp-section tp-section--white" id="hotlines">
-        <TopicHead eyebrow="Get help now" title="Crisis Hotlines Around the World">
-          <p className="tp-lead">
-            If you or someone you know is struggling or thinking about suicide, you don't have to face it
-            alone. Find a free, confidential hotline in your country and reach out now.
-          </p>
-        </TopicHead>
-        <CrisisHotlines />
+        <div className="tp-helpcard">
+          <span className="tp-helpcard__icon" aria-hidden="true">
+            <FaPhone />
+          </span>
+          <div className="tp-helpcard__text">
+            <span className="tp-helpcard__eyebrow">Get help now</span>
+            <h2 className="tp-helpcard__title mw-exact-case">Crisis Hotlines Around the World</h2>
+            <p>
+              If you or someone you know is struggling or thinking about suicide, you don't have to face it
+              alone. Find a free, confidential hotline in your country.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="tp-btn"
+            onClick={() => navigate("/resources#crisis-hotlines")}
+          >
+            Find a Hotline <FaArrowRight aria-hidden="true" />
+          </button>
+        </div>
       </section>
 
       {/* FAQ */}

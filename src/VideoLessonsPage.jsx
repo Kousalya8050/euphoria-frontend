@@ -104,7 +104,7 @@ const VideoLessons = () => {
               </button>
             </div>
             <Link to="/lifelessons" className="vl-hero__link">
-              <FaListUl aria-hidden="true" /> Browse playlists <FaArrowRight aria-hidden="true" className="vl-arrow" />
+              <FaListUl aria-hidden="true" /> Browse Playlists <FaArrowRight aria-hidden="true" className="vl-arrow" />
             </Link>
           </div>
         </div>
@@ -168,14 +168,14 @@ const VideoLessons = () => {
             <div className="vl-cta__inner">
               <div>
                 <span className="vl-eyebrow">Keep exploring</span>
-                <h2 className="vl-cta__title">Prefer to <em>read</em>, or follow a guided series?</h2>
+                <h2 className="vl-cta__title mw-exact-case">Prefer to <em>Read</em> or Follow A Guided Series?</h2>
               </div>
               <div className="vl-cta__actions">
                 <Link to="/lifelessons" className="vl-btn vl-btn--gold">
-                  Life Lessons playlists <FaArrowRight aria-hidden="true" className="vl-arrow" />
+                  Life Lessons Playlists <FaArrowRight aria-hidden="true" className="vl-arrow" />
                 </Link>
                 <Link to="/blogs" className="vl-btn vl-btn--light">
-                  Read the blogs <FaArrowRight aria-hidden="true" className="vl-arrow" />
+                  Read the Blogs <FaArrowRight aria-hidden="true" className="vl-arrow" />
                 </Link>
               </div>
             </div>

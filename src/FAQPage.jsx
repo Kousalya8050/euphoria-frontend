@@ -5,7 +5,7 @@ import './Disclaimer.css';
 import './FAQModern.css';
 import { Link } from "react-router-dom";
 import {
-  FaArrowRight, FaCircleQuestion, FaEnvelope, FaFileLines, FaHandHoldingHeart, FaLock, FaPlus, FaShieldHeart,
+  FaArrowRight, FaEnvelope, FaFileLines, FaHandHoldingHeart, FaLock, FaPlus, FaShieldHeart,
 } from "react-icons/fa6";
 import faqBanner from './assets/faq/photo-woman-with-sad-happy-paper-faces.png';
 
@@ -25,7 +25,7 @@ const allQuestions = [
   },
   {
     question: 'Q3. Who creates the content and videos?',
-    answer: 'Our content is created and reviewed by mental health professionals, subject matter experts, researchers, and experienced content creators committed to providing accurate and helpful information for our community. Professionals in these areas are welcome to partner with us to showcase their content and research. Please submit a query on our online form found on the Contact Us page of your website.',
+    answer: 'Our content is created and reviewed by mental health professionals, subject matter experts, researchers, and experienced content creators committed to providing accurate and helpful information for our community. Professionals in these areas are welcome to partner with us to showcase their content and research. Please submit a query on our online form found on the Contact Us page of our website.',
   },
   {
     question: 'Q4. Are the videos free to watch?',
@@ -134,10 +134,10 @@ const FAQPage = () => {
           </p>
           <div className="fq-actions">
             <Link to="/contactus" className="fq-btn fq-btn--primary">
-              Ask us a question <FaArrowRight aria-hidden="true" />
+              Ask Us a Question <FaArrowRight aria-hidden="true" />
             </Link>
             <Link to="/resources" className="fq-btn fq-btn--ghost">
-              Find support resources
+              Find Support Resources
             </Link>
           </div>
         </div>
@@ -145,9 +145,6 @@ const FAQPage = () => {
           <div className="fq-hero__frame">
             <img src={faqBanner} alt="FAQ Banner" title="Frequently Asked Questions — MindWork360" className="fq-hero__img" />
           </div>
-          <span className="fq-float fq-float--a">
-            <FaCircleQuestion aria-hidden="true" /> {allQuestions.length} questions answered
-          </span>
           <span className="fq-float fq-float--b">
             <FaShieldHeart aria-hidden="true" /> Privacy first
           </span>
@@ -178,7 +175,7 @@ const FAQPage = () => {
               </li>
               <li>
                 <span className="fq-aside__icon"><FaHandHoldingHeart aria-hidden="true" /></span>
-                <Link to="/resources">Mental health resources</Link>
+                <Link to="/resources">Mental Health Resources</Link>
               </li>
             </ul>
             <Link to="/contactus" className="fq-btn fq-btn--primary fq-btn--block">
@@ -237,7 +234,7 @@ const FAQPage = () => {
               Contact Us <FaArrowRight aria-hidden="true" />
             </Link>
             <Link to="/blogs" className="fq-btn fq-btn--light">
-              Browse articles
+              Browse Articles
             </Link>
           </div>
         </div>

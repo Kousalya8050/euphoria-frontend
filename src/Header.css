@@ -1388,3 +1388,34 @@ body, html {
     left: 20px;
   }
 }
+
+/* small phones: butterflies sit between logo and close button; garden strip compacts */
+@media (max-width: 480px) {
+  .site-drawer__top > .mw-flutter {
+    left: 58%;
+    right: 64px;
+    width: auto;
+  }
+  .site-drawer__top .mw-bfly {
+    width: 30px;
+    height: 26px;
+  }
+}
+@media (max-height: 720px) {
+  .site-drawer__garden {
+    height: 46px;
+  }
+  .site-drawer__garden-text {
+    bottom: 50%;
+    transform: translateY(50%);
+    font-size: 0.82rem;
+  }
+  .site-drawer__garden-text em {
+    display: inline;
+    margin-left: 4px;
+  }
+  .site-drawer__garden .mw-bfly {
+    width: 34px;
+    height: 29px;
+  }
+}

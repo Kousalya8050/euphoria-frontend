@@ -90,8 +90,8 @@ const AboutUsPage = () => {
         <section className="ab-hero">
           <div className="ab-hero__text">
             <span className="ab-eyebrow">About us</span>
-            <h2 className="ab-hero__title">
-              A Place To Have Fun, Learn and <em>Heal</em>
+            <h2 className="ab-hero__title mw-exact-case">
+              A Community To Learn, Heal and <em>Grow</em>
             </h2>
             <p className="ab-lead">
               MindWork360 is a community built for people who want to better understand their mental health,
@@ -101,10 +101,10 @@ const AboutUsPage = () => {
             </p>
             <div className="ab-actions">
               <Link to="/blogs" className="ab-btn ab-btn--primary">
-                Read the articles <FaArrowRight aria-hidden="true" />
+                Read the Articles <FaArrowRight aria-hidden="true" />
               </Link>
               <Link to="/videolessons" className="ab-btn ab-btn--ghost">
-                Watch video lessons
+                Watch Video Lessons
               </Link>
             </div>
           </div>
@@ -229,7 +229,7 @@ const AboutUsPage = () => {
             </div>
             <div className="ab-actions">
               <Link to="/blogs" className="ab-btn ab-btn--gold">
-                Browse articles <FaArrowRight aria-hidden="true" />
+                Browse Articles <FaArrowRight aria-hidden="true" />
               </Link>
               <Link to="/contactus" className="ab-btn ab-btn--light">
                 Contact Us

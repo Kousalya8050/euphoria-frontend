@@ -131,9 +131,10 @@ const HealthLifestylePage = () => {
         else if (data?.data) blogs = data.data;
         else if (data?.rows) blogs = data.rows;
 
-        const filtered = blogs.filter(
-          (post) => String(post.category).trim().toLowerCase() === CATEGORY_NAME.toLowerCase()
-        );
+        // Few blogs are loaded yet, so every topic page shows all of them, this topic's own first.
+        const isTopic = (post) =>
+          String(post.category).trim().toLowerCase() === CATEGORY_NAME.toLowerCase();
+        const filtered = [...blogs.filter(isTopic), ...blogs.filter((post) => !isTopic(post))];
         setArticles(filtered.slice(0, 6));
       })
       .catch((err) => console.error("Failed to load health & lifestyle articles:", err));
@@ -235,9 +236,9 @@ const HealthLifestylePage = () => {
       <section className="tp-section" id="eating">
         <TopicHead eyebrow="On your plate" title="Healthy Eating Habits">
           <p className="tp-lead">
-            Healthy eating isn't about following a perfect diet. It's about building healthy food and
-            habits that give your body the nutrients and energy it needs while being realistic enough
-            to maintain over time.
+            Healthy eating isn't about following a perfect diet. It's about building healthy food habits that
+            give your body the nutrients and energy it needs while being realistic enough to maintain
+            these habits over the long run.
           </p>
         </TopicHead>
 
@@ -371,7 +372,7 @@ const HealthLifestylePage = () => {
         <div className="tp-more">
           <button
             className="tp-btn"
-            onClick={() => navigate(`/blogs?category=${encodeURIComponent(CATEGORY_NAME)}`)}
+            onClick={() => navigate("/blogs")}
           >
             Explore All Health &amp; Lifestyle Articles <FaArrowRight aria-hidden="true" />
           </button>

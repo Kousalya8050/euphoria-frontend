@@ -67,7 +67,7 @@ const TermsAndConditionsPage = () => {
           <div className="lg-related">
             <Link to="/privacy-policy" className="lg-related__link">
               <span className="lg-related__icon"><FaFileLines aria-hidden="true" /></span>
-              <span>Read our Privacy Policy</span>
+              <span>Read Our Privacy Policy</span>
               <FaArrowRight aria-hidden="true" className="lg-related__arrow" />
             </Link>
             <Link to="/contactus" className="lg-related__link">

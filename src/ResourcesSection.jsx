@@ -1,6 +1,6 @@
 import React, { useRef, useEffect, useState } from "react";
 import { Helmet } from 'react-helmet-async';
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import axios from "axios";
 import {
   FaArrowRight, FaArrowUpRightFromSquare, FaBullhorn, FaEnvelopeOpenText, FaFlask, FaHandHoldingHeart, FaHeart,
@@ -15,6 +15,9 @@ import learnToRest from './assets/resources/learn-to-rest.png';
 import whenLifeGetsBlurry from './assets/resources/when-life-blurry.png';
 import successRevenge from './assets/resources/success-revenge.png';
 import contactIllustration from './assets/resources/contact2.jpg';
+import CrisisHotlines from './CrisisHotlines';
+
+const REGIONS = ["Canada", "Ireland", "UK", "India", "Germany", "USA", "Switzerland", "Australia"];
 
 
 const ResourcesSection = () => {
@@ -35,6 +38,18 @@ const ResourcesSection = () => {
 
       const containerRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const { hash } = useLocation();
+  const [activeRegion, setActiveRegion] = useState(REGIONS[0]);
+
+  // Links such as /resources#crisis-hotlines scroll to that section once the page renders.
+  useEffect(() => {
+    if (!hash) return;
+    const t = setTimeout(() => {
+      const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 120);
+    return () => clearTimeout(t);
+  }, [hash]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -154,8 +169,8 @@ const ResourcesSection = () => {
         <section className="rc-hero">
           <div className="rc-hero__text">
             <h2 className="rc-eyebrow">Resources</h2>
-            <h3 className="rc-hero__title">
-              Charitable Organizations for <em>Mental Health</em>
+            <h3 className="rc-hero__title mw-exact-case">
+              Organizations for <em>Mental Health</em> &amp; Crisis Hotlines
             </h3>
             <p className="rc-lead">
               Here’s a list of well-known and reputable charitable organizations focused on mental health. These organizations work on advocacy, awareness, support services, and research globally and regionally.
@@ -163,7 +178,7 @@ const ResourcesSection = () => {
             <div className="rc-hero__tags">
               <span className="rc-tag"><FaBullhorn aria-hidden="true" /> Advocacy</span>
               <span className="rc-tag"><FaLightbulb aria-hidden="true" /> Awareness</span>
-              <span className="rc-tag"><FaHandHoldingHeart aria-hidden="true" /> Support services</span>
+              <span className="rc-tag"><FaHandHoldingHeart aria-hidden="true" /> Support Services</span>
               <span className="rc-tag"><FaFlask aria-hidden="true" /> Research</span>
             </div>
           </div>
@@ -218,39 +233,34 @@ const ResourcesSection = () => {
 
         {/* Charitable Organizations Section */}
         <div className="rc-directory">
-        <div className="rc-regions">
-          <div className="rc-regions__inner">
-          <span className="rc-regions__label"><FaLocationDot aria-hidden="true" /> Jump to</span>
-          <div className="region-buttons rc-regions__chips">
-            {[
-              ...new Set(
-                [
-                  "Canada",
-                  "Ireland",
-                  "UK",
-                  "India",
-                  "Germany",
-                  "USA",
-                  "Switzerland",
-                  "Australia",
-                ]
-              ),
-            ].map((region) => (
-              <button
-                key={region}
-                className="region-button rc-chip"
-                onClick={() =>
-                  document.getElementById(region.replace(/\s+/g, "-")).scrollIntoView({
-                    behavior: "smooth",
-                    block: "start",
-                  })
-                }
-              >
-                {region}
-              </button>
-            ))}
+        <div className="rc-dir-head">
+          <div>
+            <span className="rc-eyebrow">Directory</span>
+            <h2 className="rc-title mw-exact-case">Trusted Organizations by Country</h2>
           </div>
-          </div>
+          <button
+            type="button"
+            className="rc-dir-head__sos"
+            onClick={() =>
+              document.getElementById("crisis-hotlines").scrollIntoView({ behavior: "smooth", block: "start" })
+            }
+          >
+            <FaLocationDot aria-hidden="true" /> Need Urgent Help? Crisis Hotlines
+          </button>
+        </div>
+        <div className="rc-tabs" role="tablist" aria-label="Choose a country">
+          {REGIONS.map((region) => (
+            <button
+              key={region}
+              type="button"
+              role="tab"
+              aria-selected={activeRegion === region}
+              className={"rc-tab" + (activeRegion === region ? " is-active" : "")}
+              onClick={() => setActiveRegion(region)}
+            >
+              {region}
+            </button>
+          ))}
         </div>
 
           {Object.entries(
@@ -543,10 +553,10 @@ const ResourcesSection = () => {
               groups[org.region].push(org);
               return groups;
             }, {})
-          ).map(([region, orgs], r) => (
-            <section key={region} className="rc-region" id={region.replace(/\s+/g, "-")} style={{ "--r": r }}>
+          ).filter(([region]) => region === activeRegion).map(([region, orgs]) => (
+            <section key={region} className="rc-region" role="tabpanel" id={region.replace(/\s+/g, "-")}>
               <div className="rc-region__head">
-                <span className="rc-region__num">{String(r + 1).padStart(2, "0")}</span>
+                <span className="rc-region__num"><FaLocationDot aria-hidden="true" /></span>
                 <h2 className="rc-region__title">{region}</h2>
                 <span className="rc-region__count">
                   {orgs.length} {orgs.length === 1 ? "organization" : "organizations"}
@@ -573,15 +583,29 @@ const ResourcesSection = () => {
           ))}
         </div>
 
+        {/* Crisis hotlines by country */}
+        <section className="rc-hotlines" id="crisis-hotlines">
+          <div className="rc-hotlines__head">
+            <div>
+              <span className="rc-eyebrow">Get help now</span>
+              <h2 className="rc-title mw-exact-case">Crisis Hotlines Around the World</h2>
+            </div>
+            <p className="rc-hotlines__lead">
+              If you or someone you know is struggling or thinking about suicide, you don't have to face it
+              alone. Find a free, confidential hotline in your country and reach out now.
+            </p>
+          </div>
+          <CrisisHotlines />
+        </section>
+
         {/* Newsletter Section */}
         <section className="rc-news">
         <div className="rc-news__inner">
         <div className="rc-news__text">
             <span className="rc-eyebrow rc-eyebrow--light">Newsletter</span>
-            <h3>Ideas to Help You Learn, Heal and Grow</h3>
+            <h3 className="mw-exact-case">Ideas to Help You Learn, Heal and Grow</h3>
             <p>
             Get weekly insights for better relationships, deeper self-knowledge, and inner calm.
-            Sign up for inspiration, plus 10% off your first shop order.
             By signing up, you agree to receive email marketing material from MindWork360.
             You can unsubscribe at any time. For more details, please refer to our Privacy Policy.
             </p>
@@ -589,7 +613,7 @@ const ResourcesSection = () => {
         <div className="rc-news__form">
       <div className="rc-news__formhead">
         <span className="rc-news__icon"><FaEnvelopeOpenText aria-hidden="true" /></span>
-        <span>Join the newsletter</span>
+        <span>Join the Newsletter</span>
       </div>
       <form onSubmit={handleSubmit}>
         <label>Name</label>

@@ -103,10 +103,10 @@ const HomePage = () => {
         actions={
           <>
             <button type="button" className="mw-btn mw-btn--light" onClick={() => navigate("/blogs")}>
-              Explore articles <ArrowIcon />
+              Explore Articles <ArrowIcon />
             </button>
             <button type="button" className="mw-btn mw-btn--ghost" onClick={() => navigate("/about")}>
-              About us
+              About Us
             </button>
           </>
         }
@@ -147,7 +147,7 @@ const HomePage = () => {
           </div>
           <div className="mw-actions">
             <button type="button" className="mw-btn mw-btn--primary" onClick={() => navigate("/about")}>
-              Read more <ArrowIcon />
+              Read More <ArrowIcon />
             </button>
           </div>
           </div>
@@ -216,7 +216,7 @@ const HomePage = () => {
           <ArticleGrid posts={posts} loading={loading} featured />
           <div className="mw-center">
             <button type="button" className="mw-btn mw-btn--outline" onClick={() => navigate("/blogs")}>
-              Load more <ArrowIcon />
+              Load More <ArrowIcon />
             </button>
           </div>
         </div>

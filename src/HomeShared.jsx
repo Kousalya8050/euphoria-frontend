@@ -50,7 +50,7 @@ const PlayIcon = () => (
 );
 
 /* ---------- Hero ---------- */
-const POPULAR_TOPICS = ["Anxiety", "Relationships", "Habits", "Self-esteem", "Stress"];
+const POPULAR_TOPICS = ["Anxiety", "Relationships", "Habits", "Self-Esteem", "Stress"];
 
 const PopularTopics = () => {
   const navigate = useNavigate();
@@ -330,7 +330,7 @@ export const ArticleCard = ({ post }) => {
             open();
           }}
         >
-          Read article <ArrowIcon />
+          Read Article <ArrowIcon />
         </a>
       </div>
     </article>
@@ -718,9 +718,8 @@ const FLUTTER_PRESETS = {
     { x: 66, y: 26, s: 0.8, d: 21, f: 0.46, delay: -9, path: "b", c1: "#ffb3d0", c2: "#d23a74" },
   ],
   menuGarden: [
-    { x: 64, y: 12, s: 0.85, d: 20, f: 0.42, delay: -2, path: "a", c1: "#ffb3d0", c2: "#d23a74" },
-    { x: 78, y: 30, s: 0.7, d: 24, f: 0.5, delay: -8, path: "c", c1: "#a8d4ff", c2: "#1f72d0" },
-    { x: 88, y: 4, s: 0.8, d: 22, f: 0.45, delay: -13, path: "b", c1: "#ffd27a", c2: "#e07a00" },
+    { x: 58, y: 18, s: 0.85, d: 20, f: 0.42, delay: -2, path: "a", c1: "#ffb3d0", c2: "#d23a74" },
+    { x: 88, y: 2, s: 0.8, d: 22, f: 0.45, delay: -13, path: "b", c1: "#ffd27a", c2: "#e07a00" },
   ],
   light: [
     { x: 4, y: 14, s: 0.95, d: 22, f: 0.44, delay: -3, path: "a", c1: "#ffd27a", c2: "#e07a00" },

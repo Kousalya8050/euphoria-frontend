@@ -1222,316 +1222,62 @@
   }
 }
 
-/* ---------- crisis hotlines (Mental Health page) ---------- */
-.tp-page .tp-hotlines__alert {
+/* ---------- crisis hotlines link card (Mental Health page) ---------- */
+.tp-page .tp-helpcard {
   display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  margin: 0 0 22px;
-  padding: 16px 20px;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 28px);
+  padding: clamp(20px, 2.4vw, 30px) clamp(20px, 3vw, 36px);
   border: 1px solid #f3c9d6;
   border-left: 4px solid #d23a74;
-  border-radius: 16px;
+  border-radius: 20px;
   background: #fdf1f5;
 }
-.tp-page .tp-hotlines__alert p {
+.tp-page .tp-helpcard__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #fbdde7;
+  color: #d23a74;
+  font-size: 1.2rem;
+}
+.tp-page .tp-helpcard__text {
+  flex: 1;
+  min-width: 0;
+}
+.tp-page .tp-helpcard__eyebrow {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #a8264f;
+}
+.tp-page .tp-helpcard__title {
+  margin: 0 0 6px;
+  font-family: var(--mw-serif-display);
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--mw-ink, #1d231b);
+  text-align: left;
+}
+.tp-page .tp-helpcard__text p {
   margin: 0;
   font-size: 0.98rem;
   line-height: 1.6;
   color: var(--mw-text, #3f453b);
 }
-.tp-page .tp-hotlines__alert strong {
-  color: #a8264f;
-}
-.tp-page .tp-hotlines__alert-icon {
+.tp-page .tp-helpcard .tp-btn {
   flex: none;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: #fbdde7;
-  color: #d23a74;
 }
-
-.tp-page .tp-hotlines__bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 20px;
-  margin-bottom: 20px;
-}
-.tp-page .tp-hotlines__search {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex: 1 1 320px;
-  max-width: 460px;
-  padding: 0 16px;
-  border: 1px solid var(--mw-line, #e8e2d3);
-  border-radius: 999px;
-  background: #fff;
-  color: var(--mw-muted, #6b6f63);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-.tp-page .tp-hotlines__search:focus-within {
-  border-color: var(--mw-brand, #1f5706);
-  box-shadow: 0 0 0 3px rgba(31, 87, 6, 0.12);
-}
-.tp-page .tp-hotlines__search input {
-  flex: 1;
-  min-width: 0;
-  height: 48px;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  font-family: var(--mw-sans);
-  font-size: 0.98rem;
-  color: var(--mw-ink, #1d231b);
-}
-.tp-page .tp-hotlines__count {
-  font-size: 0.86rem;
-  color: var(--mw-muted, #6b6f63);
-}
-
-.tp-page .tp-hotlines__grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.tp-page .tp-hotline {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 18px 18px 16px;
-  border: 1px solid var(--mw-line, #e8e2d3);
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 1px 2px rgba(40, 35, 20, 0.04);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-.tp-page .tp-hotline:hover {
-  transform: translateY(-2px);
-  border-color: #d9e6cf;
-  box-shadow: 0 16px 32px -22px rgba(20, 40, 15, 0.45);
-}
-.tp-page .tp-hotline__head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.tp-page .tp-hotline__code {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: #eef3e8;
-  color: var(--mw-brand, #1f5706);
-  font-family: var(--mw-sans);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-}
-.tp-page .tp-hotline__country {
-  margin: 0;
-  font-family: var(--mw-serif-display);
-  font-size: 1.12rem;
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--mw-ink, #1d231b);
-  text-align: left;
-}
-.tp-page .tp-hotline__lines {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--mw-line, #e8e2d3);
-}
-.tp-page .tp-hotline__line dt {
-  margin-bottom: 4px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--mw-gold, #a88a52);
-}
-.tp-page .tp-hotline__line dd {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0;
-}
-.tp-page .tp-hotline__tel {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: #f4f8ef;
-  color: var(--mw-brand, #1f5706);
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-.tp-page .tp-hotline__tel svg {
-  font-size: 0.72rem;
-}
-.tp-page .tp-hotline__tel:hover {
-  background: var(--mw-brand, #1f5706);
-  color: #fff;
-}
-
-.tp-page .tp-hotlines__empty {
-  margin: 0;
-  padding: 28px;
-  border: 1px dashed var(--mw-line, #e8e2d3);
-  border-radius: 18px;
-  text-align: center;
-  color: var(--mw-muted, #6b6f63);
-}
-.tp-page .tp-hotlines__more {
-  display: flex;
-  justify-content: center;
-  margin-top: 24px;
-}
-.tp-page .tp-hotlines__source {
-  margin: 22px 0 0;
-  font-size: 0.84rem;
-  color: var(--mw-muted, #6b6f63);
-  text-align: center;
-}
-.tp-page .tp-hotlines__source a {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--mw-brand, #1f5706);
-  font-weight: 500;
-}
-.tp-page .tp-hotlines__source svg {
-  font-size: 0.7rem;
-}
-
-@media (max-width: 1200px) {
-  .tp-page .tp-hotlines__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-@media (max-width: 860px) {
-  .tp-page .tp-hotlines__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 520px) {
-  .tp-page .tp-hotlines__grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .tp-page .tp-hotlines__search {
-    max-width: none;
-  }
-}
-
-/* compact hotline cards */
-.tp-page .tp-hotlines__search input,
-.tp-page .tp-hotlines__search input:focus {
-  height: 42px;
-  margin: 0;
-  padding: 0;
-  border: 0 !important;
-  box-shadow: none !important;
-  background: transparent;
-}
-.tp-page .tp-hotlines__alert {
-  margin-bottom: 16px;
-  padding: 12px 16px;
-}
-.tp-page .tp-hotlines__bar {
-  margin-bottom: 14px;
-}
-.tp-page .tp-hotlines__grid {
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 10px;
-}
-.tp-page .tp-hotline {
-  gap: 8px;
-  padding: 12px 14px;
-  border-radius: 14px;
-}
-.tp-page .tp-hotline__head {
-  gap: 9px;
-}
-.tp-page .tp-hotline__code {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  font-size: 0.64rem;
-}
-.tp-page .tp-hotline__country {
-  font-size: 1rem;
-}
-.tp-page .tp-hotline__lines {
-  gap: 6px;
-  padding-top: 0;
-  border-top: 0;
-}
-.tp-page .tp-hotline__line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 8px;
-}
-.tp-page .tp-hotline__line dt {
-  margin: 0;
-  font-size: 0.66rem;
-  letter-spacing: 0.06em;
-}
-.tp-page .tp-hotline__line dd {
-  gap: 4px;
-}
-.tp-page .tp-hotline__tel {
-  gap: 5px;
-  padding: 2px 9px;
-  font-size: 0.86rem;
-}
-.tp-page .tp-hotline__tel svg {
-  font-size: 0.62rem;
-}
-@media (max-width: 520px) {
-  .tp-page .tp-hotlines__grid {
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  }
-}
-
-/* columns layout: each card is only as tall as its content (no stretched gaps) */
-.tp-page .tp-hotlines__grid {
-  display: block;
-  columns: 210px;
-  column-gap: 10px;
-}
-.tp-page .tp-hotline {
-  break-inside: avoid;
-  margin-bottom: 10px;
-}
-.tp-page .tp-hotline:hover {
-  transform: none;
-}
-@media (max-width: 520px) {
-  .tp-page .tp-hotlines__grid {
-    columns: 2 150px;
-  }
-  .tp-page .tp-hotline {
-    padding: 10px 11px;
-  }
-  .tp-page .tp-hotline__tel {
-    white-space: normal;
-    font-size: 0.8rem;
+@media (max-width: 720px) {
+  .tp-page .tp-helpcard {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

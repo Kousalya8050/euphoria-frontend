@@ -82,7 +82,7 @@ const PrivacyPolicyPage = () => {
           <div className="lg-related">
             <Link to="/terms-of-service" className="lg-related__link">
               <span className="lg-related__icon"><FaFileLines aria-hidden="true" /></span>
-              <span>Read our Terms of Service</span>
+              <span>Read Our Terms of Service</span>
               <FaArrowRight aria-hidden="true" className="lg-related__arrow" />
             </Link>
             <Link to="/contactus" className="lg-related__link">

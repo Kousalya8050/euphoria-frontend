@@ -85,6 +85,10 @@ h1, h2, h3, h4, h5, h6,
 .bd-cta__title {
   text-transform: capitalize;
 }
+/* Titles written in exact title case ("Learn, Heal and Grow"): keep small words lowercase. */
+body .mw-exact-case {
+  text-transform: none;
+}
 
 /* =====================================================================
    Tighter vertical rhythm site-wide: less empty space above headings.

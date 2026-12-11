@@ -1,7 +1,4 @@
-// Crisis and suicide hotlines by country.
-// Source: OpenCounseling, "International Suicide Hotlines" (https://blog.opencounseling.com/suicide-hotlines/),
-// collected December 2026. Numbers change: re-check the source before relying on an entry.
-export const HOTLINES_SOURCE_URL = "https://blog.opencounseling.com/suicide-hotlines/";
+// Crisis and suicide hotlines by country. Numbers change over time: re-check an entry before relying on it.
 
 export const CRISIS_HOTLINES = [
   { code: "dz", country: "Algeria", lines: [{ label: "Emergency", contacts: [{ text: "34342", href: "tel:34342" }, { text: "43", href: "tel:43" }] }, { label: "Suicide Hotline", contacts: [{ text: "0021 3983 2000 58", href: "tel:00213983200058" }] }] },

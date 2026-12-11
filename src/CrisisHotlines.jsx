@@ -1,13 +1,19 @@
-import React, { useMemo, useState } from "react";
-import { FaMagnifyingGlass, FaPhone, FaTriangleExclamation, FaArrowUpRightFromSquare } from "react-icons/fa6";
-import { CRISIS_HOTLINES, HOTLINES_SOURCE_URL } from "./data/crisisHotlines";
+import React, { useMemo, useRef, useState } from "react";
+import { FaMagnifyingGlass, FaPhone, FaTriangleExclamation, FaXmark } from "react-icons/fa6";
+import { CRISIS_HOTLINES } from "./data/crisisHotlines";
+import "./CrisisHotlines.css";
 
-const INITIAL_COUNT = 12;
+const Tel = ({ contact }) => (
+  <a href={contact.href} className="ch-tel">
+    <FaPhone aria-hidden="true" />
+    {contact.text}
+  </a>
+);
 
-/* Searchable list of crisis and suicide hotlines by country (styles: TopicModern.css, .tp-hotlines). */
+/* Searchable, scrollable table of crisis and suicide hotlines by country (styles: CrisisHotlines.css). */
 const CrisisHotlines = () => {
   const [query, setQuery] = useState("");
-  const [showAll, setShowAll] = useState(false);
+  const scrollRef = useRef(null);
 
   const matches = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -17,13 +23,29 @@ const CrisisHotlines = () => {
     );
   }, [query]);
 
-  const searching = query.trim() !== "";
-  const visible = searching || showAll ? matches : matches.slice(0, INITIAL_COUNT);
+  const groups = useMemo(() => {
+    const map = new Map();
+    matches.forEach((c) => {
+      const l = c.country.charAt(0).toUpperCase();
+      if (!map.has(l)) map.set(l, []);
+      map.get(l).push(c);
+    });
+    return [...map.entries()];
+  }, [matches]);
+  const letters = groups.map(([l]) => l);
+
+  const jumpTo = (letter) => {
+    const box = scrollRef.current;
+    const row = box && box.querySelector(`[data-letter="${letter}"]`);
+    if (!box || !row) return;
+    const top = box.scrollTop + row.getBoundingClientRect().top - box.getBoundingClientRect().top;
+    box.scrollTo({ top, behavior: "smooth" });
+  };
 
   return (
-    <div className="tp-hotlines">
-      <div className="tp-hotlines__alert" role="note">
-        <span className="tp-hotlines__alert-icon" aria-hidden="true">
+    <div className="ch-hotlines">
+      <div className="ch-alert" role="note">
+        <span className="ch-alert__icon" aria-hidden="true">
           <FaTriangleExclamation />
         </span>
         <p>
@@ -32,70 +54,101 @@ const CrisisHotlines = () => {
         </p>
       </div>
 
-      <div className="tp-hotlines__bar">
-        <label className="tp-hotlines__search">
-          <FaMagnifyingGlass aria-hidden="true" />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search your country…"
-            aria-label="Search hotlines by country"
-          />
-        </label>
-        <span className="tp-hotlines__count">
-          {searching ? `${matches.length} of ${CRISIS_HOTLINES.length}` : CRISIS_HOTLINES.length} countries
-        </span>
-      </div>
-
-      {visible.length ? (
-        <ul className="tp-hotlines__grid">
-          {visible.map((c) => (
-            <li className="tp-hotline" key={c.code + c.country}>
-              <div className="tp-hotline__head">
-                <span className="tp-hotline__code" aria-hidden="true">{c.code.toUpperCase()}</span>
-                <h3 className="tp-hotline__country">{c.country}</h3>
-              </div>
-              <dl className="tp-hotline__lines">
-                {c.lines.map((l, i) => (
-                  <div className="tp-hotline__line" key={i}>
-                    <dt>{l.label}</dt>
-                    <dd>
-                      {l.contacts.map((k) => (
-                        <a key={k.href + k.text} href={k.href} className="tp-hotline__tel">
-                          <FaPhone aria-hidden="true" />
-                          {k.text}
-                        </a>
-                      ))}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="tp-hotlines__empty">
-          No country matches “{query}”. If yours isn't listed, call your local emergency number.
-        </p>
-      )}
-
-      {!searching && !showAll && matches.length > INITIAL_COUNT && (
-        <div className="tp-hotlines__more">
-          <button type="button" className="tp-btn" onClick={() => setShowAll(true)}>
-            Show all {matches.length} countries
-          </button>
+      <div className="ch-panel">
+        <div className="ch-toolbar">
+          <label className="ch-search">
+            <FaMagnifyingGlass aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search your country…"
+              aria-label="Search hotlines by country"
+            />
+            {query && (
+              <button type="button" className="ch-search__clear" onClick={() => setQuery("")} aria-label="Clear search">
+                <FaXmark aria-hidden="true" />
+              </button>
+            )}
+          </label>
+          <span className="ch-count">
+            <strong>{matches.length}</strong> {matches.length === 1 ? "country" : "countries"}
+          </span>
         </div>
-      )}
 
-      <p className="tp-hotlines__source">
-        Numbers compiled from{" "}
-        <a href={HOTLINES_SOURCE_URL} target="_blank" rel="noopener noreferrer">
-          OpenCounseling's International Suicide Hotlines
-          <FaArrowUpRightFromSquare aria-hidden="true" />
-        </a>
-        . Services change over time, so please confirm a number if you can.
-      </p>
+        {letters.length > 1 && (
+          <nav className="ch-letters" aria-label="Jump to letter">
+            {letters.map((l) => (
+              <button type="button" key={l} className="ch-letter" onClick={() => jumpTo(l)}>
+                {l}
+              </button>
+            ))}
+          </nav>
+        )}
+
+        {matches.length ? (
+          <div className="ch-scroll" ref={scrollRef}>
+            {groups.map(([letter, countries]) => (
+              <section className="ch-group" key={letter} data-letter={letter}>
+                <h3 className="ch-group__letter">{letter}</h3>
+                <ul className="ch-grid">
+                  {countries.map((c) => {
+                    const emergency = c.lines.filter((l) => l.label === "Emergency").flatMap((l) => l.contacts);
+                    const others = c.lines.filter((l) => l.label !== "Emergency");
+                    return (
+                      <li className="ch-card" key={c.code + c.country}>
+                        <div className="ch-card__head">
+                          <span className="ch-code" aria-hidden="true">{c.code.toUpperCase()}</span>
+                          <span className="ch-card__country">{c.country}</span>
+                        </div>
+                        <dl className="ch-card__rows">
+                          <div className="ch-row">
+                            <dt>Emergency</dt>
+                            <dd>
+                              {emergency.length ? (
+                                emergency.map((k) => <Tel key={k.href + k.text} contact={k} />)
+                              ) : (
+                                <span className="ch-none">Not listed</span>
+                              )}
+                            </dd>
+                          </div>
+                          {others.length ? (
+                            others.map((l, j) => (
+                              <div className="ch-row" key={j}>
+                                <dt>
+                                  {l.label === "Suicide Hotline"
+                                    ? "Crisis line"
+                                    : l.label.replace(/^Suicide Hotline\s*/, "")}
+                                </dt>
+                                <dd>
+                                  {l.contacts.map((k) => (
+                                    <Tel key={k.href + k.text} contact={k} />
+                                  ))}
+                                </dd>
+                              </div>
+                            ))
+                          ) : (
+                            <div className="ch-row">
+                              <dt>Crisis line</dt>
+                              <dd>
+                                <span className="ch-none">Use emergency</span>
+                              </dd>
+                            </div>
+                          )}
+                        </dl>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            ))}
+          </div>
+        ) : (
+          <p className="ch-empty">
+            No country matches “{query}”. If yours isn't listed, call your local emergency number.
+          </p>
+        )}
+      </div>
     </div>
   );
 };

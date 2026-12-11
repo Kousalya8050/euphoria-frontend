@@ -288,7 +288,7 @@ const BlogPage = () => {
         <header className="blog-header bp-hero">
           <div className="bp-hero__inner">
             <p className="blog-subtitle">Blogs</p>
-            <h1 className="blog-main-title">A Place To Have Fun, Learn and <em>Heal</em></h1>
+            <h1 className="blog-main-title mw-exact-case">A Community To Learn, Heal and <em>Grow</em></h1>
             <p className="bp-hero__lead">
               Articles on psychology, mental health, relationships and personal growth,
               written to help you understand yourself and the people around you.
@@ -420,15 +420,15 @@ const BlogPage = () => {
                     <section className="bp-cta">
                       <div className="bp-cta__text">
                         <span className="bp-cta__eyebrow">Keep exploring</span>
-                        <h2 className="bp-cta__title">Prefer to <em>watch</em>, or catch up on the news?</h2>
-                        <p>Explore our video lessons, or browse the latest mental health news and updates.</p>
+                        <h2 className="bp-cta__title mw-exact-case">Prefer to <em>Watch</em> or Catch Up on the Latest Research?</h2>
+                        <p>Explore our video lessons, or browse the latest mental health research and news.</p>
                       </div>
                       <div className="bp-cta__actions">
                         <Link to="/videolessons" className="bp-btn bp-btn--gold">
-                          <FaCirclePlay aria-hidden="true" /> Video lessons
+                          <FaCirclePlay aria-hidden="true" /> Video Lessons
                         </Link>
                         <Link to="/rss_feeds" className="bp-btn bp-btn--light">
-                          <FaRss aria-hidden="true" /> News &amp; updates
+                          <FaRss aria-hidden="true" /> News &amp; Updates
                         </Link>
                       </div>
                     </section>

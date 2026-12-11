@@ -101,9 +101,9 @@ const LifeLessons = () => {
             well-being and grow with confidence.
           </p>
           <div className="ll-hero__bar">
-            <span className="ll-hero__chip"><FaLayerGroup aria-hidden="true" /> Watch a series in order</span>
+            <span className="ll-hero__chip"><FaLayerGroup aria-hidden="true" /> Watch a Series in Order</span>
             <Link to="/videolessons" className="ll-hero__link">
-              <FaCirclePlay aria-hidden="true" /> All video lessons <FaArrowRight aria-hidden="true" className="ll-arrow" />
+              <FaCirclePlay aria-hidden="true" /> All Video Lessons <FaArrowRight aria-hidden="true" className="ll-arrow" />
             </Link>
           </div>
         </div>
@@ -124,7 +124,7 @@ const LifeLessons = () => {
       {selectedPlaylist ? (
         <div className="playlist-view_l">
           <button className="back-to-playlists_l" onClick={closePlaylist}>
-            <FaArrowLeft aria-hidden="true" className="ll-back-icon" /> All playlists
+            <FaArrowLeft aria-hidden="true" className="ll-back-icon" /> All Playlists
           </button>
 
           {loadingVideos ? (
@@ -214,14 +214,14 @@ const LifeLessons = () => {
         <div className="ll-cta__inner">
           <div>
             <span className="ll-eyebrow">Keep exploring</span>
-            <h2 className="ll-cta__title">Looking for a <em>single</em> lesson or a deeper read?</h2>
+            <h2 className="ll-cta__title mw-exact-case">Looking for a <em>Single</em> Lesson or a Deeper Read?</h2>
           </div>
           <div className="ll-cta__actions">
             <Link to="/videolessons" className="ll-btn ll-btn--gold">
-              Browse video lessons <FaArrowRight aria-hidden="true" className="ll-arrow" />
+              Browse Video Lessons <FaArrowRight aria-hidden="true" className="ll-arrow" />
             </Link>
             <Link to="/blogs" className="ll-btn ll-btn--light">
-              Read the blogs <FaArrowRight aria-hidden="true" className="ll-arrow" />
+              Read the Blogs <FaArrowRight aria-hidden="true" className="ll-arrow" />
             </Link>
           </div>
         </div>

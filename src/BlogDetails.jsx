@@ -241,7 +241,7 @@ const BlogDetails = () => {
             </Link>
           )}
           <Link to="/blogs" className="bd-btn bd-btn--light">
-            <FaArrowLeft aria-hidden="true" /> All articles
+            <FaArrowLeft aria-hidden="true" /> All Articles
           </Link>
         </div>
       </section>

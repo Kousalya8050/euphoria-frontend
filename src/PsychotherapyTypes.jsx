@@ -157,9 +157,9 @@ useEffect(() => {
             therapy can help.
           </p>
           <nav className="pt-chips" aria-label="On this page">
-            <a href="#pt-what" className="pt-chip">What is psychotherapy?</a>
-            <a href="#pt-types" className="pt-chip">Types of therapy</a>
-            <a href="#pt-benefits" className="pt-chip">How therapy helps</a>
+            <a href="#pt-what" className="pt-chip">What Is Psychotherapy?</a>
+            <a href="#pt-types" className="pt-chip">Types of Therapy</a>
+            <a href="#pt-benefits" className="pt-chip">How Therapy Helps</a>
             <a href="#pt-newsletter" className="pt-chip">Newsletter</a>
           </nav>
         </div>
@@ -178,7 +178,7 @@ useEffect(() => {
       <section className="pt-section pt-what" id="pt-what">
         <div className="pt-what__inner">
           <div className="pt-what__head">
-            <h3 className="pt-eyebrow pt-what__label">What is psychotherapy?</h3>
+            <h3 className="pt-eyebrow pt-what__label">What Is Psychotherapy?</h3>
             <h2 className="pt-title">
               Concentrated time on yourself, <em>with insight</em>
             </h2>
@@ -313,7 +313,7 @@ useEffect(() => {
       </section>
     </div>
 
-    {/* How therapy helps */}
+    {/* How Therapy Helps */}
     <section className="pt-section pt-benefits" id="pt-benefits">
       <div className="pt-heading">
         <span className="pt-eyebrow">Benefits</span>
@@ -334,10 +334,9 @@ useEffect(() => {
 <div className="pt-news__inner">
   <div className="pt-news__text">
     <span className="pt-eyebrow pt-eyebrow--light">Newsletter</span>
-    <h3>Ideas to Help You Learn, Heal and Grow</h3>
+    <h3 className="mw-exact-case">Ideas to Help You Learn, Heal and Grow</h3>
     <p>
       Get weekly insights for better relationships, deeper self-knowledge, and inner calm.
-      Sign up for inspiration, plus 10% off your first shop order.
       By signing up, you agree to receive email marketing material from MindWork360.
       You can unsubscribe at any time. For more details, please refer to our Privacy Policy.
     </p>
@@ -345,7 +344,7 @@ useEffect(() => {
   <div className="pt-news__form">
       <div className="pt-news__formhead">
         <span className="pt-news__icon"><FaEnvelopeOpenText aria-hidden="true" /></span>
-        <span>Join the newsletter</span>
+        <span>Join the Newsletter</span>
       </div>
       <form onSubmit={handleSubmit}>
         <label>Name</label>
