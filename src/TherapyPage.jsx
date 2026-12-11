@@ -151,9 +151,10 @@ const TherapyPage = () => {
         else if (data?.data) blogs = data.data;
         else if (data?.rows) blogs = data.rows;
 
-        const filtered = blogs.filter(
-          (post) => String(post.category).trim().toLowerCase() === CATEGORY_NAME.toLowerCase()
-        );
+        // Few blogs are loaded yet, so every topic page shows all of them, this topic's own first.
+        const isTopic = (post) =>
+          String(post.category).trim().toLowerCase() === CATEGORY_NAME.toLowerCase();
+        const filtered = [...blogs.filter(isTopic), ...blogs.filter((post) => !isTopic(post))];
         setArticles(filtered.slice(0, 6));
       })
       .catch((err) => console.error("Failed to load therapy articles:", err));
@@ -466,7 +467,7 @@ const TherapyPage = () => {
         <div className="tp-more">
           <button
             className="tp-btn"
-            onClick={() => navigate(`/blogs?category=${encodeURIComponent(CATEGORY_NAME)}`)}
+            onClick={() => navigate("/blogs")}
           >
             Explore All Therapy &amp; Self-Help Articles <FaArrowRight aria-hidden="true" />
           </button>

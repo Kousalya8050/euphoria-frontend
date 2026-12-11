@@ -235,7 +235,7 @@ useEffect(() => {
                 <div>
                   <span className="cu-info__label">Quick answers</span>
                   <Link to="/faq" className="cu-info__link">
-                    Browse our FAQ <FaArrowRight aria-hidden="true" />
+                    Browse Our FAQ <FaArrowRight aria-hidden="true" />
                   </Link>
                 </div>
               </li>
@@ -244,7 +244,7 @@ useEffect(() => {
                 <div>
                   <span className="cu-info__label">Looking for support?</span>
                   <Link to="/resources" className="cu-info__link">
-                    Find mental health resources <FaArrowRight aria-hidden="true" />
+                    Find Mental Health Resources <FaArrowRight aria-hidden="true" />
                   </Link>
                 </div>
               </li>
@@ -264,7 +264,9 @@ useEffect(() => {
 
           <p className="cu-crisis">
             <strong>In crisis?</strong> MindWork360 can’t provide emergency help. Please contact your local
-            emergency number or a crisis hotline right away.
+            emergency number or a crisis hotline right away. You can find some of these resources and their
+            contact information for your country of residence on{" "}
+            <Link to="/resources#crisis-hotlines">this page of our website</Link>.
           </p>
         </aside>
 

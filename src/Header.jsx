@@ -135,7 +135,7 @@ const Header = () => {
             Evidence-informed psychology for everyday life
           </span>
           <div className="site-topbar__right">
-            <Link to="/resources" className="site-topbar__link">How to get help</Link>
+            <Link to="/resources" className="site-topbar__link">How To Get Help</Link>
             <span className="site-topbar__divider" aria-hidden="true" />
             <div className="site-topbar__social">
               {SOCIAL_LINKS.map(({ name, path, Icon }) => (

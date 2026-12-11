@@ -375,3 +375,9 @@
 .cu-page {
   padding-bottom: 8px;
 }
+.cu-page .cu-crisis a {
+  color: #a8264f;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

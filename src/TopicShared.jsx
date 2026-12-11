@@ -2,6 +2,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { FaArrowDown, FaArrowRight, FaChevronDown } from "react-icons/fa6";
+import { titleCase } from "./utils/titleCase";
 
 /* Dark forest split hero: text + quick-jump chips on the left, framed banner photo on the right. */
 export const TopicHero = ({ eyebrow, title, image, jumps = [], children }) => (
@@ -17,7 +18,7 @@ export const TopicHero = ({ eyebrow, title, image, jumps = [], children }) => (
             {jumps.map((j) => (
               <li key={j.id}>
                 <a href={`#${j.id}`}>
-                  {j.label} <FaArrowDown aria-hidden="true" />
+                  {titleCase(j.label)} <FaArrowDown aria-hidden="true" />
                 </a>
               </li>
             ))}
@@ -71,10 +72,10 @@ export const TopicCta = () => (
       </div>
       <div className="tp-cta__actions">
         <Link to="/blogs" className="tp-btn tp-btn--gold">
-          Browse all articles <FaArrowRight aria-hidden="true" />
+          Browse All Articles <FaArrowRight aria-hidden="true" />
         </Link>
         <Link to="/videolessons" className="tp-btn tp-btn--light">
-          Watch video lessons <FaArrowRight aria-hidden="true" />
+          Watch Video Lessons <FaArrowRight aria-hidden="true" />
         </Link>
       </div>
     </div>

@@ -130,10 +130,10 @@ const HomePageNew = () => {
         actions={
           <>
             <button type="button" className="mw-btn mw-btn--light" onClick={() => navigate("/blogs")}>
-              Explore articles <ArrowIcon />
+              Explore Articles <ArrowIcon />
             </button>
             <button type="button" className="mw-btn mw-btn--ghost" onClick={() => navigate("/videolessons")}>
-              Watch videos
+              Watch Videos
             </button>
           </>
         }
@@ -211,7 +211,7 @@ const HomePageNew = () => {
             <ArticleList posts={posts} loading={loading} />
             <div className="mw-duo__more">
               <button type="button" className="mw-btn mw-btn--outline" onClick={() => navigate("/blogs")}>
-                View all articles <ArrowIcon />
+                View All Articles <ArrowIcon />
               </button>
             </div>
           </div>
@@ -226,7 +226,7 @@ const HomePageNew = () => {
             <VideoGrid limit={4} layout="stack" />
             <div className="mw-duo__more">
               <button type="button" className="mw-btn mw-btn--outline" onClick={() => navigate("/videolessons")}>
-                View all videos <ArrowIcon />
+                View All Videos <ArrowIcon />
               </button>
             </div>
           </div>
