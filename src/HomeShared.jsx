@@ -718,7 +718,7 @@ const FLUTTER_PRESETS = {
     { x: 66, y: 26, s: 0.8, d: 21, f: 0.46, delay: -9, path: "b", c1: "#ffb3d0", c2: "#d23a74" },
   ],
   menuGarden: [
-    { x: 58, y: 18, s: 0.85, d: 20, f: 0.42, delay: -2, path: "a", c1: "#ffb3d0", c2: "#d23a74" },
+    { x: 3, y: 22, s: 0.85, d: 20, f: 0.42, delay: -2, path: "a", c1: "#ffb3d0", c2: "#d23a74" },
     { x: 88, y: 2, s: 0.8, d: 22, f: 0.45, delay: -13, path: "b", c1: "#ffd27a", c2: "#e07a00" },
   ],
   light: [
