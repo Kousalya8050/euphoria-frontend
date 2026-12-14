@@ -416,3 +416,30 @@
 .site-footer .mw-bfly svg {
   filter: drop-shadow(0 0 8px rgba(255, 236, 190, 0.35));
 }
+
+/* brand column: clear space between logo, tagline and social icons */
+.site-footer .site-footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+}
+.site-footer .site-footer__brand > a {
+  display: inline-block;
+  line-height: 0;
+}
+.site-footer .site-footer__brand .site-footer__logo {
+  margin: 0;
+}
+.site-footer .site-footer__brand .site-footer__tagline {
+  margin: 0;
+  line-height: 1.65;
+}
+.site-footer .site-footer__brand .site-footer__social {
+  margin: 4px 0 0;
+}
+@media (max-width: 600px) {
+  .site-footer .site-footer__brand {
+    gap: 18px;
+  }
+}

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useLayoutEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import Header from "./Header";
 import HomePage from "./HomePage";
@@ -29,11 +29,32 @@ import LandingPage from "./LandingPage";
 import PrivacyPolicyPage from "./PrivacyPolicyPage";
 import TermsAndConditionsPage from "./TermsAndConditionsPage";
 
+// Jump to the top on every page change. Instant, not smooth: Safari cancels a smooth
+// scroll when the new page's layout changes, which left users at the bottom.
 function ScrollToTop() {
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [pathname]);
+  const { pathname, hash } = useLocation();
+
+  useLayoutEffect(() => {
+    if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+  }, []);
+
+  useLayoutEffect(() => {
+    if (hash) return; // links like /resources#crisis-hotlines scroll to their section instead
+    const toTop = () => {
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    };
+    toTop();
+    // repeat after the new page has laid out (images, fetched content)
+    const raf = requestAnimationFrame(toTop);
+    const t = setTimeout(toTop, 60);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(t);
+    };
+  }, [pathname, hash]);
+
   return null;
 }
 
