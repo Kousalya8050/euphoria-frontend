@@ -9,6 +9,7 @@ import './BlogPageModern.css';
 import { Link } from "react-router-dom";
 import { FaArrowRight, FaLayerGroup, FaCirclePlay, FaRss } from "react-icons/fa6";
 import Footer from "./Footer_page";
+import { withLeadImage } from "./HomeShared";
 
 // Import your assets - you will need to add these images to your project
 
@@ -95,6 +96,9 @@ const BlogPostCard = ({ post }) => {
   
     // 2. If it's already a full URL, return as is
     if (imagePath.startsWith("http")) return imagePath;
+
+    // 2b. Images bundled with the site (e.g. /static/media/...) or data URLs
+    if (imagePath.startsWith("/static/") || imagePath.startsWith("data:")) return imagePath;
   
     // 3. Otherwise, it's an old local relative path
     const API_URL = window.location.hostname === "localhost"
@@ -195,7 +199,7 @@ const BlogPage = () => {
       })
       .catch(err => console.log(err));
   
-      fetch(`${API_URL}/api/blogs_listing`)
+      fetch(`${API_URL}/api/blogs_listing?status=approved`)
       .then(async (res) => {
         if (!res.ok) {
           const txt = await res.text();
@@ -365,8 +369,8 @@ const BlogPage = () => {
           </p>
         ) : (
         <section className={`posts-grid bp-grid${selectedCategory === null ? " bp-grid--all" : ""}`}>
-          {(Array.isArray(filteredPosts) ? filteredPosts : []).slice(0, visibleCount).map(post => (
-            <BlogPostCard key={post.id} post={post} />
+          {(Array.isArray(filteredPosts) ? filteredPosts : []).slice(0, visibleCount).map((post, i) => (
+            <BlogPostCard key={post.id} post={i === 0 ? withLeadImage(post) : post} />
           ))}
         </section>
         )}

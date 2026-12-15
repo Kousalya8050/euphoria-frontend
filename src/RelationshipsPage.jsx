@@ -103,7 +103,7 @@ const RelationshipsPage = () => {
   const [articles, setArticles] = useState([]);
 
   useEffect(() => {
-    fetch(`${API_URL}/api/blogs_listing`)
+    fetch(`${API_URL}/api/blogs_listing?status=approved`)
       .then((res) => res.json())
       .then((data) => {
         let blogs = [];
