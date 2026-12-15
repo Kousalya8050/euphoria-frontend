@@ -17,6 +17,12 @@ import quote6 from "./assets/homepage/autumn-forest-steps.jpg";
 import quote7 from "./assets/homepage/autumn-tree-tunnel.jpg";
 import videoIcon from "./assets/homepage/video3.png";
 import blogIcon from "./assets/homepage/blog4.png";
+import leadBlogImage from "./assets/homepage/mindwork-blog.jpg";
+
+// High-quality artwork for the lead article card (home "Latest Articles" and the Blogs page).
+export const LEAD_BLOG_SLUG = "why-do-i-feel-empty-all-the-time";
+export const withLeadImage = (post) =>
+  post && post.slug === LEAD_BLOG_SLUG ? { ...post, image: leadBlogImage } : post;
 
 // REACT_APP_API_URL (optional, e.g. in .env.local) lets local dev point at another backend.
 export const API_URL =
@@ -287,7 +293,7 @@ export const useRecentPosts = (limit = 6) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`${API_URL}/api/blogs_listing`)
+    fetch(`${API_URL}/api/blogs_listing?status=approved`)
       .then((res) => res.json())
       .then((data) => {
         const blogs = Array.isArray(data) ? data : data?.data || data?.rows || [];
@@ -415,7 +421,7 @@ export const ArticleList = ({ posts, loading }) => {
   const [lead, ...rest] = posts;
   return (
     <div className="mw-alist">
-      <ArticleCard post={lead} />
+      <ArticleCard post={withLeadImage(lead)} />
       {rest.length > 0 && (
         <div className="mw-alist__rows">
           {rest.map((p) => (

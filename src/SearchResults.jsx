@@ -95,7 +95,8 @@ export default function SearchResults() {
         const vids = (res.data.videos || []).filter(
           (v, i, arr) => arr.findIndex(x => (x.id?.videoId || x.id) === (v.id?.videoId || v.id)) === i
         );
-        const blgs = res.data.blogs || [];
+        // only approved posts are public
+        const blgs = (res.data.blogs || []).filter((b) => !b.status || b.status === "approved");
         
         setVideos(vids);
         setBlogs(blgs);

@@ -115,6 +115,18 @@ const BlogDetails = () => {
 
   if (!blog) return <div className="loading">Loading...</div>;
 
+  // Posts waiting for review (or rejected) are not public, even with a direct link
+  if (blog.status && blog.status !== "approved") {
+    return (
+      <div className="loading" style={{ padding: "120px 24px", textAlign: "center" }}>
+        <h2>This article isn't available.</h2>
+        <p>
+          <a href="/blogs">Browse all articles</a>
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="blog-page bd-page">
       <Helmet>

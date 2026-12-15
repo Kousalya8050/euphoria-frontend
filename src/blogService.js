@@ -16,7 +16,7 @@ export const createBlog = async (formData) => {
 
 // GET ALL BLOGS
 export const getAllBlogs = async () => {
-  const res = await axios.get(`${API_URL}/api/blogs_listing`);
+  const res = await axios.get(`${API_URL}/api/blogs_listing?status=approved`);
   return res.data;
 };
 
