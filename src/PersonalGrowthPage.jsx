@@ -6,6 +6,7 @@ import "./FAQPage.css";
 import "./PersonalGrowthPage.css";
 import "./TopicModern.css";
 import Footer from "./Footer_page";
+import { withLocalImage } from "./HomeShared";
 import { TopicHero, TopicHead, TopicFaq, TopicCta } from "./TopicShared";
 import {
   FaArrowRight,
@@ -117,7 +118,7 @@ const PersonalGrowthPage = () => {
         const isTopic = (post) =>
           String(post.category).trim().toLowerCase() === CATEGORY_NAME.toLowerCase();
         const filtered = [...blogs.filter(isTopic), ...blogs.filter((post) => !isTopic(post))];
-        setArticles(filtered.slice(0, 6));
+        setArticles(filtered.slice(0, 6).map(withLocalImage));
       })
       .catch((err) => console.error("Failed to load personal growth articles:", err));
   }, []);

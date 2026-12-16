@@ -6,6 +6,7 @@ import "./FAQPage.css";
 import "./MentalHealthPage.css";
 import "./TopicModern.css";
 import Footer from "./Footer_page";
+import { withLocalImage } from "./HomeShared";
 import { TopicHero, TopicHead, TopicFaq, TopicCta } from "./TopicShared";
 import {
   FaArrowRight,
@@ -214,7 +215,7 @@ const MentalHealthPage = () => {
           String(post.category).trim().toLowerCase() === CATEGORY_NAME.toLowerCase();
         const filtered = [...blogs.filter(isTopic), ...blogs.filter((post) => !isTopic(post))];
 
-        setArticles(filtered.slice(0, 6));
+        setArticles(filtered.slice(0, 6).map(withLocalImage));
       })
       .catch((err) => console.error("Failed to load mental health articles:", err));
   }, []);

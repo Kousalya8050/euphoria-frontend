@@ -9,7 +9,7 @@ import './BlogPageModern.css';
 import { Link } from "react-router-dom";
 import { FaArrowRight, FaLayerGroup, FaCirclePlay, FaRss } from "react-icons/fa6";
 import Footer from "./Footer_page";
-import { withLeadImage } from "./HomeShared";
+import { withLocalImage } from "./HomeShared";
 
 // Import your assets - you will need to add these images to your project
 
@@ -370,7 +370,7 @@ const BlogPage = () => {
         ) : (
         <section className={`posts-grid bp-grid${selectedCategory === null ? " bp-grid--all" : ""}`}>
           {(Array.isArray(filteredPosts) ? filteredPosts : []).slice(0, visibleCount).map((post, i) => (
-            <BlogPostCard key={post.id} post={i === 0 ? withLeadImage(post) : post} />
+            <BlogPostCard key={post.id} post={withLocalImage(post)} />
           ))}
         </section>
         )}
