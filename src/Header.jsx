@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import "./Header.css";
+import TherapistSearch from "./TherapistSearch";
 
 import headerLogo from "./assets/header/320px90pxwithoutbackground.png";
 import { SOCIAL_LINKS } from "./socialLinks";
@@ -207,6 +208,7 @@ const Header = () => {
             <Link to="/contactus" className="site-header__cta">
               Contact Us <Arrow />
             </Link>
+            <TherapistSearch variant="desktop" />
             <button
               ref={menuBtnRef}
               type="button"
@@ -253,6 +255,7 @@ const Header = () => {
           </button>
         </div>
 
+        <TherapistSearch variant="menu" />
 
         <div className="site-drawer__body">
           {menuGroups.map((group) => (
