@@ -10,10 +10,10 @@ import {
   FaMountainSun, FaPuzzlePiece, FaToolbox, FaUserGroup,
 } from "react-icons/fa6";
 import Footer from "./Footer_page";
-import introImagePsycho from './assets/psychotherapy/creative-minds-office-collaboration.png';
+import introImagePsycho from './assets/psychotherapy/calm-conversation-therapy-office.jpg';
 import psychodynamicImg from './assets/psychotherapy/woman-lying-couch-therapy-session.png';
 
-import circleImage from './assets/psychotherapy/caucasian-teenage-girl.png';
+import circleImage from './assets/psychotherapy/empathetic-therapy-session.jpg';
 import behavioralImg from './assets/psychotherapy/children-psyhology-concept-session-psychologist-treatment.png';
 import cognitiveImg from './assets/psychotherapy/visuals-psychiatric-therapy-counseling-sessions.png';
 import humanisticImg from './assets/psychotherapy/back-view-female-therapist-holding-clipboard.png';
@@ -165,9 +165,9 @@ useEffect(() => {
         </div>
         <div className="pt-hero__art">
           <div className="pt-hero__frame">
-            <img src={introImagePsycho} alt="Psychotherapy Intro" title="What Is Psychotherapy — MindWork360" className="pt-hero__img" />
+            <img src={introImagePsycho} alt="Therapist and client in a calm conversation" title="What Is Psychotherapy — MindWork360" className="pt-hero__img" />
           </div>
-          <img src={circleImage} alt="" title="" className="pt-hero__inset" />
+          <img src={circleImage} alt="Empathetic therapy session" title="" className="pt-hero__inset" />
           <span className="pt-float pt-float--a">Cognitive</span>
           <span className="pt-float pt-float--b">Humanistic</span>
           <span className="pt-float pt-float--c">Somatic</span>

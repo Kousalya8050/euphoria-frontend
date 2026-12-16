@@ -14,7 +14,7 @@ import neverGiveUp from './assets/resources/never-give-up.png';
 import learnToRest from './assets/resources/learn-to-rest.png';
 import whenLifeGetsBlurry from './assets/resources/when-life-blurry.png';
 import successRevenge from './assets/resources/success-revenge.png';
-import contactIllustration from './assets/resources/contact2.jpg';
+import contactIllustration from './assets/resources/supportive-conversation.jpg';
 import CrisisHotlines from './CrisisHotlines';
 
 const REGIONS = ["Canada", "Ireland", "UK", "India", "Germany", "USA", "Switzerland", "Australia"];
@@ -669,7 +669,7 @@ const ResourcesSection = () => {
 
         <section className="rc-contact">
         <div className="rc-contact__media">
-          <img src={contactIllustration} alt="Contact Illustration" title="Contact MindWork360 — We're Here to Help" loading="lazy" />
+          <img src={contactIllustration} alt="Supportive conversation with a counsellor" title="Contact MindWork360 — We're Here to Help" loading="lazy" />
         </div>
         <div className="rc-contact__text">
           <h4 className="rc-eyebrow">CONTACT</h4>

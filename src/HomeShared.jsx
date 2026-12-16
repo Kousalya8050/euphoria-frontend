@@ -19,10 +19,14 @@ import videoIcon from "./assets/homepage/video3.png";
 import blogIcon from "./assets/homepage/blog4.png";
 import leadBlogImage from "./assets/homepage/mindwork-blog.jpg";
 
-// High-quality artwork for the lead article card (home "Latest Articles" and the Blogs page).
-export const LEAD_BLOG_SLUG = "why-do-i-feel-empty-all-the-time";
-export const withLeadImage = (post) =>
-  post && post.slug === LEAD_BLOG_SLUG ? { ...post, image: leadBlogImage } : post;
+// Sharper artwork for specific posts, by slug (the stored images are low-resolution).
+const POST_IMAGES = {
+  "why-do-i-feel-empty-all-the-time": leadBlogImage,
+  "why-contempt-predicts-divorce": leadBlogImage,
+};
+export const withLocalImage = (post) =>
+  post && POST_IMAGES[post.slug] ? { ...post, image: POST_IMAGES[post.slug] } : post;
+export const withLeadImage = withLocalImage;
 
 // REACT_APP_API_URL (optional, e.g. in .env.local) lets local dev point at another backend.
 export const API_URL =
@@ -360,7 +364,7 @@ export const ArticleGrid = ({ posts, loading, count = 3, featured = false }) => 
   return (
     <div className={gridClass}>
       {posts.map((post) => (
-        <ArticleCard key={post.id} post={post} />
+        <ArticleCard key={post.id} post={withLocalImage(post)} />
       ))}
     </div>
   );
@@ -425,7 +429,7 @@ export const ArticleList = ({ posts, loading }) => {
       {rest.length > 0 && (
         <div className="mw-alist__rows">
           {rest.map((p) => (
-            <ArticleRow key={p.id} post={p} />
+            <ArticleRow key={p.id} post={withLocalImage(p)} />
           ))}
         </div>
       )}
