@@ -569,3 +569,41 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Images: keep the top of every picture in view (heads, speech bubbles) */
+.bp-page .bp-card .post-card-image {
+  object-position: center top;
+}
+.bp-page .bp-card .post-card-image-wrapper {
+  overflow: hidden;
+}
+
+/* Featured post: show the whole image, over a soft blurred copy of itself */
+@media (min-width: 769px) {
+  .bp-page .bp-grid--all .bp-card:first-child .post-card-image-wrapper {
+    isolation: isolate;
+    background: #ece8e2;
+  }
+  .bp-page .bp-grid--all .bp-card:first-child .post-card-image-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: -24px;
+    z-index: 0;
+    background-image: var(--bp-img);
+    background-size: cover;
+    background-position: center;
+    filter: blur(22px) saturate(1.05);
+    opacity: 0.9;
+  }
+  .bp-page .bp-grid--all .bp-card:first-child .post-card-image {
+    z-index: 1;
+    object-fit: contain;
+    object-position: center;
+  }
+  .bp-page .bp-grid--all .bp-card:first-child .bp-card__pill {
+    z-index: 2;
+  }
+  .bp-page .bp-grid--all .bp-card:first-child:hover .post-card-image {
+    transform: scale(1.02);
+  }
+}
