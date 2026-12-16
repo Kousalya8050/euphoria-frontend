@@ -1,0 +1,437 @@
+/* TherapistSearch.css — zip-code therapist search in the header.
+   Some page stylesheets (SignupPage.css, CreateBlog.css) style every form,
+   input and button on the site, so these rules are deliberately specific
+   and reset those properties. */
+
+.ts-search {
+  position: relative;
+  font-family: 'Inter', sans-serif;
+  flex-shrink: 0;
+}
+
+/* ---------- Search box ---------- */
+.ts-search form.ts-search-form {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  height: 44px;
+  margin: 0;
+  padding: 0 6px 0 14px;
+  border: 1.5px solid #1F5706;
+  border-radius: 999px;
+  background: #fff;
+  box-sizing: border-box;
+  transition: box-shadow 0.2s ease;
+}
+
+.ts-search form.ts-search-form:focus-within {
+  box-shadow: 0 0 0 3px rgba(31, 87, 6, 0.18);
+}
+
+.ts-search .ts-search-icon {
+  flex-shrink: 0;
+  font-size: 17px;
+  color: #1F5706;
+}
+
+.ts-search form.ts-search-form input[type="search"] {
+  flex: 1;
+  width: 190px !important;
+  min-width: 0;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px !important;
+  color: #1a1a1a;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ts-search form.ts-search-form input[type="search"]::-webkit-search-cancel-button {
+  display: none;
+}
+
+.ts-search form.ts-search-form input[type="search"]::placeholder {
+  color: #7a7a7a;
+}
+
+.ts-search button.ts-search-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: #555;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.ts-search button.ts-search-clear:hover {
+  background: #eef3ea !important;
+  color: #1a1a1a;
+}
+
+/* ---------- Results dropdown ---------- */
+.ts-search-panel {
+  background: #fff;
+  border: 1px solid #d8e3c2;
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+  padding: 12px 8px 8px;
+  overflow-y: auto;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.ts-search--desktop .ts-search-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 380px;
+  max-height: 65vh;
+  z-index: 1200;
+}
+
+.ts-search-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8px 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1F5706;
+}
+
+.ts-search-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #cdeab8;
+  border-top-color: #1F5706;
+  border-radius: 50%;
+  animation: ts-spin 0.7s linear infinite;
+}
+
+@keyframes ts-spin {
+  to { transform: rotate(360deg); }
+}
+
+.ts-search-msg {
+  margin: 0 8px 8px;
+  font-size: 13px;
+  color: #666;
+}
+
+.ts-search-msg--error {
+  color: #b00020;
+}
+
+.ts-search-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ts-search button.ts-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 10px 8px;
+  border: none;
+  border-top: 1px solid #eef3ea;
+  border-radius: 10px !important;
+  background: transparent !important;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.ts-search button.ts-search-row:hover,
+.ts-search button.ts-search-row:focus-visible {
+  background: #eaf5e4 !important;
+  outline: none;
+}
+
+.ts-search-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.ts-search-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.ts-search-cred {
+  font-weight: 400;
+  color: #555;
+}
+
+.ts-search-spec {
+  font-size: 13px;
+  color: #1F5706;
+}
+
+.ts-search-addr {
+  font-size: 13px;
+  color: #555;
+}
+
+.ts-search-arrow {
+  flex-shrink: 0;
+  color: #9bb38a;
+  font-size: 18px;
+}
+
+/* ---------- Slide-out menu version ---------- */
+.ts-search--menu {
+  padding: 14px 24px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.ts-search--menu form.ts-search-form input[type="search"] {
+  width: 100% !important;
+}
+
+.ts-search--menu .ts-search-panel {
+  margin-top: 10px;
+  max-height: 50vh;
+}
+
+/* Keep the desktop nav fitting on smaller laptops */
+@media (max-width: 1399px) {
+  .ts-search--desktop form.ts-search-form input[type="search"] {
+    width: 150px !important;
+    font-size: 14px !important;
+  }
+}
+
+/* ---------- Therapist popup ---------- */
+.tsm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.45);
+  animation: tsm-fade 0.15s ease;
+}
+
+@keyframes tsm-fade {
+  from { opacity: 0; }
+}
+
+.tsm-box {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 28px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+  font-family: 'Inter', sans-serif;
+  color: #333;
+  text-align: left;
+}
+
+.tsm-box button.tsm-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50% !important;
+  background: transparent !important;
+  font-size: 20px;
+  color: #1a1a1a;
+  cursor: pointer;
+}
+
+.tsm-box button.tsm-close:hover {
+  background: #eef3ea !important;
+}
+
+.tsm-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 36px;
+}
+
+.tsm-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #eaf5e4;
+  color: #1F5706;
+  font-family: 'Poppins', 'Inter', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.tsm-name {
+  margin: 0;
+  font-family: 'Poppins', 'Inter', sans-serif;
+  font-size: 1.35rem;
+  color: #1a1a1a;
+}
+
+.tsm-cred {
+  font-weight: 400;
+  color: #555;
+}
+
+.tsm-muted {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.tsm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0 4px;
+}
+
+.tsm-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #eaf5e4;
+  color: #1F5706;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tsm-section {
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1px solid #eef3ea;
+}
+
+.tsm-section h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #1F5706;
+}
+
+.tsm-section p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.tsm-section a {
+  color: #1F5706;
+  font-weight: 600;
+}
+
+.tsm-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.tsm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.tsm-section a.tsm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1.5px solid #1F5706;
+  border-radius: 999px;
+  font-size: 15px;
+  text-decoration: none;
+  color: #1F5706;
+  transition: background 0.2s ease;
+}
+
+.tsm-section a.tsm-btn:hover {
+  background: #eaf5e4;
+}
+
+.tsm-section a.tsm-btn--primary {
+  background: #1F5706;
+  color: #fff;
+}
+
+.tsm-section a.tsm-btn--primary:hover {
+  background: #163f04;
+}
+
+.tsm-foot p {
+  font-size: 13px;
+  color: #555;
+}
+
+.tsm-foot a {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.tsm-foot p.tsm-note {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #777;
+}
+
+@media (max-width: 480px) {
+  .tsm-box {
+    padding: 22px 18px;
+  }
+  .tsm-name {
+    font-size: 1.15rem;
+  }
+}
+
+/* Desktop box follows the header's desktop nav; below 1100px the drawer version is used */
+@media (max-width: 1100px) {
+  .ts-search--desktop {
+    display: none;
+  }
+}
