@@ -116,7 +116,10 @@ const BlogPostCard = ({ post }) => {
 
   return (
     <div className="post-card bp-card">
-      <div className="post-card-image-wrapper">
+      <div
+        className="post-card-image-wrapper"
+        style={{ "--bp-img": `url("${getSafeImageUrl(post.image)}")` }}
+      >
         {post.category && <span className="bp-card__pill">{post.category}</span>}
         <img
           src={getSafeImageUrl(post.image)}
