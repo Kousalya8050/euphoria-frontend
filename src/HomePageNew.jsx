@@ -139,7 +139,7 @@ const HomePageNew = () => {
         }
       >
         <p>
-          Why do some arguments stay with us long after they're over? Why are some habits so hard to break?
+          How can I improve my relationships? Why do some arguments stay with us long after they're over? Why are some habits so hard to break?
           Why do I feel empty all the time? MindWork360 helps you understand the psychology behind everyday life through evidence-informed
           articles and practical insights you can actually relate to.
         </p>

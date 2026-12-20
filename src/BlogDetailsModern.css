@@ -523,3 +523,82 @@
     transform: none;
   }
 }
+
+/* =====================================================================
+   Consistent article rhythm. Post HTML is pasted from Google Docs with
+   inline margins/line-heights, so these rules use !important to win.
+   ===================================================================== */
+.bd-page .blog-layout .content #content > div {
+  margin: 0;
+  padding: 0;
+}
+.bd-page .blog-layout .content #content p,
+.bd-page .blog-layout .content #content li {
+  margin: 0 0 1.15em !important;
+  padding: 0 !important;
+  line-height: 1.8 !important;
+}
+.bd-page .blog-layout .content #content p span,
+.bd-page .blog-layout .content #content li span,
+.bd-page .blog-layout .content #content h2 span,
+.bd-page .blog-layout .content #content h3 span,
+.bd-page .blog-layout .content #content h4 span {
+  font-size: inherit !important;
+  font-family: inherit !important;
+  line-height: inherit !important;
+  color: inherit !important;
+  background: transparent !important;
+}
+.bd-page .blog-layout .content #content h2 {
+  margin: 2.4rem 0 0.9rem !important;
+  padding-top: 0 !important;
+  line-height: 1.25 !important;
+}
+.bd-page .blog-layout .content #content h3 {
+  margin: 1.8rem 0 0.6rem !important;
+  line-height: 1.3 !important;
+}
+.bd-page .blog-layout .content #content h4 {
+  margin: 1.4rem 0 0.5rem !important;
+  line-height: 1.35 !important;
+}
+/* a heading directly after another heading sits closer */
+.bd-page .blog-layout .content #content h2 + h3 {
+  margin-top: 1rem !important;
+}
+.bd-page .blog-layout .content #content ul,
+.bd-page .blog-layout .content #content ol {
+  margin: 0 0 1.3em !important;
+  padding-left: 1.4em !important;
+}
+.bd-page .blog-layout .content #content li {
+  margin-bottom: 0.5em !important;
+}
+.bd-page .blog-layout .content #content li p {
+  margin: 0 !important;
+}
+/* first thing in the article: no extra space above */
+.bd-page .blog-layout .content #content > div:first-child > :first-child {
+  margin-top: 0 !important;
+}
+/* section images: same space above and below */
+.bd-page .blog-layout .content #content img.blog-mid-img {
+  display: block;
+  margin: 2.2rem 0 !important;
+}
+.bd-page .blog-layout .content #content img.blog-mid-img + div > h2:first-child {
+  margin-top: 0 !important;
+}
+/* bold question lines (FAQs): space above, sit close to their answer */
+.bd-page .blog-layout .content #content p.bd-q {
+  margin: 1.6em 0 0.35em !important;
+  font-weight: 600;
+  color: var(--mw-ink, #1d231b);
+}
+.bd-page .blog-layout .content #content h2 + p.bd-q,
+.bd-page .blog-layout .content #content h3 + p.bd-q {
+  margin-top: 0.4em !important;
+}
+.bd-page .blog-layout .content #content p.bd-q {
+  line-height: 1.45 !important;
+}
