@@ -242,7 +242,7 @@ function TherapistSearch({ variant = "desktop" }) {
           inputMode="numeric"
           autoComplete="off"
           maxLength={5}
-          placeholder="Find a therapist by zip"
+          placeholder="Enter your zip code"
           value={zip}
           onChange={(e) => setZip(e.target.value.replace(/\D/g, ""))}
           onFocus={() => (results || error) && setOpen(true)}

@@ -77,6 +77,8 @@ const Header = () => {
   const closeBtnRef = useRef(null);
   const menuBtnRef = useRef(null);
   const topicsRef = useRef(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchRef = useRef(null);
 
   const closeMenu = () => setIsMenuOpen(false);
   const topicActive = topicLinks.some((t) => pathname.startsWith(t.path));
@@ -85,7 +87,27 @@ const Header = () => {
   useEffect(() => {
     setIsMenuOpen(false);
     setTopicsOpen(false);
+    setSearchOpen(false);
   }, [pathname]);
+
+  // Top-nav search popover: focus the field on open; close on outside click / Escape
+  // (clicks inside the therapist popup, which renders in a portal, keep it open)
+  useEffect(() => {
+    if (!searchOpen) return undefined;
+    const t = setTimeout(() => searchRef.current?.querySelector("input")?.focus(), 60);
+    const onDown = (e) => {
+      if (searchRef.current?.contains(e.target) || e.target.closest?.(".tsm-overlay")) return;
+      setSearchOpen(false);
+    };
+    const onKey = (e) => e.key === "Escape" && !document.querySelector(".tsm-overlay") && setSearchOpen(false);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      clearTimeout(t);
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [searchOpen]);
 
   // Compact header once the page scrolls
   useEffect(() => {
@@ -205,10 +227,28 @@ const Header = () => {
           </nav>
 
           <div className="site-header__actions">
+            <div className={"site-header__search" + (searchOpen ? " is-open" : "")} ref={searchRef}>
+              <button
+                type="button"
+                className="site-header__search-btn"
+                onClick={() => setSearchOpen((o) => !o)}
+                aria-label="Find a therapist by zip code"
+                aria-expanded={searchOpen}
+                title="Find a therapist"
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M20 20l-3.5-3.5" />
+                </svg>
+              </button>
+              <div className="site-header__search-pop" aria-hidden={!searchOpen}>
+                <p className="site-header__search-label">Find a Therapist</p>
+                <TherapistSearch variant="desktop" />
+              </div>
+            </div>
             <Link to="/contactus" className="site-header__cta">
               Contact Us <Arrow />
             </Link>
-            <TherapistSearch variant="desktop" />
             <button
               ref={menuBtnRef}
               type="button"
