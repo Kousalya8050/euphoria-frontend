@@ -1430,3 +1430,159 @@ body, html {
   text-align: center;
   line-height: 1.35;
 }
+
+/* ---------- therapist search inside the menu (matches the drawer style) ---------- */
+.site-drawer .ts-search--menu {
+  flex: none;
+  padding: 14px 24px 12px;
+  border-bottom: 1px solid #e8e2d3;
+  font-family: var(--sh-font);
+}
+.site-drawer .ts-search--menu::before {
+  content: "Find a Therapist";
+  display: block;
+  margin: 0 0 8px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #a88a52;
+}
+.site-drawer .ts-search--menu form.ts-search-form {
+  height: 42px;
+  padding: 0 6px 0 6px;
+  border: 1px solid #e3dccb;
+  background: #fffdf8;
+  box-shadow: 0 1px 2px rgba(40, 35, 20, 0.04);
+}
+.site-drawer .ts-search--menu form.ts-search-form:focus-within {
+  border-color: #1f5706;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(31, 87, 6, 0.12);
+}
+.site-drawer .ts-search--menu .ts-search-icon {
+  box-sizing: content-box;
+  width: 14px;
+  height: 14px;
+  padding: 8px;
+  border-radius: 999px;
+  background: #eef3e8;
+  font-size: 14px;
+}
+.site-drawer .ts-search--menu form.ts-search-form input[type="search"] {
+  padding: 0 10px !important;
+  font-family: var(--sh-font, 'Inter', sans-serif);
+  font-size: 0.92rem !important;
+  color: #1d231b;
+}
+.site-drawer .ts-search--menu form.ts-search-form input[type="search"]::placeholder {
+  color: #8a8f82;
+}
+@media (max-height: 720px) {
+  .site-drawer .ts-search--menu {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .site-drawer .ts-search--menu::before {
+    margin-bottom: 6px;
+  }
+}
+
+/* ---------- top-nav therapist search: compact icon + dropdown card ---------- */
+.site-header__search {
+  position: relative;
+  flex: none;
+}
+.site-header__search-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #ddd6c4;
+  border-radius: 999px;
+  background: transparent;
+  color: #1d231b;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.site-header__search-btn:hover,
+.site-header__search.is-open .site-header__search-btn {
+  border-color: #1f5706;
+  background: #1f5706;
+  color: #fff;
+}
+.site-header__search-btn:focus-visible {
+  outline: 2px solid #1f5706;
+  outline-offset: 2px;
+}
+.site-header__search-pop {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 1200;
+  width: 340px;
+  padding: 16px;
+  border: 1px solid #e8e2d3;
+  border-radius: 20px;
+  background: #fffdf8;
+  box-shadow: 0 24px 48px -20px rgba(20, 40, 15, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+.site-header__search.is-open .site-header__search-pop {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.site-header__search-label {
+  margin: 0 0 10px;
+  font-family: var(--sh-font);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #a88a52;
+}
+/* the search inside the dropdown: always shown, full width, results flow in the card */
+.site-header__search-pop .ts-search--desktop {
+  display: block !important;
+}
+.site-header__search-pop .ts-search form.ts-search-form {
+  height: 44px;
+  border: 1px solid #e3dccb;
+  background: #fff;
+}
+.site-header__search-pop .ts-search form.ts-search-form:focus-within {
+  border-color: #1f5706;
+  box-shadow: 0 0 0 3px rgba(31, 87, 6, 0.12);
+}
+.site-header__search-pop .ts-search form.ts-search-form input[type="search"] {
+  width: 100% !important;
+  font-family: var(--sh-font, 'Inter', sans-serif);
+  font-size: 0.95rem !important;
+}
+.site-header__search-pop .ts-search--desktop .ts-search-panel {
+  position: static;
+  width: auto;
+  max-height: 50vh;
+  margin-top: 12px;
+  box-shadow: none;
+  border-color: #ebe5d6;
+}
+@media (max-width: 480px) {
+  .site-header__search-btn {
+    width: 40px;
+    height: 40px;
+  }
+  .site-header__search-pop {
+    position: fixed;
+    top: 70px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+}

@@ -51,7 +51,7 @@ const COUNTRIES = {
     kind: "npi",
     label: "USA",
     name: "United States",
-    placeholder: "Find a therapist by zip",
+    placeholder: "Enter your zip code",
     hint: {
       title: "Enter a US zip code",
       lines: [

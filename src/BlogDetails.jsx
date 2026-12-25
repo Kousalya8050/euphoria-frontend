@@ -49,20 +49,65 @@ const BlogDetails = () => {
       .catch(console.error);
   }, []);
 
-  const cleanHTML = (html) => {
-    if (!html) return "";
-    const parts = html.split(/(?=<h[23])/i); 
-    const seenPlainText = new Set();
-    return parts
-      .filter((part) => {
-        const plainText = part.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").trim();
-        if (!plainText) return true;
-        if (seenPlainText.has(plainText)) return false;
-        seenPlainText.add(plainText);
-        return true;
-      })
-      .join("");
-  };
+  // Tidy the pasted (Google Docs) HTML of all five content blocks together:
+  // drop stray <br>s and empty paragraphs that made the spacing uneven, and remove
+  // paragraphs/headings repeated across blocks. Spacing itself comes from CSS.
+  const sections = useMemo(() => {
+    if (!blog) return ["", "", "", "", ""];
+    const seen = new Set();
+    const norm = (s) => s.replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
+    return [1, 2, 3, 4, 5].map((i) => {
+      const html = blog[`blog_content${i}`];
+      if (!html) return "";
+      const doc = new DOMParser().parseFromString(`<div>${html}</div>`, "text/html");
+      const root = doc.body.firstElementChild;
+      // unwrap Google Docs' <b id="docs-internal-guid-..."> wrapper
+      root.querySelectorAll('b[id^="docs-internal-guid"]').forEach((b) => b.replaceWith(...b.childNodes));
+      const isBlank = (el) => !el.querySelector("img, iframe, video") && !norm(el.textContent);
+      // line breaks between blocks, and empty paragraphs / divs
+      root.querySelectorAll("br").forEach((br) => {
+        if (!br.closest("p, li, h1, h2, h3, h4, h5, h6, td")) br.remove();
+      });
+      root.querySelectorAll("p, div, span, h2, h3, h4").forEach((el) => {
+        if (el.isConnected && isBlank(el)) el.remove();
+      });
+      // trailing <br> inside a paragraph adds an extra blank line
+      root.querySelectorAll("p, li").forEach((el) => {
+        while (el.lastChild && (el.lastChild.nodeName === "BR" || (el.lastChild.nodeType === 3 && !el.lastChild.textContent.trim()))) el.lastChild.remove();
+      });
+      // repeated paragraphs / headings (exact same text already shown above)
+      root.querySelectorAll("p, h2, h3, h4, li").forEach((el) => {
+        if (!el.isConnected) return;
+        const t = norm(el.textContent);
+        if (t.length < 25) return; // short lines ("FAQs", "Why?") can repeat legitimately
+        const key = el.tagName + "|" + t;
+        if (seen.has(key)) el.remove();
+        else seen.add(key);
+      });
+      root.querySelectorAll("ul, ol").forEach((el) => {
+        if (!el.querySelector("li")) el.remove();
+      });
+      // headings left with nothing under them (their repeated content was removed)
+      const level = (el) => (/^H[1-6]$/.test(el.tagName) ? +el.tagName[1] : 0);
+      [...root.querySelectorAll("h2, h3, h4")].reverse().forEach((h) => {
+        const next = h.nextElementSibling;
+        if (!next || (level(next) && level(next) <= level(h))) h.remove();
+      });
+      // a paragraph that is entirely bold and short is a question / sub-heading (e.g. FAQs)
+      root.querySelectorAll("p").forEach((p) => {
+        const text = norm(p.textContent);
+        if (!text || text.length > 160) return;
+        const runs = [...p.querySelectorAll("span, b, strong")].filter((s) => norm(s.textContent));
+        const bold = (el) =>
+          el.tagName === "B" || el.tagName === "STRONG" || /font-weight:\s*(bold|[6-9]00)/i.test(el.getAttribute("style") || "");
+        const allBold = runs.length > 0 && runs.every((s) => bold(s) || s.closest("b, strong"));
+        if (allBold || (p.firstElementChild?.matches("b, strong") && norm(p.firstElementChild.textContent) === text)) {
+          p.classList.add("bd-q");
+        }
+      });
+      return root.innerHTML;
+    });
+  }, [blog]);
 
   const headings = useMemo(() => {
     if (!blog) return [];
@@ -223,19 +268,19 @@ const BlogDetails = () => {
 
         <article className="content">
           <div id="content">
-            <div dangerouslySetInnerHTML={{ __html: cleanHTML(blog.blog_content1) }} />
+            <div dangerouslySetInnerHTML={{ __html: sections[0] }} />
             {blog.image1 && <img src={getSafeUrl(blog.image1)} alt={blog.blog_title || "Blog image"} title={blog.blog_title || "MindWork360 Blog"} className="blog-mid-img" />}
             
-            <div dangerouslySetInnerHTML={{ __html: cleanHTML(blog.blog_content2) }} />
-            <div dangerouslySetInnerHTML={{ __html: cleanHTML(blog.blog_content3) }} />
+            <div dangerouslySetInnerHTML={{ __html: sections[1] }} />
+            <div dangerouslySetInnerHTML={{ __html: sections[2] }} />
             
             {blog.image2 && <img src={getSafeUrl(blog.image2)} alt={blog.blog_title || "Blog image"} title={blog.blog_title || "MindWork360 Blog"} className="blog-mid-img" />}
             
-            <div dangerouslySetInnerHTML={{ __html: cleanHTML(blog.blog_content4) }} />
+            <div dangerouslySetInnerHTML={{ __html: sections[3] }} />
             
             {blog.image3 && <img src={getSafeUrl(blog.image3)} alt={blog.blog_title || "Blog image"} title={blog.blog_title || "MindWork360 Blog"} className="blog-mid-img" />}
             
-            <div dangerouslySetInnerHTML={{ __html: cleanHTML(blog.blog_content5) }} />
+            <div dangerouslySetInnerHTML={{ __html: sections[4] }} />
           </div>
         </article>
       </section>
