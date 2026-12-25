@@ -28,6 +28,7 @@ import RssBlogPage from "./RssBlogPage";
 import LandingPage from "./LandingPage";
 import PrivacyPolicyPage from "./PrivacyPolicyPage";
 import TermsAndConditionsPage from "./TermsAndConditionsPage";
+import PartnerPage from "./PartnerPage";
 
 // Jump to the top on every page change. Instant, not smooth: Safari cancels a smooth
 // scroll when the new page's layout changes, which left users at the bottom.
@@ -102,6 +103,7 @@ function App() {
           <Route path="/landing_page" element={<LandingPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/terms-of-service" element={<TermsAndConditionsPage />} />
+          <Route path="/partner" element={<PartnerPage />} />
 
           <Route
             path="/create-blog"

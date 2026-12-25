@@ -450,6 +450,16 @@
   }
 }
 
+/* autoplaying player: sits over the thumbnail, badge and duration pill */
+.vl-page .vl-featured-player {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
 /* ---------- shorts: tall 9:16 reels with the title over the frame ---------- */
 .vl-page .video-grid.shorts-grid {
   grid-template-columns: repeat(6, minmax(0, 1fr));

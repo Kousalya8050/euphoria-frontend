@@ -35,6 +35,7 @@ const columns = [
       { name: "Resources", path: "/resources" },
       { name: "FAQ", path: "/faq" },
       { name: "Contact Us", path: "/contactus" },
+      { name: "Partner With Us", path: "/partner" },
     ],
   },
 ];
