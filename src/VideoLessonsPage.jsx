@@ -129,10 +129,13 @@ const VideoLessons = () => {
                 No videos available.
               </p>
             )}
-            {videos.map((item) => {
+            {videos.map((item, index) => {
               // IMPORTANT: Extract ID correctly. Playlist items hide the VideoID here:
               const videoId = item.snippet?.resourceId?.videoId || item.id;
-              
+              // The big first lesson plays by itself. It must start muted (browsers block
+              // autoplay with sound) and is removed while the modal player is open.
+              const autoPlays = activeTab === 'lessons' && index === 0 && !selectedVideo;
+
               return (
                 <div
                   key={item.id}
@@ -149,6 +152,15 @@ const VideoLessons = () => {
                     <span className="video-duration">
                       {activeTab === "shorts" ? "Short" : formatDuration(item.contentDetails?.duration)}
                     </span>
+                    {autoPlays && (
+                      <iframe
+                        className="vl-featured-player"
+                        title={item.snippet?.title || 'Featured video'}
+                        src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&playsinline=1&rel=0`}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    )}
                   </div>
                   <div className="video-title">{item.snippet?.title || 'Untitled'}</div>
                 </div>
